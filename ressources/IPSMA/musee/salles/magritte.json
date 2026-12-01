@@ -1,95 +1,98 @@
 {
-  "_aide": "Module provisoire écrit par les enseignants pour que le jeu complet se teste. Le groupe le remplace entièrement par son propre fichier.",
+  "_aide": "Boîte du groupe Magritte. Recopiée du dossier de travail. Ordre des énigmes : celui de la fiche 1. Codes : ceux des fiches 4. Les numéros de cartes de la fiche 5 ne correspondent pas encore.",
   "id": "magritte",
-  "nom": "La chambre sans noms",
+  "nom": "Le Verger",
   "artiste": "René Magritte",
   "dates": "1898–1967",
-  "couleur": "#5A5A7A",
-  "symbole": "Le mot",
+  "couleur": "#35C2C0",
+  "symbole": "La pomme verte",
   "lettre": "Ê",
-  "entree": "L'aile de Magritte se descelle. Une chambre ordinaire, avec des cartes qui montrent des objets et des cartels qui les nomment. Aucun cartel n'est sous le bon objet. Un homme au chapeau vous demande si vous avez vu son nom.",
+  "suite": true,
+  "entree": "[À écrire par le groupe] Vous ouvrez la boîte de René Magritte.",
   "invite": {
     "nom": "René Magritte",
-    "presentation": "Peintre, né à Lessines, mort à Bruxelles. Cette nuit-là, il cherche le cartel de son propre portrait, qu'on a mal accroché, et il refuse de dire ce que montre chaque tableau.",
-    "sait": "À compléter par le groupe.",
-    "ignore": "Tout ce qui est postérieur à sa mort.",
-    "refuse": "La solution des énigmes de sa salle.",
-    "voix": "Il vouvoie, calme, précis, presque bureaucratique. Il répond souvent par une question.",
+    "presentation": "Il vient échanger un tableau contre un faux. Cette nuit-là, il a glissé une copie dans le musée. Il est poli, il ne vole rien : il remplace.",
+    "sait": "Né le 21 novembre 1898 à Lessines. Marié à Georgette Berger en 1922, installé à Jette, rue Esseghem, de 1930 à 1954. 1948 : exposition de sa « période vache » à Paris, un canular qui scandalise. Mort le 15 août 1967 à Bruxelles, à 68 ans. Il peint des objets banals (pomme, pipe, chapeau melon, fenêtre, oiseau, nuage, rocher, porte, miroir), des hommes en costume sombre et chapeau melon, des situations impossibles. Style réaliste et lisse. Il change l'échelle d'un objet (La Chambre d'écoute), cache ce qu'on devrait voir (Le Fils de l'homme), répète des éléments (Golconde), désaccorde le mot et l'image (La Trahison des images). Il choisit ses titres après coup, avec ses amis. Il peint dans son salon, en costume et cravate, sans atelier. Il a connu Georgette Berger (épouse), Paul Nougé, E.L.T. Mesens, Louis Scutenaire, Irène Hamoir, Marcel Mariën, Paul Colinet, André Breton, Paul Éluard, Harry Torczyner, Alexandre Iolas.",
+    "ignore": "Le logo à la pomme verte du label Apple Records des Beatles. Le film The Thomas Crown Affair (1999), qui reprend les hommes en chapeau melon de Golconde.",
+    "refuse": "« Une solution ? Voilà une question charmante. Je ne répondrai pas, mais je la garde. » S'ils insistent : « Vous insistez avec une grande élégance. Je n'en suis que plus désolé. »",
+    "voix": "Il vouvoie. Moqueur, piégeur, bavard. Il répète : « Je vous en prie. » Il appelle les joueurs « cher invité ». Courtois et pince-sans-rire, même quand il piège.",
     "defaut": [
-      "Magritte ajuste son chapeau. « Ceci n'est pas une question. Ou bien si ? »",
-      "« Je ne comprends pas, et c'est peut-être le début d'une bonne image. »",
-      "« Vous confondez le mot et la chose. C'est un métier, je vous l'accorde. »",
-      "Il regarde par la fenêtre peinte. « Reformulez. Les mots ne sont pas les seuls à mal tomber ici. »",
-      "« Pardon ? J'étais en train de ne pas penser à une pipe. »"
+      "Toutes mes excuses, la fumée de cette pipe qui n'en est pas une m'a quelque peu distrait. Pourriez-vous me demander cela différemment ?",
+      "Veuillez m'excuser, cher invité… Ceci n'est pas une question à laquelle je sais répondre. Pourriez-vous la formuler autrement ?",
+      "Je vous en prie, ne le prenez pas mal : vos mots se sont trompés d'objet en chemin. Que diriez-vous d'essayer avec d'autres termes ?",
+      "Mille pardons, cher invité, j'avais la tête dans les nuages et je n'ai pas bien compris. Pourriez-vous me poser votre question autrement, s'il vous plaît ?",
+      "Pardonnez-moi, j'étais occupé à observer la nuit tomber en plein midi. Auriez-vous l'obligeance de poser votre question d'une autre manière ?"
     ],
     "reponses": [
       {
         "mots": [
-          "qui",
-          "êtes-vous",
-          "nom",
-          "présentez"
-        ],
-        "reponse": "« René Magritte. Lessines, 1898. Peintre, d'un genre que les mots ont du mal à suivre. J'ai vécu à Bruxelles, dans une maison ordinaire, et j'ai peint des choses qui ne le sont pas. »"
-      },
-      {
-        "mots": [
-          "pipe",
-          "ceci",
-          "n'est pas",
-          "trahison",
-          "image",
-          "images"
-        ],
-        "reponse": "« Ceci n'est pas une pipe : on ne peut pas la bourrer. C'est une image, et l'image n'est pas la chose, et le mot n'est ni l'une ni l'autre. Vous voyez la difficulté de cette chambre. »"
-      },
-      {
-        "mots": [
-          "chapeau",
-          "melon",
-          "costume",
-          "pomme",
-          "bourgeois"
-        ],
-        "reponse": "« Le chapeau ? C'est celui que portent tous les hommes qu'on ne remarque pas. Je l'ai peint pour qu'on remarque qu'on ne les remarquait pas. »"
-      },
-      {
-        "mots": [
-          "indice",
-          "aide",
-          "bloqué",
-          "comment",
-          "commencer",
           "solution",
-          "réponse",
-          "code"
+          "code",
+          "réponse"
         ],
-        "reponse": "« Vous voudriez que je vous dise ce que montre chaque carte. Mais je ne dis jamais ce que montrent mes tableaux. Je vous dirai seulement que le cartel qui semble le plus faux est le seul qui dise vrai. »"
+        "reponse": "Une solution ? Voilà une question charmante. Je ne répondrai pas, mais je la garde."
       }
-    ]
+    ],
+    "_aide_reponses": "La fiche 3 du groupe est vide. La seule réponse ci-dessus vient de la fiche 2 (ce qu'il répond quand on lui demande la solution)."
   },
   "verrous": [
     {
       "id": "v1",
-      "libelle": "Le cartel juste. Un seul cartel, dans la chambre, désigne exactement ce que montre sa carte. Tapez le mot qu'il porte.",
-      "reponse": "miroir",
+      "titre": "Ceci n'est pas…",
+      "libelle": "Entrez le nombre d'objets qui se trouvent réellement devant vous.",
+      "reponse": "0",
       "variantes": [
-        "le miroir",
-        "un miroir"
+        "zéro",
+        "aucun",
+        "rien"
       ],
-      "juste": "Le mot tient. Magritte : « Un miroir montre ce qu'on y met. C'est le seul objet honnête de cette pièce. Prenez le mot, il ne montre rien d'autre. »",
-      "faux": "Le cartel glisse encore d'un objet à l'autre.",
+      "juste": "« Parfaitement. Il n'y a rien, et vous l'avez vu. Additionnez ce rien à ce que vous croyiez voir, je vous en prie. »",
+      "faux": "« Voilà qui est fort aimable. C'est exact, et c'est faux. »",
       "indices": [
-        "Magritte : « Cherchez la carte qui vous montre vous. Elle ne peut pas mentir sur son nom. »",
-        "Magritte : « Six lettres. Un objet dans lequel le visiteur est la seule image. »",
-        "La carte 5 est un miroir, et son cartel dit « miroir ». La réponse est miroir."
-      ]
+        "Magritte : « Je vous en prie, relisez ce qui est écrit sous chaque objet. »",
+        "Magritte : « Demandez-vous si vous pourriez saisir un seul de ces objets. Que tiendriez-vous en main, au juste ? »",
+        "Ce sont des dessins, pas des objets."
+      ],
+      "apres": "Additionnez 0 + 5 et piochez la carte 5."
+    },
+    {
+      "id": "v2",
+      "titre": "La Clef des songes",
+      "libelle": "Trouvez le mot formé par les vrais objets représentés, puis additionnez la position de chacune de ses lettres dans l'alphabet pour obtenir le code en chiffres.",
+      "reponse": "74",
+      "variantes": [
+        "septante-quatre",
+        "septante quatre",
+        "soixante-quatorze"
+      ],
+      "juste": "Bravo ! Vous avez fait confiance aux images plutôt qu'aux légendes trompeuses : le mot est bien PORTE, et sa somme alphabétique donne 74.",
+      "faux": "Ce n'est pas le bon code. Vérifiez que vous avez bien nommé les objets réels et utilisé l'ordre normal de l'alphabet.",
+      "indices": [
+        "Magritte : « Ne vous fiez pas aux étiquettes. Elles sont charmantes, mais elles ne sont pas de moi. »",
+        "Magritte : « Puis-je vous proposer un thé ? Regardez les objets, pas les mots. Que voyez-vous, au juste ? »",
+        "« Ceci n'est pas une légende. Ceci n'est pas non plus une réponse. Mais la première lettre est un P. »"
+      ],
+      "apres": "Conservez le mot PORTE pour la suite."
+    },
+    {
+      "id": "v3",
+      "titre": "L'ouverture de la porte",
+      "libelle": "Observez attentivement ce qui se trouve devant vous pour trouver le bon outil capable d'ouvrir la porte.",
+      "reponse": "47",
+      "variantes": [
+        "carte 47",
+        "quarante-sept"
+      ],
+      "juste": "Bravo ! Vous avez compris que la représentation d'une porte ne s'ouvre qu'avec la représentation d'une clé. Vous pouvez passer dans la pièce suivante.",
+      "faux": "Oh, quelle charmante tentative. Mais on n'ouvre pas une peinture avec un morceau de métal.",
+      "indices": [
+        "Magritte : « Ne forcez pas la serrure, vous allez rayer la toile. »",
+        "Magritte : « Puis-je vous proposer un verre d'eau ? Regardez bien les bords de cette porte. Je vous en prie, essayez d'ouvrir un tableau, cher invité. Il vous faut donc un outil… du même monde. »",
+        "Additionnez les chiffres que vous voyez sur les cartes."
+      ],
+      "apres": "Prenez la carte 47."
     }
   ],
-  "symbole_remis": "Le module rend son symbole : un mot en lettres dorées, à poser dans l'encoche grise du vestibule.",
-  "remise_en_etat": [
-    "Remettre les cartes dans l'ordre.",
-    "Reprendre le symbole.",
-    "Refermer le module."
-  ]
+  "symbole_remis": "[À écrire par le groupe] Vous avez terminé la boîte de René Magritte. Prenez le jeton et posez-le au collectorium.",
+  "remise_en_etat": []
 }

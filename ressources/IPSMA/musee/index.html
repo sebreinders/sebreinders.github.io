@@ -104,6 +104,7 @@ table.etat td{padding:.3rem .4rem;border-bottom:1px solid var(--ligne);vertical-
 <main id="vue"></main>
 <div id="modal" class="modal hidden"></div>
 
+<script src="donnees.js"></script>
 <script>
 /* ============================================================
    Le compagnon numérique — Le Musée des Songes Retenus
@@ -146,9 +147,9 @@ async function chargerTout() {
     MUSEE = m; SALLES = s;
     garder(CLE_DATA, {musee: m, salles: s});
   } catch (e) {
-    const d = lire(CLE_DATA, null);
+    const d = window.DONNEES_MUSEE || lire(CLE_DATA, null);
     if (d) { MUSEE = d.musee; SALLES = d.salles; }
-    else { MUSEE = {titre: 'Le Musée des Songes Retenus', duree_minutes: 60, penalite_code_minutes: 1, penalite_indice3_minutes: 2, pin_maitre: '0000', cartel: '', accueil: {choix: []}, vestibule: {retour: ['Vous êtes de retour au vestibule.']}, faux_code: ['Non.'], derniere_porte: {}}; SALLES = []; }
+    else { MUSEE = {titre: 'Le Musée des Songes Retenus', duree_minutes: 60, penalite_code_minutes: 1, penalite_indice3_minutes: 2, pin_maitre: '0000', cartel: '', accueil: {choix: []}, vestibule: {retour: ['Vous êtes de retour dans le hall central.']}, faux_code: ['Non.'], derniere_porte: {}}; SALLES = []; }
   }
   $('#titre').textContent = MUSEE.titre || 'Le Musée des Songes Retenus';
 }
@@ -157,7 +158,7 @@ async function chargerTout() {
 function etatNeuf(sallesActives, minutes) {
   const s = {};
   for (const x of sallesActives) s[x.id] = {ouverts: [], codesRates: 0, indices: {}, questions: [], symbole: false, fil: [], entree: false};
-  return {phase: 'accueil', restant: minutes * 60, enCours: false, derniereMaj: Date.now(), memoire: {}, ordre: [], salles: s, salleCourante: null, retours: 0, porte: {ouverte: false, codesRates: 0}, choixFinal: null, journal: [], mode, sallesIds: sallesActives.map(x => x.id)};
+  return {phase: 'accueil', restant: minutes * 60, enCours: false, derniereMaj: Date.now(), memoire: {}, ordre: [], salles: s, salleCourante: null, retours: 0, porte: {ouverte: false, codesRates: 0}, choixFinal: null, journal: [], mode, version: MUSEE.version || '', sallesIds: sallesActives.map(x => x.id)};
 }
 function sauver() { etat.derniereMaj = Date.now(); garder(mode === 'jeu' ? CLE_ETAT : CLE_ETAT + '_conception', etat); }
 function journal(t) { etat.journal.push({t: Date.now(), r: Math.round(etat.restant), m: t}); if (etat.journal.length > 300) etat.journal.shift(); }
@@ -234,9 +235,9 @@ function vueAccueil(v) {
 function phraseRetour() {
   const vb = MUSEE.vestibule || {};
   const parts = [];
-  if (etat.retours === 0) parts.push(vb.consigne || 'Choisissez une aile.');
+  if (etat.retours === 0) parts.push(vb.consigne || 'Choisissez un peintre.');
   else {
-    const r = vb.retour || ['Vous êtes de retour au vestibule.'];
+    const r = vb.retour || ['Vous êtes de retour dans le hall central.'];
     parts.push(r[(etat.retours - 1) % r.length]);
     const derniere = etat.ordre[etat.ordre.length - 1]; const sd = derniere && etat.salles[derniere]; const s = derniere && salle(derniere);
     if (etat.memoire.a_voulu_partir && etat.retours === 1 && vb.retour_si_a_voulu_partir_premiere_fois) parts.push(vb.retour_si_a_voulu_partir_premiere_fois);
@@ -249,22 +250,23 @@ function phraseRetour() {
 
 function vueVestibule(v) {
   const actives = sallesActives();
-  let h = '<h2>Le vestibule</h2>';
+  let h = '<h2>Le hall central</h2>';
+  if (!actives.length) { v.innerHTML = h + '<div class="carte"><p><strong>Aucune boîte n\'a pu être chargée.</strong></p><p class="petit">Les fichiers du jeu doivent rester ensemble dans le même dossier : index.html, donnees.js, musee.json et le dossier salles. Décompressez toute l\'archive, puis rouvrez index.html.</p></div>'; return; }
   h += voix(etat.memoire._retourTexte || phraseRetour());
   if (mode === 'jeu') {
     h += '<div class="encoches">' + actives.map(s => '<div class="encoche' + (etat.salles[s.id].symbole ? ' pleine' : '') + '" title="' + esc(s.artiste) + '">' + (etat.salles[s.id].symbole ? esc(s.symbole) : '') + '</div>').join('') + '</div>';
   }
   h += '<div class="ailes">' + actives.map(s => {
     const e = etat.salles[s.id];
-    const et = e.symbole ? 'Symbole obtenu' : (e.ouverts.length ? e.ouverts.length + ' verrou(s) ouvert(s) sur ' + s.verrous.length : 'À visiter');
+    const et = e.symbole ? 'Jeton obtenu' : (e.ouverts.length ? e.ouverts.length + ' énigme(s) résolue(s) sur ' + s.verrous.length : 'À visiter');
     return '<button class="aile' + (e.symbole ? ' faite' : '') + '" style="border-left-color:' + esc(s.couleur || '#888') + '" data-salle="' + esc(s.id) + '"><span class="nom">' + esc(s.nom) + '</span><span class="art">' + esc(s.artiste) + '</span><span class="etat">' + et + '</span></button>';
   }).join('') + '</div>';
   if (mode === 'jeu') {
     const tous = actives.length > 0 && actives.every(s => etat.salles[s.id].symbole);
-    h += '<div class="carte"><h3>La dernière porte</h3><p class="petit">' + (tous ? 'Les quatre symboles sont posés. La porte a cessé d\'être un mur.' : 'Elle ne s\'ouvre qu\'avec les ' + actives.length + ' symboles. ' + nbSymboles() + ' posé(s).') + '</p>' + (tous ? '<button class="btn" id="btn-porte">S\'avancer vers la porte</button>' : '') + '</div>';
+    h += '<div class="carte"><h3>La dernière porte</h3><p class="petit">' + (tous ? 'Les jetons sont tous au collectorium. La serrure du hall central peut s\'ouvrir.' : 'Elle ne s\'ouvre qu\'avec les ' + actives.length + ' jetons. ' + nbSymboles() + ' posé(s) au collectorium.') + '</p>' + (tous ? '<button class="btn" id="btn-porte">S\'avancer vers la porte</button>' : '') + '</div>';
   } else {
     const s = actives[0];
-    if (s && etat.salles[s.id].symbole) h += '<div class="carte"><h3>Module terminé</h3><p>' + esc(s.verrous.length) + ' verrou(s), ' + etat.salles[s.id].codesRates + ' code(s) refusé(s), ' + Object.values(etat.salles[s.id].indices).reduce((a, n) => a + n, 0) + ' indice(s), ' + esc(mmss((15 * 60) - etat.restant)) + ' de jeu.</p><button class="btn second" id="btn-rejouer">Rejouer le module</button> <button class="btn second" id="btn-editer">Revenir au formulaire</button></div>';
+    if (s && etat.salles[s.id].symbole) h += '<div class="carte"><h3>Boîte terminée</h3><p>' + esc(s.verrous.length) + ' énigme(s), ' + etat.salles[s.id].codesRates + ' code(s) refusé(s), ' + Object.values(etat.salles[s.id].indices).reduce((a, n) => a + n, 0) + ' indice(s), ' + esc(mmss((15 * 60) - etat.restant)) + ' de jeu.</p><button class="btn second" id="btn-rejouer">Rejouer la boîte</button> <button class="btn second" id="btn-editer">Revenir au formulaire</button></div>';
   }
   v.innerHTML = h;
   v.querySelectorAll('[data-salle]').forEach(b => b.onclick = () => {
@@ -281,33 +283,34 @@ function vueVestibule(v) {
 function vueSalle(v) {
   const s = salle(etat.salleCourante), e = etat.salles[s.id];
   let h = '<h2 style="color:' + esc(s.couleur || 'var(--or2)') + '">' + esc(s.nom) + '</h2><p class="petit">' + esc(s.artiste) + (s.dates ? ' · ' + esc(s.dates) : '') + '</p>';
-  if (!e.entree) { h += voix(s.entree || 'Le module se descelle.'); e.entree = true; dire(s.entree); sauver(); }
+  if (!e.entree) { h += voix(s.entree || 'La boîte s\'ouvre.'); e.entree = true; dire(s.entree); sauver(); }
   else if (e._dernierMsg) h += voix(e._dernierMsg.t, e._dernierMsg.qui);
-  h += '<h3>Les verrous</h3>';
+  h += '<h3>Les énigmes</h3>';
   s.verrous.forEach((vr, i) => {
     const ouvert = e.ouverts.includes(vr.id), niv = e.indices[vr.id] || 0;
-    h += '<div class="verrou' + (ouvert ? ' ouvert' : '') + '" data-v="' + esc(vr.id) + '"><p class="lib"><strong>' + (i + 1) + '.</strong> ' + esc(vr.libelle) + '</p>';
-    if (ouvert) h += '<p class="retour ok">Ouvert. ' + esc(vr.juste || '') + '</p>';
+    if (s.suite && !ouvert && i > 0 && !e.ouverts.includes(s.verrous[i - 1].id)) return;
+    h += '<div class="verrou' + (ouvert ? ' ouvert' : '') + '" data-v="' + esc(vr.id) + '"><p class="lib"><strong>' + (i + 1) + '.' + (vr.titre ? ' ' + esc(vr.titre) : '') + '</strong>' + (vr.titre ? '<br>' : ' ') + esc(vr.libelle) + '</p>';
+    if (ouvert) h += '<p class="retour ok">Réussi. ' + esc(vr.juste || '') + '</p>' + (vr.apres ? '<p class="petit"><strong>Ensuite :</strong> ' + esc(vr.apres) + '</p>' : '');
     else {
-      h += '<div class="saisie"><input type="text" autocomplete="off" autocapitalize="off" placeholder="Votre réponse" aria-label="Réponse au verrou ' + (i + 1) + '"><button class="btn">Essayer</button></div><p class="retour" aria-live="polite"></p>';
+      h += '<div class="saisie"><input type="text" autocomplete="off" autocapitalize="off" placeholder="Votre réponse" aria-label="Réponse à l\'énigme ' + (i + 1) + '"><button class="btn">Essayer</button></div><p class="retour" aria-live="polite"></p>';
       h += '<div class="indices"><span class="petit">Indices :</span>';
       for (let n = 1; n <= 3; n++) {
-        if (n <= niv) h += '<button class="btn second" disabled>Niveau ' + n + ' vu</button>';
-        else if (n === niv + 1) h += '<button class="btn second" data-indice="' + n + '">' + (n < 3 ? 'Demander à ' + esc(s.invite && s.invite.nom ? s.invite.nom.split(' ').pop() : 'l\'invité') + ' (niveau ' + n + ')' : 'Demander au musée (niveau 3, −' + (MUSEE.penalite_indice3_minutes || 2) + ' min)') + '</button>';
+        if (n <= niv) h += '<button class="btn second" disabled>Indice ' + n + ' vu</button>';
+        else if (n === niv + 1) h += '<button class="btn second" data-indice="' + n + '">' + (n < 3 ? 'Demander à ' + esc(s.invite && s.invite.nom ? s.invite.nom.split(' ').pop() : 'le peintre') + ' (indice ' + n + ')' : 'Demander la réponse au musée (indice 3, −' + (MUSEE.penalite_indice3_minutes || 2) + ' min)') + '</button>';
       }
       h += '</div>';
-      for (let n = 1; n <= niv; n++) h += '<div class="indice-txt' + (n === 3 ? ' n3' : '') + '"><span class="petit">Niveau ' + n + ' — </span>' + esc((vr.indices || [])[n - 1] || '') + '</div>';
+      for (let n = 1; n <= niv; n++) h += '<div class="indice-txt' + (n === 3 ? ' n3' : '') + '"><span class="petit">Indice ' + n + ' — </span>' + esc((vr.indices || [])[n - 1] || '') + '</div>';
     }
     h += '</div>';
   });
   if (e.symbole) {
-    h += '<div class="carte">' + voix(s.symbole_remis || 'Le module rend son symbole.') + '<p class="centre"><button class="btn" id="btn-vestibule">Poser le symbole au vestibule</button></p></div>';
+    h += '<div class="carte">' + voix(s.symbole_remis || 'La boîte donne son jeton.') + '<p class="centre"><button class="btn" id="btn-vestibule">Poser le jeton au collectorium</button></p></div>';
   }
   if (s.invite) {
     h += '<div class="chat"><h3>Interroger ' + esc(s.invite.nom) + '</h3><p class="petit">' + esc(s.invite.presentation || '') + '</p><div class="fil" id="fil">' + e.fil.map(x => '<p class="q">Vous : ' + esc(x.q) + '</p><p class="r">' + esc(x.r) + '</p>').join('') + '</div>';
     h += '<div class="saisie"><input type="text" id="question" autocomplete="off" placeholder="Posez-lui une question"><button class="btn second" id="btn-question">Demander</button></div></div>';
   }
-  h += '<div class="ligne-btn"><button class="btn second" id="btn-retour">Revenir au vestibule</button></div>';
+  h += '<div class="ligne-btn"><button class="btn second" id="btn-retour">Revenir au hall central</button></div>';
   v.innerHTML = h;
   e._dernierMsg = null;
 
@@ -453,14 +456,14 @@ function panneauMaitre() {
   const actives = sallesActives();
   let h = '<h3>Maître du jeu</h3>';
   if (etat) {
-    h += '<table class="etat"><tr><td>Phase</td><td>' + esc(etat.phase) + (etat.salleCourante ? ' · ' + esc(etat.salleCourante) : '') + '</td></tr><tr><td>Temps</td><td>' + mmss(etat.restant) + (etat.enCours ? ' (en cours)' : ' (suspendu)') + '</td></tr><tr><td>Symboles</td><td>' + nbSymboles() + ' / ' + actives.length + '</td></tr><tr><td>Codes refusés</td><td>' + totalCodesRates() + '</td></tr><tr><td>Indices</td><td>' + totalIndices() + '</td></tr><tr><td>Mémoire</td><td>' + esc(Object.keys(etat.memoire).filter(k => !k.startsWith('_')).join(', ') || '—') + '</td></tr></table>';
+    h += '<table class="etat"><tr><td>Phase</td><td>' + esc(etat.phase) + (etat.salleCourante ? ' · ' + esc(etat.salleCourante) : '') + '</td></tr><tr><td>Temps</td><td>' + mmss(etat.restant) + (etat.enCours ? ' (en cours)' : ' (suspendu)') + '</td></tr><tr><td>Jetons</td><td>' + nbSymboles() + ' / ' + actives.length + '</td></tr><tr><td>Codes refusés</td><td>' + totalCodesRates() + '</td></tr><tr><td>Indices</td><td>' + totalIndices() + '</td></tr><tr><td>Mémoire</td><td>' + esc(Object.keys(etat.memoire).filter(k => !k.startsWith('_')).join(', ') || '—') + '</td></tr></table>';
     h += '<div class="ligne-btn"><button class="btn" id="m-pause">' + (etat.enCours ? 'Suspendre' : 'Reprendre') + '</button><button class="btn second" data-min="1">+1 min</button><button class="btn second" data-min="5">+5 min</button><button class="btn second" data-min="-1">−1 min</button></div>';
-    h += '<h3 style="margin-top:1rem">Les modules</h3>';
+    h += '<h3 style="margin-top:1rem">Les boîtes</h3>';
     for (const s of actives) {
       const e = etat.salles[s.id]; if (!e) continue;
       h += '<div class="bloc"><strong>' + esc(s.nom) + '</strong> <span class="petit">' + esc(s.artiste) + ' · ' + e.ouverts.length + '/' + s.verrous.length + ' · ' + e.codesRates + ' refusé(s)</span><div class="ligne-btn">';
-      s.verrous.forEach((vr, i) => { if (!e.ouverts.includes(vr.id)) h += '<button class="btn second" data-deb="' + esc(s.id) + '|' + esc(vr.id) + '">Ouvrir le verrou ' + (i + 1) + '</button>'; });
-      if (!e.symbole) h += '<button class="btn second" data-sym="' + esc(s.id) + '">Marquer le symbole obtenu</button>';
+      s.verrous.forEach((vr, i) => { if (!e.ouverts.includes(vr.id)) h += '<button class="btn second" data-deb="' + esc(s.id) + '|' + esc(vr.id) + '">Ouvrir l\'énigme ' + (i + 1) + '</button>'; });
+      if (!e.symbole) h += '<button class="btn second" data-sym="' + esc(s.id) + '">Marquer le jeton obtenu</button>';
       h += '<button class="btn second" data-rem="' + esc(s.id) + '">Remise en état</button></div><div class="hidden" id="rem-' + esc(s.id) + '"><ol>' + (s.remise_en_etat || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol><p class="petit">Réponses : ' + s.verrous.map((vr, i) => (i + 1) + ' = ' + esc(vr.reponse)).join(' · ') + '</p></div></div>';
     }
   }
@@ -489,7 +492,7 @@ function panneauMaitre() {
 function salleVide() { return {id: '', nom: '', artiste: '', dates: '', couleur: '#3E5C8A', symbole: '', lettre: '', entree: '', invite: {nom: '', presentation: '', sait: '', ignore: '', refuse: '', voix: '', defaut: ['', '', '', '', ''], reponses: [{mots: ['qui', 'êtes-vous', 'nom'], reponse: ''}, {mots: ['né', 'naissance', 'enfance'], reponse: ''}, {mots: ['mort', 'décès', 'fin'], reponse: ''}, {mots: ['pourquoi', 'ici', 'musée', 'enfermé'], reponse: ''}, {mots: ['tableau', 'œuvre', 'préféré'], reponse: ''}, {mots: ['indice', 'aide', 'bloqué', 'commencer'], reponse: ''}, {mots: ['solution', 'réponse', 'code'], reponse: ''}]}, verrous: [{id: 'v1', libelle: '', reponse: '', variantes: [], juste: '', faux: '', indices: ['', '', '']}], symbole_remis: '', remise_en_etat: ['', '', '']}; }
 function nettoyer(o) { if (Array.isArray(o)) return o.map(nettoyer); if (o && typeof o === 'object') { const r = {}; for (const k of Object.keys(o)) if (!k.startsWith('_aide')) r[k] = nettoyer(o[k]); return r; } return o; }
 function passerEnConception() { mode = 'conception'; etat = null; brouillon = lire(CLE_BROUILLON, null) || salleVide(); location.hash = 'conception'; rendreConception(); }
-function passerEnJeu() { mode = 'jeu'; brouillon = null; location.hash = ''; etat = lire(CLE_ETAT, null); if (!etat || etat.mode !== 'jeu' || JSON.stringify(etat.sallesIds) !== JSON.stringify(SALLES.map(s => s.id))) etat = etatNeuf(SALLES, MUSEE.duree_minutes || 60); rendre(); }
+function passerEnJeu() { mode = 'jeu'; brouillon = null; location.hash = ''; etat = lire(CLE_ETAT, null); if (!etat || etat.mode !== 'jeu' || (etat.version || '') !== (MUSEE.version || '') || JSON.stringify(etat.sallesIds) !== JSON.stringify(SALLES.map(s => s.id))) etat = etatNeuf(SALLES, MUSEE.duree_minutes || 60); rendre(); }
 let ongletC = 'salle';
 function rendreConception() {
   const b = brouillon; const inv = b.invite;
@@ -585,7 +588,7 @@ function verifier(b) {
   await chargerTout();
   $('#btn-maitre').onclick = ouvrirMaitre;
   if (location.hash === '#conception') { mode = 'conception'; brouillon = lire(CLE_BROUILLON, null) || salleVide(); const ec = lire(CLE_ETAT + '_conception', null); etat = (ec && ec.mode === 'conception' && ec.sallesIds[0] === brouillon.id && ec.phase !== 'accueil') ? ec : null; }
-  else { mode = 'jeu'; etat = lire(CLE_ETAT, null); if (!etat || etat.mode !== 'jeu' || JSON.stringify(etat.sallesIds) !== JSON.stringify(SALLES.map(s => s.id))) etat = etatNeuf(SALLES, MUSEE.duree_minutes || 60); }
+  else { mode = 'jeu'; etat = lire(CLE_ETAT, null); if (!etat || etat.mode !== 'jeu' || (etat.version || '') !== (MUSEE.version || '') || JSON.stringify(etat.sallesIds) !== JSON.stringify(SALLES.map(s => s.id))) etat = etatNeuf(SALLES, MUSEE.duree_minutes || 60); }
   if (etat) { etat.enCours = etat.enCours && ['vestibule', 'salle', 'porte'].includes(etat.phase); }
   demarrerTick();
   if ('speechSynthesis' in window) speechSynthesis.getVoices();

@@ -1,302 +1,260 @@
 {
-  "_aide": "Module d'exemple, écrit par les enseignants pour montrer le format. Les groupes remplacent tout. Les faits sur Delvaux sont à vérifier au cours d'histoire de l'art.",
+  "_aide": "Boîte du groupe Delvaux. Recopiée du dossier de travail. Dans ce dossier, l'indice « Dévoiler le titre de l'énigme » signifie que le titre reste caché tant que les joueurs ne demandent pas cet indice : la tablette l'affiche à ce moment-là.",
   "id": "delvaux",
-  "nom": "La gare des heures perdues",
+  "nom": "Salle du second regard",
   "artiste": "Paul Delvaux",
   "dates": "1897–1994",
-  "couleur": "#3E5C8A",
-  "symbole": "L'horloge arrêtée",
+  "couleur": "#A873C9",
+  "symbole": "Le crâne",
   "lettre": "R",
-  "entree": "Vous posez la main sur l'aile de Delvaux. Le module se descelle. À l'intérieur : une gare de nuit, des quais vides, des horloges qui ne disent pas la même heure. Un homme en costume sombre attend sur un banc. Il ne vous regarde pas ; il regarde les trains qui ne partent pas.",
+  "suite": true,
+  "entree": "Voici l'antre de Paul Delvaux. Un lieu plein de lumière qui joue sur le reflet.",
+  "_aide_entree": "Texte repris de la carte 1 du groupe. La case « Quand les joueurs ouvrent la boîte » de la fiche 1 est vide.",
   "invite": {
     "nom": "Paul Delvaux",
-    "presentation": "Peintre belge, né à Antheit en 1897, mort à Furnes en 1994. Cette nuit-là, il attend un train dans la gare qu'il a peinte toute sa vie : quais déserts, éclairage électrique, femmes immobiles qui ne se regardent pas, horloges arrêtées. Il cherche l'heure exacte à laquelle son enfance s'est arrêtée.",
-    "sait": "Sa vie ; les gares de Bruxelles et les petites gares de campagne ; les trains ; De Chirico, qu'il a découvert en 1934 et qui l'a bouleversé ; Magritte, qu'il connaît mais qu'il n'imite pas ; les squelettes du Musée d'histoire naturelle ; les foires de Bruxelles, la Vénus endormie de la baraque Spitzner ; Furnes, où il a fini sa vie.",
-    "ignore": "Tout ce qui est postérieur à 1994. Il ne connaît pas internet, ni les téléphones que les visiteurs tiennent en main.",
-    "refuse": "Il refuse de dire l'heure qu'indiquent ses horloges : « Si je la disais, elle repartirait. »",
-    "voix": "Il vouvoie. Lent, courtois, un peu absent. Il parle des trains comme d'autres parlent des gens. Quand il ne comprend pas, il regarde l'horloge.",
+    "presentation": "Il contemple un train par la fenêtre de la boîte. Des femmes nues, des squelettes et des hommes en costume occupent le train.",
+    "sait": "Né le 23 septembre 1897, mort le 20 juillet 1994, à 96 ans. Il était exilé socialement. Il a créé son propre type de surréalisme. Il grandit dans un monde féminin, avec une mère autoritaire. Il est grand officier de l'ordre de Léopold Ier. Il peint des squelettes, des gares, des femmes nues, des trains, tous figés dans des paysages silencieux et bloqués dans le temps. Il peint de manière réaliste : le surréalisme vient surtout des thèmes. Il rencontre Magritte dans les années 30, ils exposent au Palais des Beaux-Arts. James Ensor lui inspire les squelettes, qui deviennent un sujet récurrent de son œuvre.",
+    "ignore": "",
+    "refuse": "« Devinez par vous-même… »",
+    "voix": "Il vouvoie. Mystérieux, pensif, intrigant. Il répète : « Voyez-vous ma démarche ? »",
     "defaut": [
-      "Delvaux regarde l'horloge, longuement, puis vous : « Pardonnez-moi. Je croyais avoir entendu un train. »",
-      "« Vous me posez là une question que je n'ai jamais peinte. Reformulez, si vous voulez bien. »",
-      "Il incline la tête. « Dans mes gares, personne ne parle. J'ai un peu perdu l'habitude. »",
-      "« Je ne sais pas. Ce n'est pas une réponse, je sais. C'est ce que disent mes tableaux. »",
-      "Il se lève, va jusqu'au quai, revient. « Vous disiez ? »"
+      "Je ne peux éclairer votre lanterne.",
+      "Ai-je l'air de tout savoir ?",
+      "Que voulez-vous ? Passez votre chemin.",
+      "J'ai mal au crâne, repassez plus tard…",
+      "Ma patience a des limites, gare à vous !"
     ],
     "reponses": [
       {
         "mots": [
           "qui",
-          "êtes-vous",
           "nom",
           "présentez"
         ],
-        "reponse": "« Paul Delvaux. Peintre. Né à Antheit, sur la Meuse, en 1897. J'ai passé ma vie à peindre des gares où les trains ne partent jamais, et des femmes qui ne se regardent pas. On m'a dit surréaliste. Je n'ai jamais bien su. »"
+        "reponse": "Paul Delvaux, mais vous savez, je ne suis qu’un peintre qui a simplement tâché, toute sa vie, de glisser un peu de poésie dans le silence des choses."
       },
       {
         "mots": [
           "né",
           "naissance",
-          "enfance",
-          "enfant",
-          "petit"
+          "enfance"
         ],
-        "reponse": "« À Antheit, un village près de Huy. Mon père était avocat à Bruxelles ; nous y avons vécu. Enfant, je dessinais des gares et des trains sur les murs de ma chambre. Ma mère n'aimait pas cela. Elle n'aimait pas grand-chose de ce que j'aimais. »"
+        "reponse": "Je suis né à Antheit en 1897, et j’ai eu une enfance très sage, à rêver devant les gravures de Jules Verne et le passage des trains."
       },
       {
         "mots": [
           "mort",
-          "décès",
-          "décédé",
-          "fin",
-          "vieux"
+          "décès"
         ],
-        "reponse": "Il sourit à peine. « Je suis mort à Furnes, en 1994. Quatre-vingt-seize ans. Beaucoup trop longtemps pour un homme qui a toujours peint la même nuit. »"
-      },
-      {
-        "mots": [
-          "gare",
-          "gares",
-          "train",
-          "trains",
-          "quai",
-          "rail"
-        ],
-        "reponse": "« La gare, c'est le lieu de l'attente. On y est déjà parti et pas encore arrivé. Enfant, je regardais les locomotives à la gare du Luxembourg. Je ne les ai jamais peintes en marche. Un train en marche, c'est du bruit. Un train arrêté, c'est du temps. »"
-      },
-      {
-        "mots": [
-          "horloge",
-          "heure",
-          "montre",
-          "temps",
-          "aiguille",
-          "aiguilles"
-        ],
-        "reponse": "Il détourne les yeux. « Toutes mes horloges indiquent une heure que je ne dirai pas. Si je la disais, elle repartirait. Regardez plutôt celles de cette gare : elles ne sont pas d'accord entre elles, et l'une d'elles a raison. »"
-      },
-      {
-        "mots": [
-          "femme",
-          "femmes",
-          "nue",
-          "nues",
-          "regard",
-          "regardent"
-        ],
-        "reponse": "« Elles ne se regardent pas, vous avez remarqué. Elles sont là, immobiles, comme des statues qui auraient décidé d'attendre. On m'a beaucoup reproché ces femmes. Je crois qu'elles ne sont pas des femmes. Elles sont l'attente elle-même. »"
-      },
-      {
-        "mots": [
-          "squelette",
-          "squelettes",
-          "os",
-          "mort",
-          "crucifixion"
-        ],
-        "reponse": "« Le Musée d'histoire naturelle, à Bruxelles. J'y allais voir les squelettes comme on va voir des amis. Ils ont une élégance que les vivants n'ont pas. Je les ai peints en conversation, en crucifixion, en visite. Personne ne s'en est jamais plaint, sauf l'Église. »"
-      },
-      {
-        "mots": [
-          "chirico",
-          "italien",
-          "influence",
-          "influencé",
-          "découvert"
-        ],
-        "reponse": "« 1934. Une exposition à Bruxelles, Minotaure. Les places vides de De Chirico, les ombres longues, les statues. J'ai compris ce soir-là qu'on pouvait peindre le silence. Tout ce que j'ai fait ensuite vient de là, et je ne m'en cache pas. »"
-      },
-      {
-        "mots": [
-          "magritte",
-          "rené",
-          "surréaliste",
-          "surréalisme",
-          "breton"
-        ],
-        "reponse": "« Magritte, oui. Nous étions de la même ville et du même mot. Mais lui pense avec des images ; moi je rêve avec. Il n'a jamais aimé mes gares. Je n'ai jamais aimé ses pipes. Nous nous respections, de loin. »"
-      },
-      {
-        "mots": [
-          "spitzner",
-          "foire",
-          "baraque",
-          "vénus",
-          "cire"
-        ],
-        "reponse": "« La baraque Spitzner, à la foire du Midi. Une Vénus de cire, endormie, qui respirait grâce à un mécanisme. Des gens payaient pour la voir dormir. J'avais passé trente ans et je n'en suis jamais revenu. Elle est dans presque tous mes tableaux, si vous savez regarder. »"
-      },
-      {
-        "mots": [
-          "furnes",
-          "veurne",
-          "musée",
-          "maison",
-          "habitez",
-          "vivez"
-        ],
-        "reponse": "« Furnes, en Flandre, à la fin. Une petite ville qui a le bon goût de ne pas bouger. Il y a un musée à mon nom, m'a-t-on dit. J'espère qu'ils y ont laissé une horloge arrêtée. »"
-      },
-      {
-        "mots": [
-          "musique",
-          "silence",
-          "bruit",
-          "écoutez",
-          "son"
-        ],
-        "reponse": "« Je peins la nuit, sans musique. Les gens croient que mes tableaux sont silencieux. Ils sont pleins de trains qu'on n'entend pas. »"
-      },
-      {
-        "mots": [
-          "tableau",
-          "œuvre",
-          "oeuvre",
-          "préféré",
-          "meilleur",
-          "connu"
-        ],
-        "reponse": "« On me demande souvent lequel. Les Trains du soir, peut-être, à cause de la lampe. Ou La Ville inquiète, qui m'a pris deux ans. Mais celui que je préfère est toujours celui où l'heure est la plus juste, et je ne vous dirai pas laquelle. »"
+        "reponse": "Je me suis éteint paisiblement à Furnes en 1994, à 96 ans, rejoignant enfin ces grands squelettes silencieux que j’ai tant peints."
       },
       {
         "mots": [
           "pourquoi",
           "ici",
-          "enfermé",
-          "nuit",
-          "minuit",
-          "faites"
+          "musée"
         ],
-        "reponse": "« Pourquoi ici ? Parce qu'un musée la nuit est une gare. Tout le monde est parti et tout est encore là. J'attends un train qui me ramènera à l'heure où j'ai commencé. Vous cherchez la sortie ; je cherche l'arrivée. »"
+        "reponse": "Car il est de mon devoir de présenter mes œuvres aux générations suivantes, afin que, contrairement à moi, elles continuent de vivre avec le temps."
       },
       {
         "mots": [
-          "indice",
-          "aide",
-          "aidez",
-          "bloqué",
-          "bloque",
-          "comment",
-          "commencer",
-          "commence"
+          "tableau",
+          "œuvre",
+          "préféré"
         ],
-        "reponse": "Il désigne le module d'un geste vague. « Commencez par ce qui n'est pas d'accord. Dans une gare, tout devrait dire la même heure. Quand ce n'est pas le cas, l'une des horloges sait quelque chose. »"
+        "reponse": "Je garde une tendresse particulière pour La Messagère du soir, peinte au soir de ma vie, où j’ai simplement cherché à fixer la douceur et le mystère du crépuscule."
+      },
+      {
+        "mots": [
+          "aide",
+          "indice",
+          "bloqué"
+        ],
+        "reponse": "Il m’est important que vous regardiez tous les éléments qui vous entourent, que vous remettiez en question votre environnement."
       },
       {
         "mots": [
           "solution",
-          "réponse",
           "code",
-          "mot de passe",
-          "combinaison",
-          "donnez"
+          "réponse"
         ],
-        "reponse": "« Non. Si je vous la donnais, vous seriez sortis avant d'être arrivés. Regardez encore. Les trains attendent depuis toujours, ils peuvent attendre une minute de plus. »"
+        "reponse": "Vous donner la réponse à l’énigme que je vous impose ne vous aiderait pas : je suis ici pour vous aider à améliorer votre réflexion et votre capacité à observer."
       },
       {
         "mots": [
-          "banc",
-          "assis",
-          "attendez",
-          "attends",
-          "attente"
+          "Quelle",
+          "gare"
         ],
-        "reponse": "« J'attends. C'est ce que font les gens dans les gares, et c'est ce que font les gens dans mes tableaux. La différence, c'est que dans les miens, le train ne vient jamais. Ici, je ne sais pas encore. »"
+        "reponse": "Ce n’est pas une gare véritable que l’on trouve sur une carte, mais un endroit rêvé, né du souvenir des petites haltes de banlieue comme Watermael et du passage solitaire des trams dans la nuit éclairée par la lune."
       },
       {
         "mots": [
-          "lumière",
-          "lampe",
-          "nuit",
-          "électrique",
-          "éclairage",
-          "lune"
+          "jeune",
+          "fille"
         ],
-        "reponse": "« La lumière électrique, dans une gare de nuit. Une ampoule nue, une lune très ronde. Deux lumières qui ne s'aiment pas, et entre elles, tout ce que je voulais peindre. »"
+        "reponse": "Ce n’est personne en particulier, vous savez, juste une apparition silencieuse, un peu à l’image de ma femme Tam, qui reste là à attendre dans le calme de la nuit."
       },
       {
         "mots": [
-          "mère",
-          "père",
-          "parents",
-          "famille",
-          "mariage",
-          "tam"
+          "Tam",
+          "c’est qui"
         ],
-        "reponse": "« Mon père était un homme de loi, ma mère une femme de règles. J'ai aimé une jeune fille, Tam, qu'on m'a interdite. Je l'ai retrouvée vingt ans plus tard, et épousée. Vous comprenez peut-être mieux mes horloges. »"
+        "reponse": "Tam, c’était Anne-Marie, le grand amour de ma vie que j’ai attendu plus de vingt ans et dont la douceur paisible habite presque toutes mes toiles."
       },
       {
         "mots": [
-          "bruxelles",
-          "ville",
-          "belgique",
-          "belge",
-          "pays"
+          "Comment",
+          "morte"
         ],
-        "reponse": "« Bruxelles, la gare du Luxembourg, les tramways, le Musée d'histoire naturelle, la foire du Midi. Une ville où l'on peut être surréaliste sans le savoir. C'est un pays de brume et de briques. On y rêve bien. »"
+        "reponse": "Elle s’est doucement éteinte de vieillesse en décembre 1989, à quatre-vingt-six ans, me laissant seul et sans plus aucun désir de reprendre mes pinceaux."
+      },
+      {
+        "mots": [
+          "Lune"
+        ],
+        "reponse": "Vous savez, la lune est une compagne très discrète dans mes nuits ; elle éclaire doucement le silence, mais elle ne montre jamais qu’une seule moitié d’elle-même."
+      },
+      {
+        "mots": [
+          "endroit",
+          "date"
+        ],
+        "reponse": "C’était en 1944, pendant la guerre, cet endroit est né du souvenir paisible du Muséum des sciences naturelles de Bruxelles, où j’allais souvent dessiner dans le silence."
+      },
+      {
+        "mots": [
+          "squelette",
+          "corps"
+        ],
+        "reponse": "Ce n’est personne en particulier, vous savez, je ne les ai jamais vus comme des images de la mort, mais simplement comme des êtres paisibles qui continuent doucement à vivre et à observer le monde."
+      },
+      {
+        "mots": [
+          "que font-ils",
+          "faire",
+          "ils font"
+        ],
+        "reponse": "Ils sont simplement réunis autour de cette grande coquille pour l’examiner et bavarder tranquillement, comme s’ils poursuivaient sans bruit leurs petites occupations de vivants."
+      },
+      {
+        "mots": [
+          "coquille",
+          "composition",
+          "pièce"
+        ],
+        "reponse": "On s’attarde souvent sur la coquille, mais pour moi, l’âme du tableau réside aussi dans la perspective de cette grande galerie de pierre qui les entoure."
+      },
+      {
+        "mots": [
+          "architecture",
+          "pilier",
+          "galerie",
+          "logique"
+        ],
+        "reponse": "Si vous suivez la perspective, vous verrez que l’espace est mesuré avec soin, chaque soutien de pierre marque un pas de plus dans le silence de la galerie."
+      },
+      {
+        "mots": [
+          "lieu",
+          "période"
+        ],
+        "reponse": "C’était en 1980, au soir de ma vie, j’ai peint ce rivage paisible, inspiré par le bord de mer à Saint-Idesbald, juste à l’heure douce où le jour s’efface devant la nuit."
+      },
+      {
+        "mots": [
+          "femmes",
+          "voir",
+          "premier",
+          "plan"
+        ],
+        "reponse": "Oh, ce ne sont pas des personnes réelles que l’on pourrait nommer, simplement deux présences féminines silencieuses, comme de douces apparitions venues recueillir le calme du crépuscule au bord de la mer."
+      },
+      {
+        "mots": [
+          "regarde",
+          "quoi"
+        ],
+        "reponse": "Elles ne regardent rien de bien précis, vous savez, elles contemplent paisiblement la mer et l’horizon lointain, là où les dernières lueurs du jour s’effacent devant la nuit."
       }
     ]
   },
   "verrous": [
     {
       "id": "v1",
-      "libelle": "L'heure vraie. Trois horloges sur les cartes de la gare ; une seule est d'accord avec le tableau des départs. Tapez l'heure qu'elle indique, en quatre chiffres.",
-      "reponse": "2347",
+      "libelle": "Quel secret renferme « Solitude » ?",
+      "reponse": "clé",
       "variantes": [
-        "23h47",
-        "23:47",
-        "23 47",
-        "23 h 47"
+        "clé 1",
+        "clef",
+        "la clé",
+        "une clé",
+        "la clef",
+        "une clef"
       ],
-      "juste": "Une horloge s'arrête pour de bon. Delvaux, sans se lever : « Vous l'avez trouvée. C'est l'heure où le dernier train aurait dû partir. »",
-      "faux": "Les trois horloges continuent de se contredire.",
+      "juste": "La face cachée n'a donc plus de secret pour vous.",
+      "faux": "Le train n'est pas encore en gare.",
       "indices": [
-        "Delvaux : « Dans une gare, tout devrait dire la même heure. Quand ce n'est pas le cas, regardez ce qui est écrit noir sur blanc, pas ce qui est peint. »",
-        "Delvaux : « Le tableau des départs ne ment jamais, il est trop administratif pour cela. Une seule horloge est d'accord avec lui. Le train de nuit, dernière ligne. »",
-        "L'horloge de droite indique vingt-trois heures quarante-sept, comme la dernière ligne du tableau des départs. La réponse est 2347."
-      ]
+        "Delvaux : « Passer un second regard sur les choses permet de remarquer des détails. »",
+        "Le titre de cette énigme : « La face cachée ».",
+        "« Je suis l'opposé du soleil. »"
+      ],
+      "apres": "Retournez la carte."
     },
     {
       "id": "v2",
-      "libelle": "Le nom de la gare. Le panneau est effacé ; les cinq cartes billets portent chacune une lettre dorée. Remettez-les dans l'ordre du voyage.",
-      "reponse": "wanze",
+      "libelle": "Allez au fond des choses, mais pas trop loin non plus.",
+      "reponse": "9",
       "variantes": [
-        "gare de wanze",
-        "wanze-sur-meuse"
+        "9 piliers",
+        "neuf",
+        "neuf piliers"
       ],
-      "juste": "Le panneau se lit à nouveau. Delvaux ferme les yeux. « On y est. La gare de mon enfance. Je n'y suis pas retourné depuis. »",
-      "faux": "Les lettres retombent dans le désordre.",
+      "juste": "Vous avez les fondations de la résolution de cette énigme.",
+      "faux": "Vous êtes loin du compte.",
       "indices": [
-        "Delvaux : « Le voyage part de Bruxelles et remonte la Meuse. Les billets sont numérotés, on ne les lit pas dans n'importe quel ordre. »",
-        "Delvaux : « C'est la commune de mon village natal, sur la Meuse, près de Huy. Cinq lettres, une seule syllabe quand on la prononce. »",
-        "Les billets, rangés par numéro, donnent W-A-N-Z-E. La gare s'appelle Wanze."
-      ]
+        "Le titre de cette énigme : « Ilipers ».",
+        "Delvaux : « Trouvez vos fondations. »",
+        "Le titre est la réponse, mais déguisée."
+      ],
+      "apres": "Cherchez la réponse de l'énigme suivante sur la même carte."
     },
     {
       "id": "v3",
-      "libelle": "Le quai. Les femmes des cartes regardent chacune dans une direction. Une seule regarde un train. Son quai est le bon.",
+      "libelle": "Plongez dans votre ouïe !",
+      "reponse": "24",
+      "variantes": [
+        "vingt-quatre",
+        "vingt quatre"
+      ],
+      "juste": "Vous naviguez vers la bonne direction.",
+      "faux": "Oups, vous avez perdu le cap !",
+      "indices": [
+        "Le titre de cette énigme : « L'appel de la mer ».",
+        "Delvaux : « Penchez-vous sur les détails. »",
+        "Le coquillage, bon sang !"
+      ],
+      "apres": "Avec les trois premiers chiffres du code, ouvrez le cadenas : vous obtenez la carte 4."
+    },
+    {
+      "id": "v4",
+      "libelle": "Explorez le dernier tunnel.",
       "reponse": "7",
       "variantes": [
-        "quai 7",
         "sept",
-        "quai sept",
-        "07"
+        "7 couleurs",
+        "7 couleurs de l'arc-en-ciel",
+        "sept couleurs"
       ],
-      "juste": "Le train du quai sept allume ses lampes. Delvaux se lève enfin. « Voilà. Prenez l'horloge, elle est à vous. Elle ne repartira pas. »",
-      "faux": "Le quai reste désert.",
+      "juste": "Bravo, vous êtes maintenant illuminé.",
+      "faux": "Vous n'êtes pas encore en arc-en-ciel.",
       "indices": [
-        "Delvaux : « Dans mes tableaux, personne ne se regarde. Alors quand quelqu'un regarde quelque chose, c'est important. »",
-        "Delvaux : « Suivez le regard de la seule femme qui n'est pas de profil. Il tombe sur un numéro de quai, pas sur un visage. »",
-        "La femme de la carte 14 regarde de face vers le quai numéro 7. La réponse est 7."
-      ]
+        "Le titre de cette énigme : « Au bout du tunnel ».",
+        "Delvaux : « Pensez à l'arc-en-ciel. »",
+        "La lumière est composée des sept couleurs de l'arc-en-ciel."
+      ],
+      "apres": "Terminez en entrant le code dans le cadenas."
     }
   ],
-  "symbole_remis": "Le module rend son symbole : une horloge arrêtée, en carton doré, à poser dans l'encoche de l'aile bleue du vestibule. Delvaux reste sur son banc. Il ne partira pas avec vous ; il a son propre train.",
-  "remise_en_etat": [
-    "Rassembler les cartes horloges (1 à 3) et les remettre face cachée sous le tableau des départs.",
-    "Remettre les cinq billets dans la pochette, dans le désordre.",
-    "Ranger les cartes femmes (10 à 15) en pile, la 14 au milieu.",
-    "Reprendre le symbole dans l'encoche du vestibule et le glisser dans l'enveloppe du fond.",
-    "Refermer le module et reposer le sceau adhésif.",
-    "Vérifier dans le compagnon que la salle est réinitialisée."
-  ]
+  "symbole_remis": "[À écrire par le groupe] Vous avez terminé la boîte de Paul Delvaux. Prenez le jeton et posez-le au collectorium.",
+  "remise_en_etat": []
 }

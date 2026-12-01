@@ -1,93 +1,373 @@
 {
-  "_aide": "Module provisoire écrit par les enseignants pour que le jeu complet se teste. Le groupe le remplace entièrement par son propre fichier.",
+  "_aide": "Boîte du groupe Ensor. Recopiée du document « Travail final James Ensor Script-scénario » déposé sur Teams. Orthographe corrigée. Le texte de fin, écrit à la troisième personne (« les joueurs devront »), a été mis au « vous ».",
   "id": "ensor",
   "nom": "La salle des masques",
   "artiste": "James Ensor",
   "dates": "1860–1949",
-  "couleur": "#8A3E3E",
-  "symbole": "Le masque",
+  "couleur": "#D8C52A",
+  "symbole": "Le bouffon",
   "lettre": "E",
-  "entree": "L'aile d'Ensor se descelle. Une foule de masques en carton vous regarde, et l'un d'eux, au fond, a un visage.",
+  "suite": true,
+  "entree": "Vous retrouvez des masques, plusieurs masques de carnaval. Normaux comme dérangeants, ils sont partout. Des peintures colorées dont les scènes sont des personnes portant des masques de carnaval. Vous avez une étrange sensation que ces personnes peintes vous observent.",
   "invite": {
     "nom": "James Ensor",
-    "presentation": "Peintre ostendais, né et mort à Ostende. Cette nuit-là, il tient la boutique de souvenirs de sa mère, pleine de masques de carnaval, et il compte les visiteurs qui n'osent pas en essayer un.",
-    "sait": "À compléter par le groupe.",
-    "ignore": "Tout ce qui est postérieur à sa mort.",
-    "refuse": "La solution des énigmes de sa salle.",
-    "voix": "Il tutoie, moqueur, rapide. Il rit de ce qui fait peur.",
+    "presentation": "James Ensor est devenu un esprit vengeur et farceur. Il n'est pas là pour vous blesser physiquement mais mentalement : il fera tout pour vous humilier et vous faire perdre espoir.",
+    "sait": "Il est né à Ostende en 1860. On connaît peu sa vie privée, car il en a décidé ainsi. Il avait une obsession pour les toilettes et la scatologie. Il meurt à l'hôpital du Sacré-Cœur d'Ostende. Peintre, graveur et dessinateur ostendais de l'avant-garde belge, il passe de l'impressionnisme lumineux de ses débuts à un univers satirique peuplé de masques de carnaval, de squelettes et de foules grotesques (L'Entrée du Christ à Bruxelles en 1889). Il tourne en dérision l'hypocrisie bourgeoise, politique et artistique de son époque. Dessin caricatural, touche épaisse au couteau, couleurs acides. Il a connu Fernand Khnopff et Willy Finch (amis de l'école des Beaux-Arts) et James Frederic Ensor, son père.",
+    "ignore": "L'art contemporain, l'internet.",
+    "refuse": "Il donne de mauvaises informations et de faux conseils, sur un ton sarcastique et moqueur.",
+    "voix": "Il tutoie. Mordant, théâtral, volubile. Il répète : « La lumière, la lumière ! »",
     "defaut": [
-      "Ensor éclate de rire. « Redis ça avec un masque, on verra si c'est plus clair. »",
-      "« Je n'ai pas entendu. La foule fait du bruit, même en carton. »",
-      "« Tu poses des questions comme un critique. Pose-les comme un carnaval. »",
-      "Il hausse les épaules. « Demande au squelette, là. Il a plus de patience que moi. »",
-      "« Quoi ? Ostende m'a rendu sourd d'une oreille, le vent. Répète. »"
+      "Tu crois tout ce que tu lis sur les grandes bannières, petit naïf ? Les titres sont faits pour tromper les curieux et leur faire perdre de précieuses minutes… Si tu veux la vraie date, cherche plutôt quand mon pinceau a posé sa toute dernière touche de couleur !",
+      "Tu tournes en rond comme un poisson hors de l'eau ! Répète donc mon nom à voix haute, écoute la musique des syllabes sur les quais d'Ostende, et regarde ce que mes squelettes se disputent avec tant d'ardeur…",
+      "Tu m'as déjà oublié ? On t'a pourtant prévenu de ne jamais me croire sur parole ! Relis mes affirmations à l'envers : l'endroit précis où je jure que la clef ne se trouve jamais est justement celui où mes mains l'ont glissée…",
+      "Ne te laisse pas hypnotiser par les sourires figés de mes masques, sinon tu resteras coincé ici pour l'éternité ! Lève les yeux au-dessus de leurs visages : compte les chapeaux et les coiffes qui dominent la foule, et marie ce chiffre à l'année de cette toile !",
+      "La lumière, la lumière ! Tu as enfin trouvé le coffre derrière mon visage, mais tes doigts tremblent devant les chiffres ? Suis simplement l'ordre des rayons de lumière peints sur le métal, du plus clair au plus sombre, pour aligner tes quatre trouvailles."
     ],
     "reponses": [
       {
         "mots": [
           "qui",
-          "êtes-vous",
           "nom",
           "présentez"
         ],
-        "reponse": "« James Ensor, Ostende, 1860. Peintre, graveur, et vendeur de coquillages par héritage. On m'a fait baron sur le tard ; les masques ont bien ri. »"
+        "reponse": "Je me nomme James Ensor ! Peintre belge, passé de l'impressionnisme aux masques les plus grotesques et précurseur du surréalisme. Ne crois surtout pas que nous allons devenir amis-amis, petit curieux"
+      },
+      {
+        "mots": [
+          "né",
+          "naissance",
+          "enfance"
+        ],
+        "reponse": "Je suis né le 13 avril 1860 à Ostende, au bord de la mer du Nord. J'ai grandi dans le grenier au-dessus du magasin de souvenirs de mes parents, entouré de coquillages, de squelettes et de masques de carnaval. C'est là que ma folie artistique est née !"
+      },
+      {
+        "mots": [
+          "mort",
+          "décès"
+        ],
+        "reponse": "Mon âme s'est éteinte du monde des vivants le 19 novembre 1949, à Ostende. Quel gâchis ! Ma maladie a certes fini par prendre le dessus sur mon corps, mais jamais sur mon art"
+      },
+      {
+        "mots": [
+          "pourquoi",
+          "ici",
+          "musée"
+        ],
+        "reponse": "Mon âme est prisonnière dans cette pièce depuis presque 80 ans maintenant… Enfermé ici, seul avec tous ces masques… et tu vas toi aussi rejoindre ma collection !"
+      },
+      {
+        "mots": [
+          "tableau",
+          "œuvre",
+          "préféré"
+        ],
+        "reponse": "Mon chef-d'œuvre absolu, c'est L'Entrée du Christ à Bruxelles en 1889 ! J'y ai jeté toute la foule hypocrite, les fanfares et les masques d'Ostende dans un déluge de lumière acide. Tu ne verras jamais rien d'aussi grandiose !"
+      },
+      {
+        "mots": [
+          "aide",
+          "indice",
+          "bloqué"
+        ],
+        "reponse": "Un indice ? Quelle fainéantise ! Il va falloir mériter mon aide pour avoir la réponse."
+      },
+      {
+        "mots": [
+          "solution",
+          "code",
+          "réponse"
+        ],
+        "reponse": "Tu crois vraiment que je vais te donner le code sur un plateau d'argent ? Cherche plutôt dans les détails de mes toiles et méfie-toi de mes paroles, ou tu resteras enfermé ici pour toujours !"
       },
       {
         "mots": [
           "masque",
           "masques",
-          "cache",
-          "cacher",
+          "carnaval"
+        ],
+        "reponse": "Ces masques ne cachent rien, ils révèlent la vraie nature grotesque des gens ! J'ai grandi au milieu d'eux dans la boutique de souvenirs de ma mère à Ostende. Regarde-les bien, l'un d'eux te joue peut-être un tour…"
+      },
+      {
+        "mots": [
+          "squelette",
+          "squelettes",
+          "mort"
+        ],
+        "reponse": "Pourquoi je peins autant de squelettes ? Parce que face à la mort, bourgeois, juges et visiteurs sont tous aussi ridicules les uns que les autres ! Hahaha !"
+      },
+      {
+        "mots": [
+          "lumière",
+          "couleur",
+          "couleurs"
+        ],
+        "reponse": "La lumière, la lumière ! Elle est ma seule déesse, la fille du soleil d'Ostende ! Contrairement aux croûtes sombres des académiciens, mes couleurs acides crient sur la toile !"
+      },
+      {
+        "mots": [
+          "Christ",
+          "Bruxelles",
+          "1889",
+          "1888"
+        ],
+        "reponse": "Ah, L'Entrée du Christ à Bruxelles ! Une immense foule en délire où personne ne regarde vraiment le Christ au milieu du vacarme. Et fais bien attention aux dates sur mes bannières, elles adorent piéger les naïfs…"
+      },
+      {
+        "mots": [
+          "intrigue",
+          "chapeau",
+          "chapeaux"
+        ],
+        "reponse": "Dans L'Intrigue, tout n'est que commérages et regards en coin derrière le carton-pâte. Lève un peu les yeux au-dessus des masques et compte bien ce qu'ils portent sur la tête !"
+      },
+      {
+        "mots": [
+          "autoportrait",
+          "portrait",
           "visage"
         ],
-        "reponse": "« Un masque ne cache rien. Il montre ce que le visage n'osait pas. Regarde la foule : le seul qui a l'air faux, c'est celui qui n'en porte pas. »"
+        "reponse": "Tu admires mon Autoportrait aux masques ? Je trône fièrement au milieu de mes créatures, et je garde un œil sur tout ce qui se passe dans cette pièce. Méfie-toi de ce qui se cache tout près de mon cadre !"
       },
       {
         "mots": [
-          "mort",
-          "décès",
-          "fin"
+          "hareng",
+          "poisson",
+          "blague"
         ],
-        "reponse": "« 1949, à Ostende, évidemment. Où voulais-tu que je meure ? »"
+        "reponse": "Tu oses te moquer de mon nom comme ces idiots de critiques bruxellois ? \"Art Ensor\", \"hareng saur\"… Hahaha ! J'en ai même peint un tableau où deux squelettes se disputent ma tête de poisson !"
       },
       {
         "mots": [
-          "indice",
-          "aide",
-          "bloqué",
-          "comment",
-          "commencer",
-          "solution",
-          "réponse",
-          "code"
+          "coffre",
+          "serrure",
+          "clef"
         ],
-        "reponse": "« Je ne donne rien. Mais je te dis ceci : dans une foule de masques, cherche celui qui ne rit pas. »"
+        "reponse": "Tu cherches une clef ou un coffre pour t'échapper ? Hahaha ! Ce n'est pas en me posant des questions que la serrure va tourner toute seule, petit curieux !"
+      },
+      {
+        "mots": [
+          "trésor",
+          "or",
+          "gagner"
+        ],
+        "reponse": "Mon trésor est bien trop précieux pour finir entre tes mains maladroites ! Il appartient à la lumière et aux masques, pas aux visiteurs pressés comme toi."
+      },
+      {
+        "mots": [
+          "temps",
+          "minute",
+          "malus"
+        ],
+        "reponse": "Tic-tac, tic-tac… Tu entends le temps qui file ? Chaque fausse piste te rapproche un peu plus de l'éternité dans ma salle des masques !"
+      },
+      {
+        "mots": [
+          "sortir",
+          "sortie",
+          "porte"
+        ],
+        "reponse": "Sortir d'ici ? Mais pourquoi voudrais-tu quitter une si belle compagnie ? Mes masques viennent tout juste de commencer à t'apprécier !"
+      },
+      {
+        "mots": [
+          "fou",
+          "folie",
+          "peur"
+        ],
+        "reponse": "Moi, fou ? C'est le monde entier qui est fou et hypocrite, moi je ne fais que lui tendre un miroir ! Et si tu ne te dépêches pas, c'est toi qui vas perdre la tête ici."
+      },
+      {
+        "mots": [
+          "Ostende",
+          "mer",
+          "ville"
+        ],
+        "reponse": "Ostende est mon royaume, ma ville natale au bord de la mer du Nord ! C'est sa lumière changeante et son carnaval qui ont nourri toute mon œuvre. Je ne l'ai presque jamais quittée."
+      },
+      {
+        "mots": [
+          "ami",
+          "amis",
+          "Khnopff",
+          "Finch"
+        ],
+        "reponse": "J'ai fréquenté quelques esprits libres aux Beaux-Arts comme Fernand Khnopff et Willy Finch, ou encore mon amie intime Mariette Rousseau. Pour le reste, je préfère la compagnie de mes masques à celle des hommes !"
+      },
+      {
+        "mots": [
+          "femme",
+          "marié",
+          "amour"
+        ],
+        "reponse": "Me marier ? Quelle drôle d'idée ! J'ai gardé ma liberté toute ma vie, entouré de mes pinceaux, de mon harmonium et de quelques muses fidèles comme Mariette Rousseau."
+      },
+      {
+        "mots": [
+          "famille",
+          "mère",
+          "père"
+        ],
+        "reponse": "Mon père était un rêveur anglais qui m'a encouragé à peindre, tandis que ma mère tenait une boutique de curiosités pleine de masques et de coquillages. C'est dans leur grenier que tout a commencé !"
+      },
+      {
+        "mots": [
+          "musique",
+          "piano",
+          "harmonium"
+        ],
+        "reponse": "Tu crois que je ne sais que peindre ? Je compose aussi de la musique sur mon harmonium ! Les couleurs et les notes sont sœurs, elles font vibrer l'âme !"
+      },
+      {
+        "mots": [
+          "critique",
+          "critique",
+          "académie"
+        ],
+        "reponse": "Ne me parle pas de ces imbéciles de l'Académie et des critiques d'art ! Ils ont rejeté mes toiles pendant des années parce qu'ils avaient peur de ma lumière !"
+      },
+      {
+        "mots": [
+          "Vingt",
+          "groupe",
+          "salon"
+        ],
+        "reponse": "Avec le groupe des Vingt à Bruxelles, nous avons secoué la peinture belge ! Mais même là-bas, mes œuvres dérangeaient trop les esprits étriqués."
+      },
+      {
+        "mots": [
+          "bonjour",
+          "salut",
+          "coucou"
+        ],
+        "reponse": "Tiens, un visiteur poli ! Bonjour à toi, petit intrus. Profite bien de ton séjour parmi mes masques, il risque d'être très long…"
+      },
+      {
+        "mots": [
+          "merci",
+          "gentil",
+          "sympa"
+        ],
+        "reponse": "Ne me remercie pas trop vite ! Si tu crois que je te veux du bien, tu es encore plus naïf que tu en as l'air."
+      },
+      {
+        "mots": [
+          "internet",
+          "téléphone",
+          "portable"
+        ],
+        "reponse": "Qu'est-ce que c'est que ce charabia ? Ton \"internet\" et tes machines modernes n'existaient pas en 1949 ! Ne me parle pas de ces sorcelleries d'après ma mort !"
+      },
+      {
+        "mots": [
+          "toilettes",
+          "pipi",
+          "caca",
+          "besoins"
+        ],
+        "reponse": "Tu oses aborder un sujet aussi délicat ? Il n'y a rien de plus drôle que de rabaisser l'orgueil des grands bourgeois en montrant les petits besoins de la nature humaine ! Même dans mes dessins, j'adore leur rappeler qu'ils ne valent pas mieux que tout le monde !"
       }
     ]
   },
   "verrous": [
     {
       "id": "v1",
-      "libelle": "Le visage. Parmi les douze masques des cartes, un seul cache un visage qui ne rit pas. Tapez son numéro.",
-      "reponse": "9",
+      "titre": "La foule en délire",
+      "libelle": "La foule crie une date sur les bannières, mais Ensor adore piéger les naïfs. Trouvez la véritable année où son pinceau a achevé cette toile, en quatre chiffres.",
+      "reponse": "1888",
       "variantes": [
-        "neuf",
-        "carte 9",
-        "09"
+        "1 888"
       ],
-      "juste": "Le masque tombe. Ensor : « Voilà. C'est moi, évidemment. Prends le masque, il te va mieux qu'à lui. »",
-      "faux": "La foule rit un peu plus fort.",
+      "juste": "Les trompettes du carnaval se taisent un instant. Vous avez déjoué le premier piège d'Ensor.",
+      "faux": "Les masques éclatent de rire : vous êtes tombé dans le panneau de la bannière !",
       "indices": [
-        "Ensor : « Regarde les bouches, pas les yeux. Les yeux mentent, c'est leur métier. »",
-        "Ensor : « Onze rient. Compte les dents. Celui qui n'en montre pas est celui que tu cherches. »",
-        "Le masque de la carte 9 a la bouche fermée. La réponse est 9."
-      ]
+        "Ensor : « Tu crois tout ce que tu lis sur les grandes bannières, petit naïf ? Les titres sont faits pour tromper les curieux… »",
+        "Ensor : « Ne te fie pas à l'année affichée en grand sur la toile. Cherche plutôt sur le cartel quand mon pinceau a posé sa toute dernière touche de couleur ! »",
+        "Bien que titré « 1889 », le tableau a été peint en 1888. Le code est 1888."
+      ],
+      "apres": "Retournez la carte 5 (premier rayon de lumière)."
+    },
+    {
+      "id": "v2",
+      "titre": "Le jeu de mots du Hareng",
+      "libelle": "Répétez le nom du peintre à voix haute et observez ce que ses deux squelettes se disputent avec acharnement. Écrivez le nom de cet objet en lettres majuscules.",
+      "reponse": "HARENG",
+      "variantes": [
+        "HARENG SAUR",
+        "HARENG-SAUR",
+        "LE HARENG",
+        "LE HARENG SAUR",
+        "UN HARENG",
+        "UN HARENG SAUR"
+      ],
+      "juste": "Les mâchoires des squelettes se desserrent. Vous avez percé la plaisanterie favorite d'Ensor.",
+      "faux": "Les squelettes claquent des dents : écoutez mieux la musique de son nom !",
+      "indices": [
+        "Ensor : « Tu tournes en rond comme un poisson hors de l'eau ! Répète donc mon nom à voix haute sur les quais d'Ostende… »",
+        "Ensor : « Écoute bien les syllabes de « Art Ensor » et regarde ce que mes deux squelettes se disputent au centre du tableau de 1891. »",
+        "« Art Ensor » se prononce comme « hareng saur », le poisson tenu par les squelettes. Le code est HARENG."
+      ],
+      "apres": "Retournez la carte 9 (deuxième rayon de lumière)."
+    },
+    {
+      "id": "v3",
+      "titre": "Le secret de L'Intrigue",
+      "libelle": "Ne vous fiez pas aux sourires figés de « L'Intrigue ». Comptez les chapeaux et coiffes au-dessus des masques, puis accolez ce chiffre devant l'année du tableau (cinq chiffres au total).",
+      "reponse": "71890",
+      "variantes": [
+        "7 1890",
+        "7-1890"
+      ],
+      "juste": "Les commérages cessent aussitôt. Vous avez percé le secret de L'Intrigue !",
+      "faux": "Les visages masqués chuchotent dans votre dos : recomptez bien ce qui dépasse au-dessus de leurs têtes !",
+      "indices": [
+        "Ensor : « Ne te laisse pas hypnotiser par les sourires figés de mes masques ! Lève les yeux au-dessus de leurs visages… »",
+        "Ensor : « Ne compte pas les chapeaux et les coiffes qui dominent la foule dans L'Intrigue, ça ne te servira à rien, et je ne te conseille pas de placer ce chiffre juste devant l'année de cette toile (1890). »",
+        "On compte 7 chapeaux et coiffes dans « L'Intrigue », peint en 1890. Le code est 71890."
+      ],
+      "apres": "Retournez la carte 17 (quatrième rayon de lumière)."
+    },
+    {
+      "id": "v4",
+      "titre": "Le mensonge du Peintre",
+      "libelle": "Ensor ment comme il respire. Repérez son affirmation mensongère et trouvez le code à quatre chiffres dissimulé à l'endroit qu'il nie farouchement.",
+      "reponse": "1899",
+      "variantes": [
+        "1 899"
+      ],
+      "juste": "Un déclic résonne derrière le cadre ! Vous venez de mettre la main sur la mini clef de la serrure.",
+      "faux": "Le regard d'Ensor vous suit avec ironie : relisez ses mensonges à l'envers !",
+      "indices": [
+        "Ensor : « Tu m'as déjà oublié ? On t'a pourtant prévenu de ne jamais me croire sur parole ! Relis mes affirmations à l'envers… »",
+        "Ensor : « L'endroit précis où je jure que la clef et le code ne se trouvent jamais, derrière mon propre portrait, est justement celui où mes mains les ont glissés ! »",
+        "L'affirmation mensongère désigne le dos de l'« Autoportrait aux masques » (1899). Le code gravé derrière est 1899."
+      ],
+      "apres": "Récupérez la mini clef et retournez la carte 13 (troisième rayon de lumière)."
+    },
+    {
+      "id": "v5",
+      "titre": "Le coffre de la Déesse Lumière",
+      "libelle": "Le coffre derrière l'autoportrait est à portée de main. Alignez vos quatre trouvailles en suivant les rayons de lumière peints sur le métal, du plus clair au plus sombre.",
+      "reponse": "1890",
+      "variantes": [
+        "1 890"
+      ],
+      "juste": "La porte blindée du coffre s'ouvre dans un éclat doré ! Le trésor d'Ensor et la clef de sortie sont à vous !",
+      "faux": "Le coffre reste verrouillé : la lumière d'Ensor exige un ordre parfait, du plus clair au plus sombre !",
+      "indices": [
+        "Ensor : « La lumière, la lumière ! Tu as enfin trouvé le coffre derrière mon visage, mais tes doigts tremblent devant les chiffres ? »",
+        "Ensor : « Suis simplement l'ordre des rayons de lumière peints sur le métal, pour l'amour de Dieu ! Du plus clair au plus sombre, pour aligner les quatre chiffres de tes cartes-indices. »",
+        "Du rayon le plus clair au plus sombre, les cartes 5, 9, 13 et 17 donnent 1, 8, 9 et 0. Le code final est 1890."
+      ],
+      "apres": "Ouvrez le compartiment final : il contient le trésor d'Ensor et la clef de sortie."
     }
   ],
-  "symbole_remis": "Le module rend son symbole : un masque doré, à poser dans l'encoche rouge du vestibule.",
+  "symbole_remis": "Sur le tableau « Autoportrait aux masques », vers le bas du cadre, se trouve une mini serrure. Grâce à la clef trouvée pendant les énigmes, vous ouvrez le coffre-fort caché derrière le tableau. Vous y trouvez le trésor d'Ensor, avec une clef étrange qui sera votre porte de sortie.",
   "remise_en_etat": [
-    "Remettre les cartes dans l'ordre.",
-    "Reprendre le symbole.",
-    "Refermer le module."
+    "Replacer le trésor d'Ensor et la clef de sortie dans le coffret verrouillé et refermer le coffre.",
+    "Remettre les cartes-indices 5, 9, 13 et 17 face cachée (côté rayon de lumière caché) à leur emplacement.",
+    "Glisser la mini clef métallique sous la carte 12 (dos du cadre de l'Autoportrait aux masques).",
+    "Trier les cartes 1 à 18 dans l'ordre croissant (1 au-dessus, 18 en dessous).",
+    "Rassembler les 4 jetons « Malus » jaunes d'Ensor dans leur sachet à part.",
+    "Placer les cartes triées, les jetons et le coffret fermé dans la boîte, puis refermer le couvercle."
   ]
 }

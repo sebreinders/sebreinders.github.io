@@ -1,97 +1,233 @@
 {
-  "_aide": "Module provisoire écrit par les enseignants pour que le jeu complet se teste. Le groupe le remplace entièrement par son propre fichier.",
+  "_aide": "Boîte du groupe Anna Boch. Recopiée du dossier de travail. Deux corrections : les réponses 12 et 13 étaient inversées ; la réponse 7 (solution) est remplacée par le refus écrit dans la fiche 2.",
   "id": "boch",
-  "nom": "Le jardin à distance",
+  "nom": "Au fil des toiles",
   "artiste": "Anna Boch",
   "dates": "1848–1936",
-  "couleur": "#4E7A4E",
-  "symbole": "La touche de couleur",
+  "couleur": "#D9879B",
+  "symbole": "Le pinceau",
   "lettre": "V",
-  "entree": "L'aile d'Anna Boch se descelle. Une toile posée trop près : des points de couleur qui ne font pas encore une image. Une femme en tenue de voyage recule de deux pas et vous invite à faire de même.",
+  "suite": true,
+  "entree": "[À écrire par le groupe] Vous ouvrez la boîte d'Anna Boch.",
   "invite": {
     "nom": "Anna Boch",
-    "presentation": "Peintre et collectionneuse, née à Saint-Vaast, morte à Ixelles. Membre des XX. Cette nuit-là, elle accroche et décroche un tableau qu'elle ne parvient pas à voir d'assez loin.",
-    "sait": "À compléter par le groupe.",
-    "ignore": "Tout ce qui est postérieur à sa mort.",
-    "refuse": "La solution des énigmes de sa salle.",
-    "voix": "Elle vouvoie, précise, chaleureuse. Elle parle de lumière comme d'une personne qu'on attend.",
+    "presentation": "Le fantôme d'Anna Boch revient hanter le musée pour retrouver une partie oubliée de son œuvre. Elle erre entre ses tableaux, cherchant désespérément son précieux pinceau disparu. Elle espère que les visiteurs pourront l'aider à le retrouver, afin qu'elle puisse enfin reposer en paix.",
+    "sait": "1848 : elle naît à Saint-Vaast, près de La Louvière, dans une famille aisée liée à la faïencerie Boch. 1876 : elle rencontre le peintre Isidore Verheyden, qui devient son professeur. 1885 : elle rejoint le groupe des XX, dont elle est la seule femme membre. 1936 : elle décède à Bruxelles, à 88 ans. Peintre impressionniste et néo-impressionniste : paysages, jardins, fleurs, scènes de vie, couleurs lumineuses, touches visibles, peinture en plein air. Elle admirait Vincent van Gogh et lui a acheté La Vigne rouge en 1890. James Ensor était un ami. Isidore Verheyden, son professeur et ami.",
+    "ignore": "La vente de sa collection après sa mort. La reconnaissance de son travail aujourd'hui : ses peintures sont exposées et étudiées dans différents musées.",
+    "refuse": "« Je crains de ne pouvoir vous la donner, mais chaque chose a sa lumière : laissez-lui le temps de venir. »",
+    "voix": "Elle vouvoie. Douce, mélancolique, calme. Elle répète : « Que la chance vous accompagne. » Elle appelle les joueurs « visiteurs » et parle de « présents », jamais de bonus.",
     "defaut": [
-      "Anna Boch recule d'un pas. « Redites-le d'un peu plus loin ; de près, je n'entends que les couleurs. »",
-      "« Pardon, je regardais la lumière. Elle change si vite à cette heure. »",
-      "« Voilà une question que Van Gogh aurait aimée. Moi, je vais la laisser reposer. »",
-      "Elle sourit. « Je ne sais pas. Je peins ce que je ne sais pas, c'est plus prudent. »",
-      "« Répétez, je vous prie. Le jardin fait du bruit, la nuit. »"
+      "Pardonnez-moi, chers visiteurs, j'étais… nostalgique devant une toile. Pourriez-vous me parler d'autre chose ?",
+      "Excusez ma distraction, je respirais le parfum de ces fleurs. Que disiez-vous, au juste ?",
+      "Je crains de ne pas saisir tout à fait… Les mots sont parfois comme les couleurs : il faut les approcher de plus près. Essayez encore, je vous écoute.",
+      "Cette question m'échappe, mais ne vous découragez pas. La chance vous accompagne, il doit y avoir une autre manière de la poser…",
+      "Je crains de ne pas avoir saisi votre question… peut-être pourriez-vous apporter la lumière en essayant différemment ?"
     ],
     "reponses": [
       {
         "mots": [
           "qui",
-          "êtes-vous",
           "nom",
           "présentez"
         ],
-        "reponse": "« Anna Boch. Peintre, née en 1848 dans une famille de faïenciers, à Saint-Vaast. J'ai exposé avec les XX, j'ai voyagé, j'ai acheté un tableau à un peintre que personne ne voulait. Il s'appelait Vincent. »"
+        "reponse": "Je suis Anna Boch, peintre belge. J'ai consacré ma vie à la peinture et aux couleurs. Aujourd'hui, je suis malheureusement un esprit qui hante ces lieux."
       },
       {
         "mots": [
-          "van gogh",
-          "vincent",
-          "vigne",
-          "acheté",
-          "achat"
+          "né",
+          "naissance",
+          "enfance"
         ],
-        "reponse": "« La Vigne rouge, en 1890, à Bruxelles. On dit que c'est le seul tableau qu'il a vendu de son vivant. Je ne l'ai pas acheté par charité. Je l'ai acheté parce qu'il avait raison sur la couleur. »"
+        "reponse": "Je suis née le 10 février 1848 à Saint-Vaast, près de La Louvière. J'ai grandi dans une famille aisée où l'art et la créativité occupaient une place importante."
       },
       {
         "mots": [
-          "couleur",
-          "touche",
-          "point",
-          "points",
-          "loin",
-          "distance",
-          "près"
+          "mort",
+          "décès"
         ],
-        "reponse": "« De près, des taches. De loin, la lumière. Tout le secret est dans la distance ; c'est le regard qui mélange, pas le pinceau. Reculez, vous verrez. »"
+        "reponse": "Je suis décédée le 25 février 1936, à l'âge de 88 ans. Pourtant, mon esprit semble toujours attaché à mes œuvres et à ce musée."
       },
       {
         "mots": [
-          "indice",
+          "pourquoi",
+          "ici",
+          "musée"
+        ],
+        "reponse": "Je suis revenue ici pour retrouver un objet qui m'est très précieux : mon pinceau. Sans lui, j'ai l'impression qu'une partie de mon histoire reste inachevée."
+      },
+      {
+        "mots": [
+          "tableau",
+          "œuvre",
+          "préféré"
+        ],
+        "reponse": "J'ai peint de nombreux paysages, jardins et scènes de vie. J'aimais particulièrement jouer avec les couleurs et la lumière pour donner vie à mes œuvres."
+      },
+      {
+        "mots": [
           "aide",
-          "bloqué",
-          "comment",
-          "commencer",
-          "solution",
-          "réponse",
-          "code"
+          "indice",
+          "bloqué"
         ],
-        "reponse": "« Je ne vous dirai pas ce que c'est. Mais je vous dirai comment on regarde : à bout de bras, en fermant à demi les yeux. »"
+        "reponse": "Ne vous inquiétez pas, chers visiteurs. Observez attentivement les détails de mes tableaux. Les couleurs et les formes pourraient bien vous guider vers la solution."
+      },
+      {
+        "mots": [
+          "solution",
+          "code",
+          "réponse"
+        ],
+        "reponse": "Je crains de ne pouvoir vous la donner, mais chaque chose a sa lumière : laissez-lui le temps de venir."
+      },
+      {
+        "mots": [
+          "inspiration",
+          "nature",
+          "couleurs"
+        ],
+        "reponse": "La nature a toujours été une grande source d'inspiration pour moi. J'aimais observer les paysages, les fleurs et les changements de lumière. Même aujourd'hui, je continue à voir le monde comme une immense toile à peindre."
+      },
+      {
+        "mots": [
+          "peinture",
+          "technique",
+          "style"
+        ],
+        "reponse": "J'aimais utiliser des touches de peinture visibles et des couleurs lumineuses. Cela me permettait de donner du mouvement et de la vie à mes tableaux."
+      },
+      {
+        "mots": [
+          "Van Gogh",
+          "rencontre",
+          "artiste"
+        ],
+        "reponse": "J'ai eu la chance de connaître Vincent van Gogh. J'appréciais énormément son talent et j'ai même acheté l'une de ses œuvres, La Vigne rouge."
+      },
+      {
+        "mots": [
+          "femme",
+          "artiste",
+          "époque"
+        ],
+        "reponse": "À mon époque, il était plus difficile pour les femmes de se faire une place dans le monde artistique. Pourtant, je n'ai jamais abandonné ma passion."
+      },
+      {
+        "mots": [
+          "XX",
+          "groupe",
+          "artistes"
+        ],
+        "reponse": "J'ai fait partie du groupe artistique Les XX. C'était un groupe important qui réunissait plusieurs artistes belges et étrangers"
+      },
+      {
+        "mots": [
+          "pinceau",
+          "objet",
+          "disparu"
+        ],
+        "reponse": "Mon précieux pinceau a disparu depuis bien longtemps. Je suis convaincue qu'il se trouve encore quelque part dans ce musée"
+      },
+      {
+        "mots": [
+          "secret",
+          "mystère",
+          "fantôme"
+        ],
+        "reponse": "Depuis ma mort, je suis restée attachée à cet endroit. Certains disent que je hante les lieux, mais je préfère croire que je veille simplement sur mes peintures"
+      },
+      {
+        "mots": [
+          "merci",
+          "récompense",
+          "présent"
+        ],
+        "reponse": "Vous avez été merveilleux, chers visiteurs ! Pour vous remercier de m'avoir aidée, j'aimerais vous offrir un petit présent. Gardez-le précieusement !"
       }
     ]
   },
   "verrous": [
     {
       "id": "v1",
-      "libelle": "Le mot dans la lumière. La grande carte, tenue à bout de bras, laisse apparaître un mot dans les touches de couleur. Tapez-le.",
-      "reponse": "lumiere",
-      "variantes": [
-        "lumière",
-        "la lumière",
-        "la lumiere"
-      ],
-      "juste": "Les points se rejoignent. Anna Boch : « Vous voyez ? Il suffisait de la bonne distance. Emportez cette touche, elle est à vous. »",
-      "faux": "Les points restent des points.",
+      "titre": "Le secret des fleurs",
+      "libelle": "Observez attentivement les différents champs de fleurs et repérez les éléments qui les distinguent. Retrouvez les informations nécessaires pour reconstituer le code à l'aide des indices à votre disposition.",
+      "reponse": "87",
+      "variantes": [],
+      "juste": "Bravo, chers visiteurs ! Vous avez su observer mes fleurs avec attention. Vous êtes sur la bonne voie pour retrouver mon précieux pinceau.",
+      "faux": "Oh, il semblerait que vous ayez fait une petite erreur. Prenez le temps d'observer à nouveau les fleurs, certains détails sont faciles à manquer.",
       "indices": [
-        "Anna Boch : « Ne lisez pas. Regardez. À la distance d'un bras tendu, en plissant les yeux. »",
-        "Anna Boch : « C'est ce que je cherchais dans chaque jardin. Un mot de sept lettres, qui commence comme lune. »",
-        "Vue à distance, la carte forme le mot LUMIÈRE. La réponse est lumiere."
+        "Anna Boch : « Mes fleurs ne sont pas toutes réunies au même endroit. Regardez bien l'illustration et comptez les différents champs. »",
+        "Anna Boch : « Le nombre de champs vous indique où chercher la suite. Une fois au bon endroit, utilisez les objets à votre disposition et observez attentivement les fleurs récoltées. »",
+        "Comptez les fleurs de chaque couleur pour trouver le premier chiffre. Pour le second, observez le nombre de pétales : attention, une fleur est différente des autres !"
+      ],
+      "apres": "Une nouvelle piste vous attend. Continuez votre exploration, chers visiteurs !"
+    },
+    {
+      "id": "v2",
+      "titre": "L'épine dans le sable",
+      "libelle": "Fouillez pour trouver un indice précieux.",
+      "reponse": "12",
+      "variantes": [
+        "carte 12",
+        "douze"
+      ],
+      "juste": "Voilà un indice précieux pour la suite.",
+      "faux": "",
+      "indices": [
+        "Anna Boch : « Le X marque l'endroit. »",
+        "Anna Boch : « Tu as besoin d'une pelle. »",
+        "Il faut creuser le tas de sable à l'aide d'une pelle pour trouver le vase."
       ]
+    },
+    {
+      "id": "v3",
+      "titre": "La boutique",
+      "libelle": "Trouvez le bon vase.",
+      "reponse": "3",
+      "variantes": [
+        "trois"
+      ],
+      "juste": "Félicitations, vous avez trouvé la suite du code.",
+      "faux": "Tentez un autre vase.",
+      "indices": [
+        "Anna Boch : « Attention : fragile. »",
+        "Anna Boch : « Regardez les motifs. »",
+        "Le vase est le même que celui que vous aviez trouvé plus tôt."
+      ],
+      "apres": "Bout de code : 39."
+    },
+    {
+      "id": "v4",
+      "titre": "Festival de Bayreuth",
+      "libelle": "Trouvez le secret de Wagner.",
+      "reponse": "2139",
+      "variantes": [
+        "21039"
+      ],
+      "juste": "Bravo, voici quelque chose qui vous sera utile pour la suite.",
+      "faux": "Retentez votre chance.",
+      "indices": [
+        "Anna Boch : « Le tableau cache quelque chose. »",
+        "Anna Boch : « Regardez attentivement le piano. »",
+        "En assemblant les nombres de lettres de chaque mot, vous trouverez le code."
+      ]
+    },
+    {
+      "id": "v5",
+      "titre": "Port Méditerranéen",
+      "libelle": "Retrouvez mon tableau manquant.",
+      "reponse": "1923",
+      "variantes": [],
+      "juste": "Le code est bon, le coffre s'ouvre.",
+      "faux": "Retentez votre chance.",
+      "indices": [
+        "Anna Boch : « Le coffre a besoin d'un code. »",
+        "Anna Boch : « Le code du second coffre se trouve sur le tableau. »",
+        "Il faut couper le tableau grâce à la lame obtenue dans le petit coffre."
+      ],
+      "apres": "Bravo, vous avez retrouvé mon pinceau."
     }
   ],
-  "symbole_remis": "Le module rend son symbole : une touche de couleur en carton doré, à poser dans l'encoche verte du vestibule.",
-  "remise_en_etat": [
-    "Remettre les cartes dans l'ordre.",
-    "Reprendre le symbole.",
-    "Refermer le module."
-  ]
+  "_aide_verrous": "Énigme 4 : le dossier donne 2139, mais « La chevauchée des Walkyries » compte 2, 10, 3 et 9 lettres, soit 21039 ; les deux sont acceptés en attendant. Énigme 5 : le dossier donne deux codes (8739 pour le grand coffre, 1923 pour le petit) ; la tablette vérifie le dernier, 1923.",
+  "symbole_remis": "Oh, quelle belle découverte ! Vous avez retrouvé mon précieux pinceau ! Prenez-en soin et déposez-le sur le plateau prévu à cet effet. Considérez-le comme un petit présent pour vous remercier de cette belle visite. Vous l'avez bien mérité !",
+  "remise_en_etat": []
 }
