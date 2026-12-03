@@ -1,14 +1,14 @@
 {
-  "_aide": "Boîte du groupe Magritte. Recopiée du dossier de travail. Ordre des énigmes : celui de la fiche 1. Codes : ceux des fiches 4. Les numéros de cartes de la fiche 5 ne correspondent pas encore.",
+  "_aide": "Boîte du groupe Magritte. Recopiée du dossier Word du 3 décembre (version de 12 h 59), orthographe corrigée. Texte d'ouverture : la case de la fiche 1 est vide, la tablette affiche le texte de la carte d'introduction (carte 50). Texte de fin : le dossier en propose deux, la tablette affiche le premier. Réponse 7 (solution) : la case contient encore la consigne du modèle, la tablette affiche le refus écrit en fiche 2.",
   "id": "magritte",
   "nom": "Le Verger",
   "artiste": "René Magritte",
   "dates": "1898–1967",
   "couleur": "#35C2C0",
-  "symbole": "La pomme verte",
+  "symbole": "Le chapeau melon",
   "lettre": "Ê",
   "suite": true,
-  "entree": "[À écrire par le groupe] Vous ouvrez la boîte de René Magritte.",
+  "entree": "Bonsoir. Je vous en prie, entrez. Le musée est fermé, mais je ne vous retiendrai pas longtemps. Servez-vous.",
   "invite": {
     "nom": "René Magritte",
     "presentation": "Il vient échanger un tableau contre un faux. Cette nuit-là, il a glissé une copie dans le musée. Il est poli, il ne vole rien : il remplace.",
@@ -26,57 +26,65 @@
     "reponses": [
       {
         "mots": [
+          "qui",
+          "nom",
+          "présentez"
+        ],
+        "reponse": "Je m'appelle René François Ghislain Magritte. Je suis un peintre surréaliste belge. Mon père, Léopold, était tailleur et ma mère, Régina Bertinchamps, était modiste. Qui a peint ceci n'est pas une pipe et le fils de l'homme."
+      },
+      {
+        "mots": [
+          "né",
+          "naissance",
+          "enfance"
+        ],
+        "reponse": "Je suis né le 21 novembre 1898 à Lessines, en Belgique. J'ai grandi dans la région de Charleroi et ma famille a souvent déménagé. J'ai deux frères, Raymond et Paul. Ma mère est morte quand j'avais 13 ans, et cela a beaucoup marqué mon enfance."
+      },
+      {
+        "mots": [
+          "mort",
+          "décès"
+        ],
+        "reponse": "Je suis mort le 15 août 1967 à Schaerbeek, à mon domicile. J'avais un cancer du pancréas."
+      },
+      {
+        "mots": [
+          "pourquoi",
+          "ici",
+          "musée"
+        ],
+        "reponse": "Je viens observer mes œuvres la nuit, quand le musée est vide. Comme ça, je n'entends pas les guides en donner des interprétations qui, selon moi, sont désastreuses."
+      },
+      {
+        "mots": [
+          "tableau",
+          "œuvre",
+          "préféré"
+        ],
+        "reponse": "Je n'ai pas vraiment de tableau préféré, mais La Trahison des images (« Ceci n'est pas une pipe ») me ressemble beaucoup. Une image n'est pas l'objet qu'elle représente, et il faut apprendre à se méfier de ce qu'on croit voir."
+      },
+      {
+        "mots": [
+          "aide",
+          "indice",
+          "bloqué"
+        ],
+        "reponse": "Ne cherchez pas ce que mes tableaux « veulent dire ». Regardez ce qu'ils montrent vraiment, et posez-vous la question : est-ce bien ce que je crois voir ?"
+      },
+      {
+        "mots": [
           "solution",
           "code",
           "réponse"
         ],
         "reponse": "Une solution ? Voilà une question charmante. Je ne répondrai pas, mais je la garde."
       }
-    ],
-    "_aide_reponses": "La fiche 3 du groupe est vide. La seule réponse ci-dessus vient de la fiche 2 (ce qu'il répond quand on lui demande la solution)."
+    ]
   },
   "verrous": [
     {
       "id": "v1",
-      "titre": "Ceci n'est pas…",
-      "libelle": "Entrez le nombre d'objets qui se trouvent réellement devant vous.",
-      "reponse": "0",
-      "variantes": [
-        "zéro",
-        "aucun",
-        "rien"
-      ],
-      "juste": "« Parfaitement. Il n'y a rien, et vous l'avez vu. Additionnez ce rien à ce que vous croyiez voir, je vous en prie. »",
-      "faux": "« Voilà qui est fort aimable. C'est exact, et c'est faux. »",
-      "indices": [
-        "Magritte : « Je vous en prie, relisez ce qui est écrit sous chaque objet. »",
-        "Magritte : « Demandez-vous si vous pourriez saisir un seul de ces objets. Que tiendriez-vous en main, au juste ? »",
-        "Ce sont des dessins, pas des objets."
-      ],
-      "apres": "Additionnez 0 + 5 et piochez la carte 5."
-    },
-    {
-      "id": "v2",
-      "titre": "La Clef des songes",
-      "libelle": "Trouvez le mot formé par les vrais objets représentés, puis additionnez la position de chacune de ses lettres dans l'alphabet pour obtenir le code en chiffres.",
-      "reponse": "74",
-      "variantes": [
-        "septante-quatre",
-        "septante quatre",
-        "soixante-quatorze"
-      ],
-      "juste": "Bravo ! Vous avez fait confiance aux images plutôt qu'aux légendes trompeuses : le mot est bien PORTE, et sa somme alphabétique donne 74.",
-      "faux": "Ce n'est pas le bon code. Vérifiez que vous avez bien nommé les objets réels et utilisé l'ordre normal de l'alphabet.",
-      "indices": [
-        "Magritte : « Ne vous fiez pas aux étiquettes. Elles sont charmantes, mais elles ne sont pas de moi. »",
-        "Magritte : « Puis-je vous proposer un thé ? Regardez les objets, pas les mots. Que voyez-vous, au juste ? »",
-        "« Ceci n'est pas une légende. Ceci n'est pas non plus une réponse. Mais la première lettre est un P. »"
-      ],
-      "apres": "Conservez le mot PORTE pour la suite."
-    },
-    {
-      "id": "v3",
-      "titre": "L'ouverture de la porte",
+      "titre": "L'Ouverture de la Porte",
       "libelle": "Observez attentivement ce qui se trouve devant vous pour trouver le bon outil capable d'ouvrir la porte.",
       "reponse": "47",
       "variantes": [
@@ -90,9 +98,66 @@
         "Magritte : « Puis-je vous proposer un verre d'eau ? Regardez bien les bords de cette porte. Je vous en prie, essayez d'ouvrir un tableau, cher invité. Il vous faut donc un outil… du même monde. »",
         "Additionnez les chiffres que vous voyez sur les cartes."
       ],
-      "apres": "Prenez la carte 47."
+      "apres": "Prenez la carte 47 et passez à l'énigme suivante."
+    },
+    {
+      "id": "v2",
+      "titre": "La Clef des songes",
+      "libelle": "Trouvez le mot formé par les vrais objets représentés, puis additionnez la position de chacune de ses lettres dans l'alphabet pour obtenir le code en chiffres.",
+      "reponse": "74",
+      "variantes": [
+        "septante-quatre",
+        "septante quatre",
+        "soixante-quatorze",
+        "carte 74"
+      ],
+      "juste": "Bravo ! Vous avez fait confiance aux images plutôt qu'aux légendes trompeuses : le mot est bien PORTE, et sa somme alphabétique donne 74.",
+      "faux": "Ce n'est pas le bon code. Vérifiez que vous avez bien nommé les objets réels et utilisé l'ordre normal de l'alphabet.",
+      "indices": [
+        "Magritte : « Ne vous fiez pas aux étiquettes. Elles sont charmantes, mais elles ne sont pas de moi. »",
+        "Magritte : « Puis-je vous proposer un thé ? Regardez les objets, pas les mots. Que voyez-vous, au juste ? »",
+        "Ceci n'est pas une légende. Ceci n'est pas non plus une réponse. Mais la première lettre est un P."
+      ],
+      "apres": "Prenez la carte 74 et conservez le mot PORTE."
+    },
+    {
+      "id": "v3",
+      "titre": "Ceci n'est pas…",
+      "libelle": "Entrez le nombre d'objets qui se trouvent réellement devant vous.",
+      "reponse": "0",
+      "variantes": [
+        "zéro",
+        "aucun",
+        "rien"
+      ],
+      "juste": "« Parfaitement. Il n'y a rien, et vous l'avez vu. Additionnez ce rien à ce que vous croyiez voir, je vous en prie. »",
+      "faux": "« Voilà qui est fort aimable. C'est exact, et c'est faux. »",
+      "indices": [
+        "Magritte : « Je vous en prie, relisez ce qui est écrit sous chaque objet. »",
+        "Magritte : « Demandez-vous si vous pourriez saisir un seul de ces objets. Que tiendriez-vous en main, au juste ? »",
+        "Il y a 0 objet dans cette énigme."
+      ],
+      "apres": "Additionnez 0 + 5 et piochez la carte 5."
+    },
+    {
+      "id": "v4",
+      "titre": "Le rocher qui ne tombe pas",
+      "libelle": "Observez le tableau (carte 5) et retournez-la. Trouvez ce que décrit l'énigme, puis entrez le code à 3 chiffres.",
+      "reponse": "294",
+      "variantes": [
+        "deux cent nonante-quatre",
+        "deux cents nonante quatre"
+      ],
+      "juste": "« Bravo. Ce qui est lourd devrait tomber, et pourtant il flotte : c'est ce que Magritte voulait que vous remarquiez. Vous venez de résoudre Le Château des Pyrénées. »",
+      "faux": "« Ce n'est pas le bon code. Regardez encore le tableau : est-ce vraiment ce que vous croyez voir ? »",
+      "indices": [
+        "Magritte : « Regardez la carte 5. Un seul objet est lourd et pourtant ne repose sur rien. Les autres sont là pour vous tromper. »",
+        "Magritte : « Quand vous l'aurez trouvé, repérez son numéro sur le tableau et piochez la carte qui porte ce même numéro. Elle vous dira dans quel ordre lire. »",
+        "Le rocher porte le numéro 9. Sur la carte 9, lisez du haut vers le bas : château (2), rocher (9), mer (4). Le code est 294."
+      ],
+      "apres": "Retournez la carte 9 : elle affiche « Le savais-tu ? »."
     }
   ],
-  "symbole_remis": "[À écrire par le groupe] Vous avez terminé la boîte de René Magritte. Prenez le jeton et posez-le au collectorium.",
+  "symbole_remis": "Tous les mystères résolus… Je vous tire mon chapeau. Ne le perdez pas : c'est le seul que j'ai.",
   "remise_en_etat": []
 }

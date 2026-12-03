@@ -1,14 +1,14 @@
 {
-  "_aide": "Boîte du groupe Anna Boch. Recopiée du dossier de travail. Deux corrections : les réponses 12 et 13 étaient inversées ; la réponse 7 (solution) est remplacée par le refus écrit dans la fiche 2.",
+  "_aide": "Boîte du groupe Anna Boch. Recopiée du dossier Word du 3 décembre, orthographe corrigée. Les réponses 12 et 13 sont toujours croisées dans le dossier (mots-clés du pinceau avec la réponse sur les XX, et inversement) : elles sont remises en face des bons mots-clés.",
   "id": "boch",
   "nom": "Au fil des toiles",
   "artiste": "Anna Boch",
   "dates": "1848–1936",
   "couleur": "#D9879B",
-  "symbole": "Le pinceau",
+  "symbole": "La partition",
   "lettre": "V",
   "suite": true,
-  "entree": "[À écrire par le groupe] Vous ouvrez la boîte d'Anna Boch.",
+  "entree": "Lorsque vous ouvrez la boîte, visiteurs, vous découvrez un jardin merveilleux où les paysages semblent flotter parmi les nuages. Des fleurs colorées, des haies verdoyantes et des petits chemins composent ce décor inspiré de l'univers artistique d'Anna Boch. Au centre, un grand tableau ovale attire votre regard, tandis que plusieurs éléments du jardin semblent dispersés autour de vous. Mais où se trouve donc Anna Boch ? Il semblerait que la peintre ait laissé quelques traces de son passage dans cette étrange salle…",
   "invite": {
     "nom": "Anna Boch",
     "presentation": "Le fantôme d'Anna Boch revient hanter le musée pour retrouver une partie oubliée de son œuvre. Elle erre entre ses tableaux, cherchant désespérément son précieux pinceau disparu. Elle espère que les visiteurs pourront l'aider à le retrouver, afin qu'elle puisse enfin reposer en paix.",
@@ -77,7 +77,7 @@
           "code",
           "réponse"
         ],
-        "reponse": "Je crains de ne pouvoir vous la donner, mais chaque chose a sa lumière : laissez-lui le temps de venir."
+        "reponse": "Vous souhaitez connaître la réponse ? Oh, chers visiteurs, je ne peux malheureusement pas vous dévoiler mes secrets aussi facilement."
       },
       {
         "mots": [
@@ -113,19 +113,19 @@
       },
       {
         "mots": [
-          "XX",
-          "groupe",
-          "artistes"
-        ],
-        "reponse": "J'ai fait partie du groupe artistique Les XX. C'était un groupe important qui réunissait plusieurs artistes belges et étrangers"
-      },
-      {
-        "mots": [
           "pinceau",
           "objet",
           "disparu"
         ],
-        "reponse": "Mon précieux pinceau a disparu depuis bien longtemps. Je suis convaincue qu'il se trouve encore quelque part dans ce musée"
+        "reponse": "Mon précieux pinceau a disparu depuis bien longtemps. Je suis convaincue qu'il se trouve encore quelque part dans ce musée."
+      },
+      {
+        "mots": [
+          "XX",
+          "groupe",
+          "artistes"
+        ],
+        "reponse": "J'ai fait partie du groupe artistique Les XX. C'était un groupe important qui réunissait plusieurs artistes belges et étrangers."
       },
       {
         "mots": [
@@ -142,6 +142,126 @@
           "présent"
         ],
         "reponse": "Vous avez été merveilleux, chers visiteurs ! Pour vous remercier de m'avoir aidée, j'aimerais vous offrir un petit présent. Gardez-le précieusement !"
+      },
+      {
+        "mots": [
+          "pourquoi",
+          "peinture",
+          "passion"
+        ],
+        "reponse": "La peinture a toujours occupé une place importante dans ma vie. Elle me permettait d'exprimer mes émotions et de partager ma façon de voir le monde."
+      },
+      {
+        "mots": [
+          "couleurs",
+          "préférées",
+          "choix"
+        ],
+        "reponse": "J'aimais particulièrement les couleurs lumineuses et les contrastes. Elles permettaient de donner de la vie à mes tableaux."
+      },
+      {
+        "mots": [
+          "paysages",
+          "inspiration",
+          "nature"
+        ],
+        "reponse": "La nature était une grande source d'inspiration pour moi. J'aimais observer les paysages et capturer leur beauté sur mes toiles."
+      },
+      {
+        "mots": [
+          "fleurs",
+          "jardins",
+          "tableaux"
+        ],
+        "reponse": "Les fleurs apportent beaucoup de douceur à une peinture. J'aimais les représenter pour leurs formes, leurs couleurs et leur beauté naturelle."
+      },
+      {
+        "mots": [
+          "mer",
+          "plage",
+          "côte"
+        ],
+        "reponse": "Les paysages marins m'ont beaucoup inspirée. J'aimais observer les couleurs de l'eau, le mouvement des vagues et la lumière sur la côte."
+      },
+      {
+        "mots": [
+          "impressionnisme",
+          "mouvement",
+          "style"
+        ],
+        "reponse": "Je faisais partie du mouvement impressionniste et néo-impressionniste. Ces courants artistiques m'ont permis d'explorer de nouvelles façons de représenter le monde."
+      },
+      {
+        "mots": [
+          "lumière",
+          "soleil",
+          "ombres"
+        ],
+        "reponse": "La lumière est essentielle dans mes peintures. Elle transforme les paysages et donne parfois une atmosphère complètement différente à une même scène."
+      },
+      {
+        "mots": [
+          "pinceau",
+          "peinture",
+          "technique"
+        ],
+        "reponse": "Chaque coup de pinceau a son importance. Je vous conseille d'observer attentivement les petites touches de couleur qui composent mes tableaux."
+      },
+      {
+        "mots": [
+          "Les XX",
+          "exposition",
+          "groupe"
+        ],
+        "reponse": "Le groupe Les XX m'a permis de rencontrer des artistes aux styles très différents. C'était une période particulièrement intéressante de ma vie artistique."
+      },
+      {
+        "mots": [
+          "Van Gogh",
+          "vigne",
+          "achat"
+        ],
+        "reponse": "Vincent van Gogh était un artiste dont j'appréciais énormément le travail. J'ai même acheté son tableau La Vigne rouge. C'est un souvenir auquel je tiens beaucoup."
+      },
+      {
+        "mots": [
+          "musée",
+          "œuvres",
+          "collection"
+        ],
+        "reponse": "Mes tableaux ont traversé les années et continuent de vivre à travers le regard des visiteurs. C'est une belle façon de rester présente parmi vous."
+      },
+      {
+        "mots": [
+          "époque",
+          "vêtements",
+          "vie"
+        ],
+        "reponse": "J'ai vécu à une époque bien différente de la vôtre. Le monde de l'art a beaucoup changé depuis mes premières expositions."
+      },
+      {
+        "mots": [
+          "fantôme",
+          "esprit",
+          "présence"
+        ],
+        "reponse": "Vous avez remarqué ma présence ? Il semblerait que je ne sois pas encore prête à quitter définitivement ce musée. Mes souvenirs y sont trop précieux."
+      },
+      {
+        "mots": [
+          "tableau",
+          "détail",
+          "observer"
+        ],
+        "reponse": "Vous cherchez quelque chose dans mes tableaux ? Regardez bien les détails, chers visiteurs. Parfois, ce qui semble insignifiant cache une découverte importante."
+      },
+      {
+        "mots": [
+          "solution",
+          "code",
+          "réponse"
+        ],
+        "reponse": "Oh, vous aimeriez que je vous donne la réponse ? Je crains de devoir garder ce secret pour moi. Après tout, une œuvre se découvre avec patience et observation."
       }
     ]
   },
@@ -157,7 +277,7 @@
       "indices": [
         "Anna Boch : « Mes fleurs ne sont pas toutes réunies au même endroit. Regardez bien l'illustration et comptez les différents champs. »",
         "Anna Boch : « Le nombre de champs vous indique où chercher la suite. Une fois au bon endroit, utilisez les objets à votre disposition et observez attentivement les fleurs récoltées. »",
-        "Comptez les fleurs de chaque couleur pour trouver le premier chiffre. Pour le second, observez le nombre de pétales : attention, une fleur est différente des autres !"
+        "Comptez les fleurs de chaque couleur pour trouver le premier chiffre. Pour le second, observez le nombre de pétales : attention, une fleur est différente des autres ! Le code est 87."
       ],
       "apres": "Une nouvelle piste vous attend. Continuez votre exploration, chers visiteurs !"
     },
@@ -171,34 +291,33 @@
         "douze"
       ],
       "juste": "Voilà un indice précieux pour la suite.",
-      "faux": "",
+      "faux": "Vous avez cassé le vase. Vous perdez 1 minute.",
       "indices": [
         "Anna Boch : « Le X marque l'endroit. »",
-        "Anna Boch : « Tu as besoin d'une pelle. »",
-        "Il faut creuser le tas de sable à l'aide d'une pelle pour trouver le vase."
+        "Anna Boch : « Vous avez besoin d'une pelle. »",
+        "Il faut creuser à l'aide d'une pelle le tas de sable pour trouver le vase."
       ]
     },
     {
       "id": "v3",
       "titre": "La boutique",
-      "libelle": "Trouvez le bon vase.",
-      "reponse": "3",
+      "libelle": "Trouvez le vase qui contient le code.",
+      "reponse": "39",
       "variantes": [
-        "trois"
+        "trente-neuf"
       ],
       "juste": "Félicitations, vous avez trouvé la suite du code.",
       "faux": "Tentez un autre vase.",
       "indices": [
         "Anna Boch : « Attention : fragile. »",
         "Anna Boch : « Regardez les motifs. »",
-        "Le vase est le même que celui que vous aviez trouvé plus tôt."
-      ],
-      "apres": "Bout de code : 39."
+        "Le vase est le même que celui que vous aviez trouvé plus tôt. Le code dont vous avez besoin est 39."
+      ]
     },
     {
       "id": "v4",
       "titre": "Festival de Bayreuth",
-      "libelle": "Trouvez le secret de Wagner.",
+      "libelle": "Bienvenue au Festival de Bayreuth. Wagner a perdu sa partition dans la salle : à vous de la trouver.",
       "reponse": "2139",
       "variantes": [
         "21039"
@@ -208,26 +327,28 @@
       "indices": [
         "Anna Boch : « Le tableau cache quelque chose. »",
         "Anna Boch : « Regardez attentivement le piano. »",
-        "En assemblant les nombres de lettres de chaque mot, vous trouverez le code."
+        "En assemblant les nombres de lettres dans chaque mot, vous trouverez le code. Le code est 2139 ou 21039."
       ]
     },
     {
       "id": "v5",
       "titre": "Port Méditerranéen",
-      "libelle": "Retrouvez mon tableau manquant.",
+      "libelle": "Retrouvez le tableau manquant pour trouver le code.",
       "reponse": "1923",
-      "variantes": [],
+      "variantes": [
+        "8739"
+      ],
       "juste": "Le code est bon, le coffre s'ouvre.",
       "faux": "Retentez votre chance.",
       "indices": [
         "Anna Boch : « Le coffre a besoin d'un code. »",
         "Anna Boch : « Le code du second coffre se trouve sur le tableau. »",
-        "Il faut couper le tableau grâce à la lame obtenue dans le petit coffre."
+        "Il faut couper le tableau grâce à la lame obtenue dans le petit coffre. Vous aurez besoin du code 1923."
       ],
       "apres": "Bravo, vous avez retrouvé mon pinceau."
     }
   ],
-  "_aide_verrous": "Énigme 4 : le dossier donne 2139, mais « La chevauchée des Walkyries » compte 2, 10, 3 et 9 lettres, soit 21039 ; les deux sont acceptés en attendant. Énigme 5 : le dossier donne deux codes (8739 pour le grand coffre, 1923 pour le petit) ; la tablette vérifie le dernier, 1923.",
-  "symbole_remis": "Oh, quelle belle découverte ! Vous avez retrouvé mon précieux pinceau ! Prenez-en soin et déposez-le sur le plateau prévu à cet effet. Considérez-le comme un petit présent pour vous remercier de cette belle visite. Vous l'avez bien mérité !",
+  "_aide_verrous": "Énigme 4 : 2139 et 21039 sont acceptés, comme l'indique le dossier. Énigme 5 : le dossier donne « 1923 ou 8739 » ; les deux sont acceptés.",
+  "symbole_remis": "Oh, quelle belle découverte ! Vous avez retrouvé mon précieux jeton ! Prenez-en soin et déposez-le sur le plateau prévu à cet effet. Considérez-le comme un petit présent pour vous remercier de cette belle visite. Vous l'avez bien mérité !",
   "remise_en_etat": []
 }

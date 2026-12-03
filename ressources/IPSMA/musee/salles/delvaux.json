@@ -1,5 +1,5 @@
 {
-  "_aide": "Boîte du groupe Delvaux. Recopiée du dossier de travail. Dans ce dossier, l'indice « Dévoiler le titre de l'énigme » signifie que le titre reste caché tant que les joueurs ne demandent pas cet indice : la tablette l'affiche à ce moment-là.",
+  "_aide": "Boîte du groupe Delvaux. Recopiée du dossier Word du 3 décembre, orthographe corrigée. Dans ce dossier, l'indice « Dévoiler le titre de l'énigme » signifie que le titre reste caché tant que les joueurs ne demandent pas cet indice : la tablette l'affiche à ce moment-là.",
   "id": "delvaux",
   "nom": "Salle du second regard",
   "artiste": "Paul Delvaux",
@@ -8,21 +8,20 @@
   "symbole": "Le crâne",
   "lettre": "R",
   "suite": true,
-  "entree": "Voici l'antre de Paul Delvaux. Un lieu plein de lumière qui joue sur le reflet.",
-  "_aide_entree": "Texte repris de la carte 1 du groupe. La case « Quand les joueurs ouvrent la boîte » de la fiche 1 est vide.",
+  "entree": "Visiteurs, soyez les bienvenus dans l'antre de Paul Delvaux. Ici, les énigmes font appel à votre second regard et à votre plus haute attention. Réalisme et surréalisme sont étroitement liés : montez dans le train et laissez-vous porter.",
   "invite": {
     "nom": "Paul Delvaux",
     "presentation": "Il contemple un train par la fenêtre de la boîte. Des femmes nues, des squelettes et des hommes en costume occupent le train.",
     "sait": "Né le 23 septembre 1897, mort le 20 juillet 1994, à 96 ans. Il était exilé socialement. Il a créé son propre type de surréalisme. Il grandit dans un monde féminin, avec une mère autoritaire. Il est grand officier de l'ordre de Léopold Ier. Il peint des squelettes, des gares, des femmes nues, des trains, tous figés dans des paysages silencieux et bloqués dans le temps. Il peint de manière réaliste : le surréalisme vient surtout des thèmes. Il rencontre Magritte dans les années 30, ils exposent au Palais des Beaux-Arts. James Ensor lui inspire les squelettes, qui deviennent un sujet récurrent de son œuvre.",
-    "ignore": "",
+    "ignore": "Son succès posthume. La technologie après 1994. La vie complète des autres artistes.",
     "refuse": "« Devinez par vous-même… »",
     "voix": "Il vouvoie. Mystérieux, pensif, intrigant. Il répète : « Voyez-vous ma démarche ? »",
     "defaut": [
       "Je ne peux éclairer votre lanterne.",
       "Ai-je l'air de tout savoir ?",
-      "Que voulez-vous ? Passez votre chemin.",
+      "Que voulez-vous ? J'ai mal entendu.",
       "J'ai mal au crâne, repassez plus tard…",
-      "Ma patience a des limites, gare à vous !"
+      "Ma patience a des limites, faites preuve de discernement et revenez me voir."
     ],
     "reponses": [
       {
@@ -31,7 +30,7 @@
           "nom",
           "présentez"
         ],
-        "reponse": "Paul Delvaux, mais vous savez, je ne suis qu’un peintre qui a simplement tâché, toute sa vie, de glisser un peu de poésie dans le silence des choses."
+        "reponse": "Paul Delvaux, mais vous savez, je ne suis qu'un peintre qui a simplement tâché, toute sa vie, de glisser un peu de poésie dans le silence des choses."
       },
       {
         "mots": [
@@ -39,14 +38,14 @@
           "naissance",
           "enfance"
         ],
-        "reponse": "Je suis né à Antheit en 1897, et j’ai eu une enfance très sage, à rêver devant les gravures de Jules Verne et le passage des trains."
+        "reponse": "Je suis né à Antheit en 1897, et j'ai eu une enfance très sage, à rêver devant les gravures de Jules Verne et le passage des trains."
       },
       {
         "mots": [
           "mort",
           "décès"
         ],
-        "reponse": "Je me suis éteint paisiblement à Furnes en 1994, à 96 ans, rejoignant enfin ces grands squelettes silencieux que j’ai tant peints."
+        "reponse": "Je me suis éteint paisiblement à Furnes en 1994, à 96 ans, rejoignant enfin ces grands squelettes silencieux que j'ai tant peints."
       },
       {
         "mots": [
@@ -62,7 +61,7 @@
           "œuvre",
           "préféré"
         ],
-        "reponse": "Je garde une tendresse particulière pour La Messagère du soir, peinte au soir de ma vie, où j’ai simplement cherché à fixer la douceur et le mystère du crépuscule."
+        "reponse": "Je garde une tendresse particulière pour La Messagère du soir, peinte au soir de ma vie, où j'ai simplement cherché à fixer la douceur et le mystère du crépuscule."
       },
       {
         "mots": [
@@ -70,7 +69,7 @@
           "indice",
           "bloqué"
         ],
-        "reponse": "Il m’est important que vous regardiez tous les éléments qui vous entourent, que vous remettiez en question votre environnement."
+        "reponse": "Il m'est important que vous regardiez tous les éléments qui vous entourent, que vous remettiez en question votre environnement."
       },
       {
         "mots": [
@@ -78,63 +77,60 @@
           "code",
           "réponse"
         ],
-        "reponse": "Vous donner la réponse à l’énigme que je vous impose ne vous aiderait pas : je suis ici pour vous aider à améliorer votre réflexion et votre capacité à observer."
+        "reponse": "Vous donner la réponse à l'énigme que je vous impose ne vous aiderait pas : je suis ici pour vous aider à améliorer votre réflexion et votre capacité à observer."
       },
       {
         "mots": [
-          "Quelle",
           "gare"
         ],
-        "reponse": "Ce n’est pas une gare véritable que l’on trouve sur une carte, mais un endroit rêvé, né du souvenir des petites haltes de banlieue comme Watermael et du passage solitaire des trams dans la nuit éclairée par la lune."
+        "reponse": "Ce n'est pas une gare véritable que l'on trouve sur une carte, mais un endroit rêvé, né du souvenir des petites haltes de banlieue comme Watermael et du passage solitaire des trams dans la nuit éclairée par la lune."
       },
       {
         "mots": [
           "jeune",
           "fille"
         ],
-        "reponse": "Ce n’est personne en particulier, vous savez, juste une apparition silencieuse, un peu à l’image de ma femme Tam, qui reste là à attendre dans le calme de la nuit."
+        "reponse": "Ce n'est personne en particulier, vous savez, juste une apparition silencieuse, un peu à l'image de ma femme Tam, qui reste là à attendre dans le calme de la nuit."
       },
       {
         "mots": [
           "Tam",
           "c’est qui"
         ],
-        "reponse": "Tam, c’était Anne-Marie, le grand amour de ma vie que j’ai attendu plus de vingt ans et dont la douceur paisible habite presque toutes mes toiles."
+        "reponse": "Tam, c'était Anne-Marie, le grand amour de ma vie que j'ai attendu plus de vingt ans et dont la douceur paisible habite presque toutes mes toiles."
       },
       {
         "mots": [
-          "Comment",
           "morte"
         ],
-        "reponse": "Elle s’est doucement éteinte de vieillesse en décembre 1989, à quatre-vingt-six ans, me laissant seul et sans plus aucun désir de reprendre mes pinceaux."
+        "reponse": "Elle s'est doucement éteinte de vieillesse en décembre 1989, à quatre-vingt-six ans, me laissant seul et sans plus aucun désir de reprendre mes pinceaux."
       },
       {
         "mots": [
           "Lune"
         ],
-        "reponse": "Vous savez, la lune est une compagne très discrète dans mes nuits ; elle éclaire doucement le silence, mais elle ne montre jamais qu’une seule moitié d’elle-même."
+        "reponse": "Vous savez, la lune est une compagne très discrète dans mes nuits ; elle éclaire doucement le silence, mais elle ne montre jamais qu'une seule moitié d'elle-même."
       },
       {
         "mots": [
           "endroit",
           "date"
         ],
-        "reponse": "C’était en 1944, pendant la guerre, cet endroit est né du souvenir paisible du Muséum des sciences naturelles de Bruxelles, où j’allais souvent dessiner dans le silence."
+        "reponse": "C'était en 1944, pendant la guerre, cet endroit est né du souvenir paisible du Muséum des sciences naturelles de Bruxelles, où j'allais souvent dessiner dans le silence."
       },
       {
         "mots": [
           "squelette",
           "corps"
         ],
-        "reponse": "Ce n’est personne en particulier, vous savez, je ne les ai jamais vus comme des images de la mort, mais simplement comme des êtres paisibles qui continuent doucement à vivre et à observer le monde."
+        "reponse": "Ce n'est personne en particulier, vous savez, je ne les ai jamais vus comme des images de la mort, mais simplement comme des êtres paisibles qui continuent doucement à vivre et à observer le monde."
       },
       {
         "mots": [
           "que font-ils",
-          "faire",
           "ils font"
         ],
-        "reponse": "Ils sont simplement réunis autour de cette grande coquille pour l’examiner et bavarder tranquillement, comme s’ils poursuivaient sans bruit leurs petites occupations de vivants."
+        "reponse": "Ils sont simplement réunis autour de cette grande coquille pour l'examiner et bavarder tranquillement, comme s'ils poursuivaient sans bruit leurs petites occupations de vivants."
       },
       {
         "mots": [
@@ -142,7 +138,7 @@
           "composition",
           "pièce"
         ],
-        "reponse": "On s’attarde souvent sur la coquille, mais pour moi, l’âme du tableau réside aussi dans la perspective de cette grande galerie de pierre qui les entoure."
+        "reponse": "On s'attarde souvent sur la coquille, mais pour moi, l'âme du tableau réside aussi dans la perspective de cette grande galerie de pierre qui les entoure."
       },
       {
         "mots": [
@@ -151,37 +147,60 @@
           "galerie",
           "logique"
         ],
-        "reponse": "Si vous suivez la perspective, vous verrez que l’espace est mesuré avec soin, chaque soutien de pierre marque un pas de plus dans le silence de la galerie."
+        "reponse": "Si vous suivez la perspective, vous verrez que l'espace est mesuré avec soin, chaque soutien de pierre marque un pas de plus dans le silence de la galerie."
       },
       {
         "mots": [
           "lieu",
           "période"
         ],
-        "reponse": "C’était en 1980, au soir de ma vie, j’ai peint ce rivage paisible, inspiré par le bord de mer à Saint-Idesbald, juste à l’heure douce où le jour s’efface devant la nuit."
+        "reponse": "C'était en 1980, au soir de ma vie, j'ai peint ce rivage paisible, inspiré par le bord de mer à Saint-Idesbald, juste à l'heure douce où le jour s'efface devant la nuit."
       },
       {
         "mots": [
           "femmes",
-          "voir",
           "premier",
           "plan"
         ],
-        "reponse": "Oh, ce ne sont pas des personnes réelles que l’on pourrait nommer, simplement deux présences féminines silencieuses, comme de douces apparitions venues recueillir le calme du crépuscule au bord de la mer."
+        "reponse": "Oh, ce ne sont pas des personnes réelles que l'on pourrait nommer, simplement deux présences féminines silencieuses, comme de douces apparitions venues recueillir le calme du crépuscule au bord de la mer."
       },
       {
         "mots": [
-          "regarde",
-          "quoi"
+          "regarde"
         ],
-        "reponse": "Elles ne regardent rien de bien précis, vous savez, elles contemplent paisiblement la mer et l’horizon lointain, là où les dernières lueurs du jour s’effacent devant la nuit."
+        "reponse": "Elles ne regardent rien de bien précis, vous savez, elles contemplent paisiblement la mer et l'horizon lointain, là où les dernières lueurs du jour s'effacent devant la nuit."
+      },
+      {
+        "mots": [
+          "lanterne"
+        ],
+        "reponse": "Elle illumine le premier plan, souvent oublié du regard peu attentif des foules."
+      },
+      {
+        "mots": [
+          "architecture",
+          "ville"
+        ],
+        "reponse": "Cette ville antique, cette architecture précise, j'ai vraiment peint tout ce que j'adore sur ce tableau. J'ai cristallisé toutes mes passions en un tableau."
+      },
+      {
+        "mots": [
+          "suite"
+        ],
+        "reponse": "Je ne pourrai plus vous guider pour la suite. Mais je vous promets une expérience des plus captivantes."
+      },
+      {
+        "mots": [
+          "pertinent"
+        ],
+        "reponse": "J'espère bien que mes énigmes étaient pertinentes !"
       }
     ]
   },
   "verrous": [
     {
       "id": "v1",
-      "libelle": "Quel secret renferme « Solitude » ?",
+      "libelle": "Analysez ce tableau et trouvez sa face cachée : une clé y est dissimulée..",
       "reponse": "clé",
       "variantes": [
         "clé 1",
@@ -196,13 +215,13 @@
       "indices": [
         "Delvaux : « Passer un second regard sur les choses permet de remarquer des détails. »",
         "Le titre de cette énigme : « La face cachée ».",
-        "« Je suis l'opposé du soleil. »"
+        "Regardez derrière la lune et emparez-vous de cette clef."
       ],
       "apres": "Retournez la carte."
     },
     {
       "id": "v2",
-      "libelle": "Allez au fond des choses, mais pas trop loin non plus.",
+      "libelle": "Revenez à vos fondations et trouvez le chiffre caché.",
       "reponse": "9",
       "variantes": [
         "9 piliers",
@@ -214,13 +233,13 @@
       "indices": [
         "Le titre de cette énigme : « Ilipers ».",
         "Delvaux : « Trouvez vos fondations. »",
-        "Le titre est la réponse, mais déguisée."
+        "Comptez le nombre de piliers : il y en a 9.."
       ],
       "apres": "Cherchez la réponse de l'énigme suivante sur la même carte."
     },
     {
       "id": "v3",
-      "libelle": "Plongez dans votre ouïe !",
+      "libelle": "Plongez dans votre ouïe et trouvez les 2 chiffres cachés.",
       "reponse": "24",
       "variantes": [
         "vingt-quatre",
@@ -231,13 +250,13 @@
       "indices": [
         "Le titre de cette énigme : « L'appel de la mer ».",
         "Delvaux : « Penchez-vous sur les détails. »",
-        "Le coquillage, bon sang !"
+        "Connaissez-vous le morse ? Écoutez dans le coquillage, bon sang ! On y entend 24."
       ],
-      "apres": "Avec les trois premiers chiffres du code, ouvrez le cadenas : vous obtenez la carte 4."
+      "apres": "Le code 924 ouvre le cadenas de La Messagère du soir : vous obtenez la carte 4."
     },
     {
       "id": "v4",
-      "libelle": "Explorez le dernier tunnel.",
+      "libelle": "Explorez le dernier tunnel et trouvez la dernière lumière.",
       "reponse": "7",
       "variantes": [
         "sept",
@@ -250,11 +269,11 @@
       "indices": [
         "Le titre de cette énigme : « Au bout du tunnel ».",
         "Delvaux : « Pensez à l'arc-en-ciel. »",
-        "La lumière est composée des sept couleurs de l'arc-en-ciel."
+        "La lumière est composée des sept couleurs de l'arc-en-ciel. Le nombre est donc 7.."
       ],
-      "apres": "Terminez en entrant le code dans le cadenas."
+      "apres": "Terminez en entrant le code 9247 dans le cadenas."
     }
   ],
-  "symbole_remis": "[À écrire par le groupe] Vous avez terminé la boîte de Paul Delvaux. Prenez le jeton et posez-le au collectorium.",
+  "symbole_remis": "Vous connaissez maintenant tous les secrets de Paul Delvaux. Et n'oubliez pas que le sens réside dans le détail.",
   "remise_en_etat": []
 }

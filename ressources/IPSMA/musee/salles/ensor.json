@@ -1,5 +1,5 @@
 {
-  "_aide": "Boîte du groupe Ensor. Recopiée du document « Travail final James Ensor Script-scénario » déposé sur Teams. Orthographe corrigée. Le texte de fin, écrit à la troisième personne (« les joueurs devront »), a été mis au « vous ».",
+  "_aide": "Boîte du groupe Ensor. Recopiée du dossier Word du 3 décembre. Orthographe corrigée. Le texte de fin, écrit à la troisième personne, a été mis au « vous ». Phrases de secours : le dossier en contient dix ; les cinq premières sont les indices des énigmes, la tablette utilise les cinq nouvelles (6 à 10). Réponse 14 : mots-clés « poisson » et « blague » retirés, parce que la réponse contient la solution de l'énigme 2.",
   "id": "ensor",
   "nom": "La salle des masques",
   "artiste": "James Ensor",
@@ -17,11 +17,11 @@
     "refuse": "Il donne de mauvaises informations et de faux conseils, sur un ton sarcastique et moqueur.",
     "voix": "Il tutoie. Mordant, théâtral, volubile. Il répète : « La lumière, la lumière ! »",
     "defaut": [
-      "Tu crois tout ce que tu lis sur les grandes bannières, petit naïf ? Les titres sont faits pour tromper les curieux et leur faire perdre de précieuses minutes… Si tu veux la vraie date, cherche plutôt quand mon pinceau a posé sa toute dernière touche de couleur !",
-      "Tu tournes en rond comme un poisson hors de l'eau ! Répète donc mon nom à voix haute, écoute la musique des syllabes sur les quais d'Ostende, et regarde ce que mes squelettes se disputent avec tant d'ardeur…",
-      "Tu m'as déjà oublié ? On t'a pourtant prévenu de ne jamais me croire sur parole ! Relis mes affirmations à l'envers : l'endroit précis où je jure que la clef ne se trouve jamais est justement celui où mes mains l'ont glissée…",
-      "Ne te laisse pas hypnotiser par les sourires figés de mes masques, sinon tu resteras coincé ici pour l'éternité ! Lève les yeux au-dessus de leurs visages : compte les chapeaux et les coiffes qui dominent la foule, et marie ce chiffre à l'année de cette toile !",
-      "La lumière, la lumière ! Tu as enfin trouvé le coffre derrière mon visage, mais tes doigts tremblent devant les chiffres ? Suis simplement l'ordre des rayons de lumière peints sur le métal, du plus clair au plus sombre, pour aligner tes quatre trouvailles."
+      "Tu bafouilles comme un critique d'art bruxellois devant mes couleurs ! Parle plus clairement, petit curieux, mes masques n'ont rien compris à ton charabia.",
+      "Qu'est-ce que tu me racontes là ? Le vacarme du carnaval d'Ostende couvre tes paroles... Pose-moi une vraie question sur mon art ou sur ma vie, si tu oses !",
+      "Hahaha ! Tu crois m'embrouiller avec tes phrases tordues ? Reformule ta demande avec des mots simples, sinon tu vas perdre de précieuses minutes ici !",
+      "La lumière, la lumière m'éblouit, mais tes propos sont bien trop obscurs ! Demande-moi plutôt ce qui t'intrigue dans mes tableaux ou mes masques.",
+      "Pardon ? J'étais occupé à admirer la grimace de mes squelettes. Répète ta question autrement, petit intrus, le temps tourne !"
     ],
     "reponses": [
       {
@@ -130,9 +130,7 @@
       },
       {
         "mots": [
-          "hareng",
-          "poisson",
-          "blague"
+          "hareng"
         ],
         "reponse": "Tu oses te moquer de mon nom comme ces idiots de critiques bruxellois ? \"Art Ensor\", \"hareng saur\"… Hahaha ! J'en ai même peint un tableau où deux squelettes se disputent ma tête de poisson !"
       },

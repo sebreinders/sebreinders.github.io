@@ -1,7 +1,7 @@
 {
   "_aide": "Fichier du musée, tenu par les enseignants. Les quatre boîtes sont dans le dossier salles/. Tout ce qui est écrit ici est dit par le musée : il vouvoie, dit « visiteurs », parle en phrases courtes.",
   "titre": "Le Musée des Songes Retenus",
-  "version": "2026-12-01",
+  "version": "2026-12-03",
   "duree_minutes": 60,
   "penalite_code_minutes": 1,
   "penalite_indice3_minutes": 2,
