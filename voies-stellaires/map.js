@@ -4,9 +4,11 @@ globalThis.StarMap = (() => {
   const cam = { yaw: .5, pitch: .95, zoom: 1, x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, spin: 0 };
   const S = { G: null, me: null, vis: new Set(), seen: [], sel: -1, aim: null, hover: -1, demo: false }, disp = {}, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let far = [];
-  const glow = {}; function sprite(c) { if (glow[c]) return glow[c]; const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.13, c); q.addColorStop(.32, c + '55'); q.addColorStop(1, c + '00'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return glow[c] = k; }
+  // Les images préparées restent en mémoire ordinaire : sur mobile, la mémoire graphique peut être vidée quand la page passe à l'arrière-plan.
+  const CPU = { willReadFrequently: true };
+  const glow = {}; function sprite(c) { if (glow[c]) return glow[c]; const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d', CPU), q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.13, c); q.addColorStop(.32, c + '55'); q.addColorStop(1, c + '00'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return glow[c] = k; }
   function nebula() {
-    neb = document.createElement('canvas'); neb.width = 640; neb.height = 400; const x = neb.getContext('2d'); x.fillStyle = '#050e0e'; x.fillRect(0, 0, 640, 400); let r = 7; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    neb = document.createElement('canvas'); neb.width = 640; neb.height = 400; const x = neb.getContext('2d', CPU); x.fillStyle = '#050e0e'; x.fillRect(0, 0, 640, 400); let r = 7; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 90; i++) { const t = R(), px = 60 + t * 540 + (R() - .5) * 220, py = 330 - t * 260 + (R() - .5) * 170, s = 40 + R() * 110, c = ['17,74,68', '12,52,58', '104,52,34', '20,92,80'][Math.floor(R() * 4)], q = x.createRadialGradient(px, py, 0, px, py, s); q.addColorStop(0, `rgba(${c},.16)`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.fillRect(0, 0, 640, 400); }
     far = Array.from({ length: 420 }, () => [R(), R(), R() * R() * 1.5 + .3, R()]);
   }
@@ -19,8 +21,9 @@ globalThis.StarMap = (() => {
   S.ox = 0; S.oy = 0;
   function shipPos(s) { const G = S.G; if (s.sys >= 0) return G.sys[s.sys]; const a = G.sys[s.from], b = G.sys[s.to], L = E.laneLen(G.emp[s.e], E.laneOf(G, s.from, s.to)), t = Math.min(1, s.prog / L); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; }
   function chevron(x, y, r, c, ang = 0) { g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = c; g.strokeStyle = '#041010'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(r, 0); g.lineTo(-r * .8, r * .75); g.lineTo(-r * .35, 0); g.lineTo(-r * .8, -r * .75); g.closePath(); g.stroke(); g.fill(); g.restore(); }
+  function refresh() { for (const c in glow) delete glow[c]; nebula(); dirty = true; }
   function draw() {
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.drawImage(neb, 0, 0, W, H);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.fillStyle = '#050e0e'; g.fillRect(0, 0, W, H); g.drawImage(neb, 0, 0, W, H);
     for (const f of far) { const x = ((f[0] - cam.yaw * .16 * f[2]) % 1 + 1) % 1 * W, y = ((f[1] - cam.pitch * .12 * f[2]) % 1 + 1) % 1 * H; g.globalAlpha = .25 + f[3] * .5; g.fillStyle = '#dff3ea'; g.fillRect(x, y, f[2], f[2]); } g.globalAlpha = 1;
     const G = S.G; if (!G) return; const me = S.me, know = i => S.demo || me.known[i], see = i => S.demo || E.canSee(G, me, i), P = G.sys.map(proj); S.P = P;
     const own = G.sys.map(s => { const m = {}; for (const i of s.planets) { const p = G.planets[i], o = S.demo || S.vis.has(s.id) ? p.owner : (me.mem || {})[i] ?? -1; if (o >= 0) m[o] = (m[o] || 0) + p.pop + 1; } return Object.keys(m).sort((a, b) => m[b] - m[a]).map(Number); });
@@ -53,6 +56,7 @@ globalThis.StarMap = (() => {
   }
   function init(canvas, pick) {
     cv = canvas; g = cv.getContext('2d'); onPick = pick; nebula(); resize(); new ResizeObserver(resize).observe(cv);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); }); addEventListener('pageshow', e => { if (e.persisted) refresh(); }); cv.addEventListener('contextrestored', refresh);
     const pt = new Map(); let moved = 0, pd = 0;
     const hit = e => { if (!S.P || S.demo) return -1; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = -1, d = e.pointerType === 'touch' ? 30 : 22; S.P.forEach((p, i) => { const q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; m = i; } }); return m; };
     cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 1) moved = 0; pd = 0; });
