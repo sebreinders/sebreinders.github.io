@@ -79,6 +79,13 @@ Il ne faut donc **pas** créer de dossier `ressources/` ici : il serait masqué 
 l'autre dépôt et resterait inaccessible en ligne. Les fichiers propres à ce
 site-ci vont dans `fichiers/`.
 
+## Le dossier `/voies-stellaires/`
+
+Un jeu de stratégie 4X jouable dans le navigateur, indépendant du reste du site :
+aucune bibliothèque, aucune étape de construction. Règles et contenus sont dans
+`data.js`, le moteur dans `engine.js`, l'interface dans `ui.js`. Les parties sont
+enregistrées dans le navigateur du joueur.
+
 ## Tester en local
 
 Ouvrir `index.html` directement dans le navigateur fonctionne. Pour être au plus
