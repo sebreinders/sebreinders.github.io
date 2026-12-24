@@ -83,7 +83,8 @@ site-ci vont dans `fichiers/`.
 
 Un jeu de stratégie 4X jouable dans le navigateur, indépendant du reste du site :
 aucune bibliothèque, aucune étape de construction. Règles et contenus sont dans
-`data.js`, le moteur dans `engine.js`, l'interface dans `ui.js`. Les parties sont
+`data.js`, le moteur dans `engine.js`, l'interface dans `ui.js`, la galaxie dans
+`map.js` et la vue d'un système dans `system.js`. Les parties sont
 enregistrées dans le navigateur du joueur.
 
 ## Tester en local
