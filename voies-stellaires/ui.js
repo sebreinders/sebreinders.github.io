@@ -25,7 +25,8 @@
 
   // --- Petits éléments ---
   let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2600); }
-  function modal(html, wide) { $('modal').innerHTML = `<div role="dialog" aria-modal="true" class="${wide ? 'wide' : ''}">${html}</div>`; $('modal').hidden = false; $('modal').querySelector('button')?.focus(); }
+  let opened = 0; // une fenêtre ignore les touches pendant un court instant, pour ne pas valider un choix en tapant vite
+  function modal(html, wide) { opened = performance.now(); $('modal').innerHTML = `<div role="dialog" aria-modal="true" class="${wide ? 'wide' : ''}">${html}</div>`; $('modal').hidden = false; $('modal').querySelector('button')?.focus(); }
   function closeModal() { $('modal').hidden = true; $('modal').innerHTML = ''; }
   const locked = () => G && ((G.over && !G.free) || G.event || G.pend?.length);
   let yes = null; function ask(t, p, label, fn) { yes = fn; modal(`<div class="col"><h2>${esc(t)}</h2><p>${esc(p)}</p><div class="row"><button class="go" data-a="yes">${esc(label)}</button><button data-a="close">Annuler</button></div></div>`); }
@@ -47,17 +48,18 @@
   }
   function goals() {
     const cols = E.colonies(G, me), L = [['Choisir une recherche', me.rq || me.techs.length], ['Lancer une construction sur votre capitale', G.planets[me.home].queue.length || G.planets[me.home].b.filter(Boolean).length > 4], ['Envoyer la Sonde explorer une étoile voisine', Object.keys(me.known).length > 1], ['Fonder une colonie avec l’Arche', cols.length > 1], ['Rencontrer un autre empire', Object.keys(me.met).length]];
-    if (hideGoals || L.every(x => x[1]) || G.day > 60) return ''; return `<div class="goals"><div class="row nw"><h3 class="sp">Premiers pas</h3><button class="sq bare" data-a="hidegoals" aria-label="Masquer">${ic('x')}</button></div><ul>${L.map(x => `<li class="${x[1] ? 'ok' : ''}">${x[0]}</li>`).join('')}</ul></div>`;
+    if (hideGoals || L.every(x => x[1]) || G.day > 60) return ''; if (small()) return `<div class="goals one"><b>${L.filter(x => x[1]).length}/${L.length}</b><span>${L.find(x => !x[1])[0]}</span><button class="sq bare" data-a="hidegoals" aria-label="Masquer les premiers pas">${ic('x')}</button></div>`; return `<div class="goals"><div class="row nw"><h3 class="sp">Premiers pas</h3><button class="sq bare" data-a="hidegoals" aria-label="Masquer">${ic('x')}</button></div><ul>${L.map(x => `<li class="${x[1] ? 'ok' : ''}">${x[0]}</li>`).join('')}</ul></div>`;
   }
+  const small = () => innerWidth <= 820;
   const evBtn = (l, i) => `<button class="ev ${l.kind === 'war' ? 'war' : ''}" data-a="ev" data-i="${i}">${ic(l.kind)}<span>${esc(l.text)}</span></button>`;
-  function left() { $('left').innerHTML = view === 'map' ? fresh.slice(0, 7).map(l => evBtn(l, G.log.indexOf(l))).join('') + (fresh.length > 7 ? `<button class="ev" data-a="go" data-v="log">${ic('log')}<span>Encore ${fresh.length - 7}, voir le journal</span></button>` : '') + goals() : ''; }
+  function left() { const m = small() ? fresh.length > 3 ? 2 : 3 : 7; $('left').innerHTML = view === 'map' ? fresh.slice(0, m).map(l => evBtn(l, G.log.indexOf(l))).join('') + (fresh.length > m ? `<button class="ev" data-a="go" data-v="log">${ic('log')}<span>Encore ${fresh.length - m}, voir le journal</span></button>` : '') + goals() : ''; }
 
   // --- Panneau du système ---
   function side() {
     const s = G.sys[M.S.sel], el = $('side'); if (view !== 'map' || !s) { el.innerHTML = ''; return; } const keep = el.scrollTop;
     const known = me.known[s.id], vis = M.S.vis.has(s.id), ships = M.S.seen.filter(x => x.sys === s.id), mine = ships.filter(x => x.e === me.id), sel = mine.filter(x => pickd.has(x.id)), st = sel.map(x => E.stats(x.d));
     const canCol = st.some(x => x.col), canInv = st.some(x => x.troops);
-    let h = `<div class="col"><div class="row nw"><h2 class="sp">${esc(s.name)}</h2>${known && !inSys ? '<button data-a="insys">Voir le système</button>' : ''}<button class="sq bare" data-a="unsel" aria-label="Fermer">${ic('x')}</button></div>`;
+    let h = `<div class="col"><div class="row nw"><h2 class="sp">${esc(s.name)}</h2>${known && !inSys ? '<button data-a="insys">Système</button>' : ''}<button class="sq bare" data-a="unsel" aria-label="Fermer">${ic('x')}</button></div>`;
     if (!known) h += `<p>${E.canSee(G, me, s.id) ? 'Système inexploré. Envoyez-y un vaisseau pour découvrir ses planètes.' : 'Étoile lointaine, encore hors d’atteinte.'}</p>`;
     else {
       if (!vis) h += '<small>Hors de vue : dernières informations connues.</small>';
@@ -80,7 +82,7 @@
   // --- Vue du système : s'ouvre quand on touche une étoile explorée ---
   const V = globalThis.SystemView;
   function sysView() {
-    const s = G?.sys[M.S.sel], ok = !!(inSys && s && view === 'map' && !M.S.aim && me.known[s.id]); $('back').hidden = !ok; document.body.classList.toggle('insys', ok); if (!ok) return V.hide(); if (!$('back').innerHTML.includes('svg')) $('back').innerHTML = ic('next') + 'Galaxie';
+    const s = G?.sys[M.S.sel], ok = !!(inSys && s && view === 'map' && !M.S.aim && me.known[s.id]); $('back').hidden = !ok; document.body.classList.toggle('insys', ok); if (!ok) return V.hide(); $('back').innerHTML = ic('next') + 'Galaxie' + (small() && fresh.length ? `<b class="n" aria-label="${plural(fresh.length, 'message')}">${fresh.length}</b>` : '');
     const by = {}; for (const x of M.S.seen) if (x.sys === s.id) (by[x.e] ||= []).push(x);
     const col = G.ships.some(x => pickd.has(x.id) && x.sys === s.id && E.stats(x.d).col), vis = M.S.vis.has(s.id);
     V.show({ id: s.id, star: s.star,
@@ -182,7 +184,7 @@
   function nextBattle() {
     const TT = globalThis.Tactics; while (G.pend.length && !TT.engaged(G, G.pend[0], me.id)) G.pend.shift(); if (!G.pend.length) { endOfTurn(); return; }
     const sid = G.pend[0], L = TT.present(G, sid), pw = f => Math.round(E.sum(L.filter(f), a => a.s ? E.strength(a.s.d) * Math.sqrt(a.s.hp / E.stats(a.s.d).hp) : (d => Math.sqrt(d.dmg * a.p.hp))(E.defense(G, a.p)))), foe = [...new Set(L.filter(a => E.war(G, me.id, a.e)).map(a => a.e))], A1 = pw(a => a.e === me.id), B1 = pw(a => foe.includes(a.e)), n = f => plural(L.filter(f).length, 'unité');
-    inSys = false; M.S.sel = sid; M.focus(G.sys[sid]); render(); Snd.play('war'); modal(`<div class="col"><h2>Combat à ${esc(G.sys[sid].name)}</h2><div class="vs"><div><small>${own(me.id)}${esc(me.name)}</small><b>${f0(A1)}</b><small>${n(a => a.e === me.id)}</small></div><span>contre</span><div><small>${foe.map(e => own(e) + esc(G.emp[e].name)).join(', ')}</small><b>${f0(B1)}</b><small>${n(a => foe.includes(a.e))}</small></div></div><button class="go" data-a="fight">Prendre le commandement</button><div class="row"><button class="sp" data-a="autofight">Résoudre sans moi</button>${L.some(a => a.s && a.e === me.id) ? '<button class="sp" data-a="retreat">Se replier</button>' : ''}</div><label class="row nw"><input id="auto" type="checkbox" style="width:22px;min-height:22px;flex:none"> Toujours résoudre sans moi (modifiable dans le Menu)</label></div>`);
+    inSys = false; M.S.sel = sid; M.focus(G.sys[sid]); render(); Snd.play('war'); modal(`<div class="col"><h2>Combat à ${esc(G.sys[sid].name)}</h2><div class="vs"><div><small>${own(me.id)}${esc(me.name)}</small><b>${f0(A1)}</b><small>${n(a => a.e === me.id)}</small></div><span>contre</span><div><small>${foe.map(e => own(e) + esc(G.emp[e].name)).join(', ')}</small><b>${f0(B1)}</b><small>${n(a => foe.includes(a.e))}</small></div></div><button class="go" data-a="fight">Prendre le commandement</button><div class="row"><button class="sp" data-a="autofight">Résoudre sans moi</button>${L.some(a => a.s && a.e === me.id) ? '<button class="sp" data-a="retreat">Se replier</button>' : ''}</div><label class="row nw"><input id="auto" type="checkbox" style="width:22px;min-height:22px;flex:none"> <span>Toujours résoudre sans moi <small>(modifiable dans le Menu)</small></span></label></div>`);
   }
   function battleDone(sid) { G.pend = G.pend.filter(s => s !== sid); Snd.mood('calm'); sync(); if (setup.auto) { for (const s of G.pend.slice()) globalThis.Tactics.auto(G, s, me.id); G.pend = []; } G.pend.length ? (save(), nextBattle()) : endOfTurn(); }
   function showEvent() { const v = globalThis.Events.view(G); Snd.play('evt'); modal(`<div class="col"><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p>${v.opts.map((o, i) => `<button class="choice" data-a="choose" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])}</small></button>`).join('')}</div>`); }
@@ -194,7 +196,7 @@
   function skip() { if (running) return stop(); let n = 0; const step = () => { running = 0; const o = G.offers.length; if (!turn()) return; if (++n < 30 && !G.over && G.offers.length <= o && !fresh.some(l => l.kind !== 'bld')) { running = setTimeout(step, 170); hud(); } }; step(); }
   function ending() {
     const w = G.emp[G.over.win], win = w === me || (G.over.how === 'concorde'), T = { conquête: 'Il ne reste qu’un empire debout.', domination: 'La plupart des êtres vivants de la galaxie obéissent à une seule loi.', ascension: 'Le Portail s’est ouvert. Un peuple entier a franchi le seuil.', concorde: 'Tous les peuples marchent désormais ensemble.' };
-    Snd.play(win ? 'win' : 'loss'); modal(`<div class="col"><div class="row nw" style="align-items:flex-end"><div style="width:110px;height:124px;flex:none">${A.portrait(w.sp, w.color)}</div><h2>${win ? 'Victoire' : 'Défaite'} au jour ${G.day}</h2></div><p>${T[G.over.how]}${win ? '' : ` Ce sont les ${esc(w.name)} qui l’emportent.`}</p><div class="row"><button class="go" data-a="quit">Nouvelle partie</button>${me.alive ? '<button data-a="free">Continuer à jouer</button>' : ''}</div></div>`);
+    Snd.play(win ? 'win' : 'loss'); modal(`<div class="col"><div class="row nw" style="align-items:flex-end"><div class="who">${A.portrait(w.sp, w.color)}</div><h2>${win ? 'Victoire' : 'Défaite'} au jour ${G.day}</h2></div><p>${T[G.over.how]}${win ? '' : ` Ce sont les ${esc(w.name)} qui l’emportent.`}</p><div class="row"><button class="go" data-a="quit">Nouvelle partie</button>${me.alive ? '<button data-a="free">Continuer à jouer</button>' : ''}</div></div>`);
   }
   let raf = 0; function replay(rec) {
     modal(`<div class="col"><div class="row nw"><h2 class="sp">Combat à ${esc(G.sys[rec.sys].name)}</h2><button class="sq" data-a="close" aria-label="Fermer">${ic('x')}</button></div><canvas id="bt" aria-label="Rejeu du combat"></canvas><div class="row"><button data-a="rebattle" data-b="${rec.day}:${rec.sys}">Revoir</button></div></div>`, true);
@@ -255,8 +257,8 @@
     export() { const t = pack(), ok = () => toast('Code copié'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(ok, () => { modal(`<div class="col"><h2>Code de sauvegarde</h2><p>Copiez ce texte et gardez-le.</p><textarea id="code" rows="6" readonly></textarea><button data-a="close">Fermer</button></div>`); $('code').value = t; $('code').select(); }); },
     import() { modal(`<div class="col"><h2>Reprendre une partie</h2><label class="col" style="gap:5px">Collez votre code<textarea id="code" rows="6"></textarea></label><div class="row"><button class="go" data-a="doimport">Reprendre</button><button data-a="close">Annuler</button></div></div>`); }, doimport() { try { const g = load($('code').value.trim()); closeModal(); start(g); } catch { toast('Ce code n’est pas valide.'); } }
   };
-  function reply(e, r) { modal(`<div class="row nw" style="align-items:flex-start"><div style="width:110px;height:124px;flex:none">${A.portrait(e.sp, e.color)}</div><div class="col"><h3>${esc(e.name)}</h3><p>« ${r.why} »</p><b class="${r.ok ? 'good' : 'bad'}">${r.ok ? 'Accepté' : 'Refusé'}</b><button data-a="close">Bien</button></div></div>`); }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); Snd.wake(); if (b && !b.disabled) { if (!['turn', 'skip'].includes(b.dataset.a)) Snd.play(['build', 'bship'].includes(b.dataset.a) ? 'build' : b.dataset.a === 'colonize' ? 'col' : 'click'); ACT[b.dataset.a]?.(b.dataset); } else if (e.target === $('modal') && !locked()) closeModal(); });
+  function reply(e, r) { modal(`<div class="row nw" style="align-items:flex-start"><div class="who">${A.portrait(e.sp, e.color)}</div><div class="col"><h3>${esc(e.name)}</h3><p>« ${r.why} »</p><b class="${r.ok ? 'good' : 'bad'}">${r.ok ? 'Accepté' : 'Refusé'}</b><button data-a="close">Bien</button></div></div>`); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); Snd.wake(); if (e.isTrusted && $('modal').contains(e.target) && performance.now() - opened < 350) return; if (b && !b.disabled) { if (!['turn', 'skip'].includes(b.dataset.a)) Snd.play(['build', 'bship'].includes(b.dataset.a) ? 'build' : b.dataset.a === 'colonize' ? 'col' : 'click'); ACT[b.dataset.a]?.(b.dataset); } else if (e.target === $('modal') && !locked()) closeModal(); });
   document.addEventListener('input', e => { if (e.target.id === 'dname') design.name = e.target.value; if (e.target.id === 'auto') setAuto(e.target.checked); if (['size', 'foes', 'diff'].includes(e.target.id)) setup[e.target.id] = +e.target.value; });
   document.addEventListener('submit', e => {
     e.preventDefault(); if (e.target.id !== 'new') return; const go2 = () => { try { localStorage.setItem(KEY + '-reglages', JSON.stringify(setup)); } catch { } const o = D.SPECIES.map(s => s.id).filter(s => s !== setup.sp).sort(() => Math.random() - .5); hideGoals = false; start(E.newGame({ seed: Math.floor(Math.random() * 1e9), systems: setup.size, species: [setup.sp, ...o.slice(0, setup.foes)], diff: setup.diff })); };
