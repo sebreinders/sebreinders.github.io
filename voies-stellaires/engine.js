@@ -20,7 +20,7 @@ globalThis.Engine = (() => {
     G.planets.push(p); sys.planets.push(p.id); return p;
   }
   function newGame(o) {
-    const G = { v: 1, made: 2, seed: o.seed >>> 0, rng: o.seed | 0, day: 1, sys: [], lanes: [], planets: [], ships: [], emp: [], nid: 1, log: [], battles: [], offers: [], over: null, diff: o.diff ?? 1 };
+    const G = { v: 1, made: 3, seed: o.seed >>> 0, rng: o.seed | 0, day: 1, sys: [], lanes: [], planets: [], ships: [], emp: [], nid: 1, log: [], battles: [], offers: [], over: null, diff: o.diff ?? 1 };
     const n = o.systems, names = shuffle(G, NAMES.slice()), R = 17 * Math.cbrt(n);
     while (G.sys.length < n) {
       let q, tries = 0;
@@ -196,11 +196,15 @@ globalThis.Engine = (() => {
     if (p.ruin) { p.ruin = 0; const l = available(e); if (l.length) { const t = pick(G, l); say(G, e.id, `Des ruines anciennes sur ${p.name} livrent un secret.`, 'sci', { planet: p.id }); learn(G, e, t); } }
     return true;
   }
+  // Troupes présentes à bord : un vaisseau armé qui a débarqué les siennes doit en reprendre dans un de ses ports.
+  const RELOAD = 3, aboard = s => s.sent ? 0 : stats(s.d).troops;
+  const docked = (G, s) => s.sys >= 0 && G.sys[s.sys].planets.some(i => G.planets[i].owner === s.e && G.planets[i].orb.includes('chantier') && !threatened(G, G.planets[i]));
   function invade(G, ships, p) {
-    const at = ships.filter(s => s.sys === p.sys && stats(s.d).troops); if (!at.length || p.owner < 0) return null; const a = at[0].e, d = p.owner;
+    const at = ships.filter(s => s.sys === p.sys && aboard(s)); if (!at.length || p.owner < 0) return null; const a = at[0].e, d = p.owner;
     if (!war(G, a, d)) return { err: 'Vous n’êtes pas en guerre.' }; if (p.hp > 0) return { err: 'Les défenses de la planète tiennent encore.' };
-    const n = sum(at, s => stats(s.d).troops), g = defense(G, p).troops, roll = n * (.85 + rnd(G) * .3), win = roll > g;
-    G.ships = G.ships.filter(s => !at.includes(s)); const E = G.emp;
+    const n = sum(at, aboard), g = defense(G, p).troops, roll = n * (.85 + rnd(G) * .3), win = roll > g;
+    // Une barge sans arme se pose pour de bon ; un vaisseau de guerre reste en orbite, sans ses troupes.
+    for (const s of at) if (stats(s.d).dmg) s.sent = RELOAD; G.ships = G.ships.filter(s => !at.includes(s) || s.sent); const E = G.emp;
     if (win) {
       p.owner = a; p.pop = Math.max(1, Math.floor(p.pop * .6)); p.queue = []; p.store = 0; p.gov = 'eq'; p.home = 0; p.hp = 0; p.b = p.b.map(b => b === 'portail' ? null : b); if (p.portal) p.portal = 0;
       E[d].att[a] -= 30; say(G, a, `${p.name} est à nous !`, 'war', { planet: p.id }); say(G, d, `${p.name} est tombée aux mains des ${E[a].name}.`, 'war', { planet: p.id });
@@ -317,7 +321,7 @@ globalThis.Engine = (() => {
   }
   function mend(G) {
     for (const p of G.planets) if (p.owner >= 0 && !threatened(G, p)) { const m = defense(G, p).hp; p.hp = Math.min(m, p.hp + m * .12); }
-    for (const s of G.ships) { const t = stats(s.d); if (s.hp < t.hp) { const dock = s.sys >= 0 && G.sys[s.sys].planets.some(i => G.planets[i].owner === s.e && G.planets[i].orb.includes('chantier') && !threatened(G, G.planets[i])); s.hp = Math.min(t.hp, s.hp + t.hp * (t.rep + (dock ? .2 : .02))); } }
+    for (const s of G.ships) { const t = stats(s.d); if (s.sent && docked(G, s)) s.sent--; if (s.hp < t.hp) { const dock = docked(G, s); s.hp = Math.min(t.hp, s.hp + t.hp * (t.rep + (dock ? .2 : .02))); } }
   }
 
   // --- Diplomatie ------------------------------------------------------------------------
@@ -451,5 +455,5 @@ globalThis.Engine = (() => {
     for (const e of G.emp) if (e.alive) { study(G, e); produce(G, e); if (G.day % 5 === 0) e.hist.push(score(G, e)); e.portalSeen = colonies(G, e).some(p => p.portal) ? 1 : 0; }
     checkAlive(G); G.day++; victory(G); if (!G.over || G.free) globalThis.Events?.roll(G); return G;
   }
-  return { newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
+  return { newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
 })();
