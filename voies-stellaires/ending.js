@@ -8,9 +8,9 @@ globalThis.Ending = (() => {
     S = { how, img, color: W.color, stars: Array.from({ length: 260 }, () => [r(), r(), r() * 1.5 + .3, r() * TAU]), ships: Array.from({ length: how === 'concorde' ? 30 : 24 }, (_, i) => ({ h: ['h4', 'h3', 'h3', 'h2', 'h2', 'h1'][i % 6], a: i * 2.4 + r() * .5, d: r(), v: .035 + r() * .03, k: r() - .5, c: cols[i % cols.length] })).sort((a, b) => a.d - b.d), sparks: Array.from({ length: 90 }, () => [r() * TAU, r(), .1 + r() * .25]) };
   }
   function ship(s, x, y, rot, z, al) {
-    const H = A.HULL[s.h], L = { h1: 26, h2: 38, h3: 54, h4: 78 }[s.h] * z / 100; c.save(); c.translate(x, y); c.rotate(rot); c.scale(L, L); c.translate(-50, -25); c.globalAlpha = al;
+    const L = { h1: 26, h2: 38, h3: 54, h4: 78 }[s.h] * z / 100; c.save(); c.translate(x, y); c.rotate(rot); c.scale(L, L); c.translate(-50, -25); c.globalAlpha = al;
     const g = c.createLinearGradient(-45, 0, 8, 0); g.addColorStop(0, '#7ff0dc00'); g.addColorStop(1, '#c9fff4'); c.fillStyle = g; c.beginPath(); c.moveTo(10, 20); c.lineTo(-45, 25); c.lineTo(10, 30); c.fill();
-    c.fillStyle = s.c; c.fill(new Path2D(H[1])); c.fillStyle = '#e4dfcf'; c.fill(new Path2D(H[0])); c.fillStyle = s.c; c.fill(new Path2D(H[2])); c.restore();
+    A.paint(c, s.h, s.c); c.restore();
   }
   function glow(x, y, r, a, b) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
   function disc(x, y, r) { c.save(); c.beginPath(); c.arc(x, y, r * .95, 0, TAU); c.clip(); c.drawImage(S.img, x - r, y - r, r * 2, r * 2); c.restore(); }

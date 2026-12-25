@@ -1,6 +1,6 @@
 // Illustrations : portraits d'espèces, vaisseaux, icônes (SVG) et planètes (canvas procédural).
 globalThis.ART = (() => {
-  const eye = (x, y, r, c = '#0b1a18', l = '#fff') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${l}"/><circle cx="${x + r * .1}" cy="${y + r * .1}" r="${r * .55}" fill="${c}"/><circle cx="${x - r * .25}" cy="${y - r * .3}" r="${r * .2}" fill="#fff"/>`;
+  const eye = (x, y, r, c = '#0b1a18', l = '#fff') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${l === '#fff' ? '#f4f8f7' : l}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#@e)"/><circle cx="${x + r * .1}" cy="${y + r * .1}" r="${r * .55}" fill="${c}"/><circle cx="${x - r * .25}" cy="${y - r * .3}" r="${r * .2}" fill="#fff"/>`;
   const FACE = {
     velyn: `<path d="M50 112C20 112 16 84 24 64 6 60 4 42 12 32c10 2 16 8 20 16C30 26 38 12 50 6c12 6 20 20 18 42 4-8 10-14 20-16 8 10 6 28-12 32 8 20 4 48-26 48z" fill="#3f8a48"/><path d="M50 6c12 6 20 20 18 42 4-8 10-14 20-16 8 10 6 28-12 32 8 20 4 48-26 48z" fill="#2c6b3c"/><path d="M50 14v30M40 28l10 8 10-8" stroke="#b7e07c" stroke-width="2.5" fill="none"/>${eye(38, 64, 8, '#17351d', '#f0f3a0')}${eye(62, 64, 8, '#17351d', '#f0f3a0')}<path d="M42 86q8 6 16 0" stroke="#14331c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#f3a7b8"/><circle cx="80" cy="22" r="4" fill="#f3a7b8"/>`,
     korr: `<path d="M8 112l4-34 14-12-2-26L42 16l22 2 14 22-2 26 14 12 4 34z" fill="#a8643a"/><path d="M64 18l14 22-2 26 14 12 4 34H56l-4-50z" fill="#7a4228"/><path d="M42 16L52 62 24 40M52 62l24 4M52 62L30 84" stroke="#e8a468" stroke-width="2" fill="none"/><path d="M30 50l14 6-13 5zM72 50l-14 6 13 5z" fill="#ffd76b"/><path d="M36 82l8-4 8 4 8-4 8 4v7H36z" fill="#3b1c12"/><path d="M38 14l-5-12 13 11zM66 16l9-12-1 15z" fill="#f0b765"/>`,
@@ -11,7 +11,31 @@ globalThis.ART = (() => {
     selen: `<path d="M50 6C22 6 12 30 14 50c2 22 18 26 20 44l-2 18h36l-2-18c2-18 18-22 20-44C88 30 78 6 50 6z" fill="#dfe8e6"/><path d="M50 6c28 0 38 24 36 44-2 22-18 26-20 44l2 18H54z" fill="#a9bfc0"/><path d="M50 14c-14 0-20 10-20 18M50 14c14 0 20 10 20 18" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M26 54q10-10 18 2-10 8-18-2zM74 54q-10-10-18 2 10 8 18-2z" fill="#20424c"/><circle cx="36" cy="54" r="2.5" fill="#9ff3e6"/><circle cx="64" cy="54" r="2.5" fill="#9ff3e6"/><path d="M45 78q5 4 10 0" stroke="#4e6e74" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="32" r="4" fill="#ff8f77"/>`,
     umbr: `<path d="M10 112C10 60 14 8 50 8s40 52 40 104c-8-8-12-8-18 0-6-10-12-10-22 0-10-10-16-10-22 0-6-8-10-8-18 0z" fill="#3b2f6b"/><path d="M50 8c36 0 40 52 40 104-8-8-12-8-18 0-4-7-9-9-14-8 14-34 10-70-8-96z" fill="#241c49"/><path d="M50 30c16 0 22 14 20 28-2 12-10 20-20 20s-18-8-20-20c-2-14 4-28 20-28z" fill="#0d0a20"/><ellipse cx="50" cy="52" rx="13" ry="8" fill="#c9b6ff"/><ellipse cx="50" cy="52" rx="3" ry="8" fill="#0d0a20"/><circle cx="26" cy="40" r="3" fill="#a48cff"/><circle cx="76" cy="40" r="3" fill="#a48cff"/><circle cx="22" cy="66" r="2" fill="#a48cff"/><circle cx="80" cy="66" r="2" fill="#a48cff"/>`
   };
-  const portrait = (id, color) => `<svg class="face" viewBox="0 0 100 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="100" height="112" fill="#0d2422"/><circle cx="50" cy="52" r="46" fill="${color}" opacity=".28"/>${FACE[id]}</svg>`;
+  // --- Lumière : les tracés restent les mêmes, des dégradés leur donnent du volume (lumière en haut à gauche) ---
+  let uid = 0; const mix = (h, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.length < 7 ? h[(i + 1) / 2] + h[(i + 1) / 2] : h.slice(i, i + 2), 16); return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)).toString(16).padStart(2, '0'); }).join('');
+  const st = (o, c, a = 1) => `<stop offset="${o}" stop-color="${c}"${a < 1 ? ` stop-opacity="${a}"` : ''}/>`;
+  // matière propre à chaque peuple et creux des yeux [x, y, rayon]
+  const SKIN = {
+    velyn: { sk: [[38, 64, 14], [62, 64, 14]], t: '<path d="M22 70q3 22 14 40M31 78q2 18 11 32M78 70q-3 22-14 40M69 78q-2 18-11 32M50 92v20" stroke="#173f22" stroke-width="1.3" opacity=".55"/><path d="M14 36q10 6 14 24M86 36q-10 6-14 24M50 44v10" stroke="#b7e07c" stroke-width="1" opacity=".45"/>' },
+    korr: { sk: [[37, 54, 12], [66, 54, 12]], t: '<path d="M24 40l28 22L42 16z" fill="#fff" opacity=".1"/><path d="M52 62l24-20 2-4-14-20z" fill="#000" opacity=".1"/><path d="M30 84l22-22 4 50H8l4-34z" fill="#000" opacity=".12"/><path d="M14 92l10 4 4 16M88 88l-10 6-2 18M60 26l6 8" stroke="#2f140a" stroke-width="1" opacity=".6"/>' },
+    oss: { sk: [[50, 34, 15], [34, 56, 13], [66, 56, 13]], t: '<path d="M50 11v12M22 70q8 8 9 20M78 70q-8 8-9 20" stroke="#5d8494" stroke-width="1.2" opacity=".5"/><ellipse cx="38" cy="24" rx="7" ry="11" transform="rotate(28 38 24)" fill="#fff" opacity=".28"/>' },
+    aethi: { sk: [[42, 46, 13], [63, 46, 13]], t: '<path d="M28 58q6 14-2 28M40 74q4 12 0 24M62 74q-2 12 2 24M76 60q-2 16 6 26" stroke="#fff3b8" stroke-width="2" opacity=".4"/><circle cx="50" cy="30" r="22" fill="url(#@g)" opacity=".5"/>' },
+    drak: { sk: [[36, 53, 13], [66, 53, 13]], t: '<path d="M22 66l8 4-6 5M24 78l8 2-5 6M78 66l-8 4 6 5M76 78l-8 2 5 6M30 98l10 4 10-4 10 4 10-4M26 106l12 4 12-4 12 4 12-4" stroke="#43090f" stroke-width="1.3" opacity=".6"/><path d="M36 24l6 18M64 24l-6 18" stroke="#ffb09a" stroke-width="1" opacity=".45"/>' },
+    myr: { sk: [[32, 48, 18], [68, 48, 18]], t: '<path d="M32 98q18 6 36 0M30 105q20 6 40 0M36 91q14 5 28 0" stroke="#4d1c4a" stroke-width="1.4" opacity=".6"/><ellipse cx="50" cy="24" rx="13" ry="6" fill="#fff" opacity=".2"/>' },
+    selen: { sk: [[35, 54, 14], [65, 54, 14]], t: '<path d="M22 44q-2 16 8 28M78 44q2 16-8 28M44 96q6 4 12 0M42 104q8 4 16 0" stroke="#7d9ca0" stroke-width="1.1" opacity=".55"/><circle cx="50" cy="32" r="13" fill="url(#@o)" opacity=".7"/>' },
+    umbr: { sk: [], t: '<path d="M18 100q0-40 14-66M82 100q0-40-14-66M32 104q-2-16 6-24M66 104q2-14-4-22" stroke="#8d78d8" stroke-width="1.1" opacity=".35"/><circle cx="50" cy="52" r="26" fill="url(#@v)" opacity=".55"/>' }
+  };
+  const LIT = Object.fromEntries(Object.entries(FACE).map(([id, src]) => {
+    const m = /<path d="([^"]+)" fill="(#\w+)"\/><path d="([^"]+)" fill="(#\w+)"\/>/.exec(src), [, d, a, d2, b] = m, K = SKIN[id], seen = new Set(), at = m.index;
+    const lit = t => t.replace(/fill="(#\w{6})"/g, (_, c) => { seen.add(c); return `fill="url(#@${c.slice(1)})"`; });
+    const pre = lit(src.slice(0, at)), post = lit(src.slice(at + m[0].length)), body = `<path d="${d}" fill="url(#@a)"/><path d="${d2}" fill="url(#@b)"/><g clip-path="url(#@c)" fill="none">${K.t.replace(/fill="none"/g, '')}${K.sk.map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="url(#@s)"/>`).join('')}<rect width="100" height="112" fill="url(#@h)"/><rect width="100" height="112" fill="url(#@d)"/><path d="${d}" stroke="url(#@r)" stroke-width="5"/></g>`;
+    const U = 'gradientUnits="userSpaceOnUse"', defs = `<clipPath id="@c"><path d="${d}"/></clipPath><radialGradient id="@a" ${U} cx="36" cy="28" r="88">${st(0, mix(a, .24))}${st(.4, a)}${st(1, mix(a, -.32))}</radialGradient><linearGradient id="@b" ${U} x1="46" y1="40" x2="84" y2="62">${st(0, b, .45)}${st(.45, b, .95)}${st(1, mix(b, -.3))}</linearGradient><radialGradient id="@s">${st(0, mix(b, -.65), .75)}${st(.55, mix(b, -.55), .5)}${st(1, b, 0)}</radialGradient><radialGradient id="@h" ${U} cx="34" cy="24" r="40">${st(0, '#fff', .26)}${st(1, '#fff', 0)}</radialGradient><linearGradient id="@d" x1="0" y1=".58" x2="0" y2="1">${st(0, '#04100f', 0)}${st(1, '#04100f', .4)}</linearGradient><linearGradient id="@r" x1=".45" y1=".3" x2="1" y2=".5">${st(0, '~', 0)}${st(1, '~', .75)}</linearGradient><radialGradient id="@e" cx=".45" cy=".6" r=".6">${st(.55, '#000', 0)}${st(1, '#000', .5)}</radialGradient>${id === 'aethi' ? `<radialGradient id="@g">${st(0, '#fffbe0', .8)}${st(1, '#fffbe0', 0)}</radialGradient>` : id === 'selen' ? `<radialGradient id="@o">${st(0, '#ff8f77', .7)}${st(1, '#ff8f77', 0)}</radialGradient>` : id === 'umbr' ? `<radialGradient id="@v">${st(0, '#b8a2ff', .7)}${st(1, '#6a50c8', 0)}</radialGradient>` : ''}${[...seen].map(c => `<linearGradient id="@${c.slice(1)}" x1=".25" y1="0" x2=".6" y2="1">${st(0, mix(c, .28))}${st(.45, c)}${st(1, mix(c, -.32))}</linearGradient>`).join('')}`;
+    return [id, { defs, art: pre + body + post }];
+  }));
+  function portrait(id, color) {
+    const u = 'pt' + uid++, put = t => t.replace(/@/g, u).replace(/~/g, mix(color, .25));
+    return `<svg class="face" viewBox="0 0 100 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="100" height="112" fill="#0d2422"/><defs>${put(LIT[id].defs)}<radialGradient id="${u}bg" cx=".5" cy=".45" r=".5">${st(0, color, .55)}${st(.7, color, .28)}${st(1, color, .12)}</radialGradient></defs><circle cx="50" cy="52" r="46" fill="url(#${u}bg)"/>${put(LIT[id].art)}</svg>`;
+  }
 
   // vaisseaux vus de profil, proue à droite, 100 x 50
   const HULL = {
@@ -20,21 +44,33 @@ globalThis.ART = (() => {
     h3: ['M4 25l6-13 28-4 34 4 24 13-24 13-34 4-28-4z', 'M26 8l-8-6h32l8 8zM26 42l-8 6h32l8-8zM4 19H0v12h4z', 'M30 20h32l12 5-12 3H30z'],
     h4: ['M4 25L10 8l24-3 8 6 26 0 30 14-30 14-26 0-8 6-24-3z', 'M12 8L20 0h26l4 11H42l-8-6zM12 42l8 8h26l4-11h-8l-8 6zM4 17H0v16h4z', 'M22 19h20l6 3h22l12 3-12 3H48l-6 3H22z']
   };
-  const ship = (h, color, cls = '') => `<svg class="ship ${cls}" viewBox="0 0 100 50" aria-hidden="true"><path d="${HULL[h][1]}" fill="${color}"/><path d="${HULL[h][0]}" fill="#d8d3c2"/><path d="${HULL[h][0]}" fill="#000" opacity=".28" clip-path="inset(50% 0 0 0)"/><path d="${HULL[h][2]}" fill="${color}"/><path d="M8 25H0" stroke="#7ff0dc" stroke-width="5"/></svg>`;
+  const TOP = { h1: 16, h2: 12, h3: 8, h4: 5 }, METAL = [[0, '#8f8d84'], [.16, '#e4dfd0'], [.36, '#fbf7ea'], [.56, '#c4beae'], [.8, '#8a867b'], [1, '#4f4e49']];
+  // tôle arrondie, ailes et insignes éclairés par le haut, ombre vers la poupe
+  const shipDefs = (u, h, color) => { const y = TOP[h], v = (id, L, a = y, b = 50 - y) => `<linearGradient id="${u}${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${a}" y2="${b}">${L}</linearGradient>`; return v('m', METAL.map(([o, c]) => st(o, c)).join('')) + v('w', st(0, mix(color, .3)) + st(.5, color) + st(1, mix(color, -.5)), 0, 50) + v('k', st(0, mix(color, .45)) + st(.5, color) + st(1, mix(color, -.35)), 18, 32) + `<linearGradient id="${u}l">${st(0, '#07110f', .55)}${st(.35, '#07110f', 0)}${st(.8, '#fff', 0)}${st(1, '#fff', .4)}</linearGradient><linearGradient id="${u}f">${st(0, '#7ff0dc', 0)}${st(1, '#d9fffa')}</linearGradient>`; };
+  const ship = (h, color, cls = '') => { const u = 'sh' + uid++; return `<svg class="ship ${cls}" viewBox="0 0 100 50" aria-hidden="true"><defs>${shipDefs(u, h, color)}</defs><path d="M0 22.5h11v5H0z" fill="url(#${u}f)"/><path d="${HULL[h][1]}" fill="url(#${u}w)"/><path d="${HULL[h][0]}" fill="url(#${u}m)" stroke="#1d2624" stroke-width=".7"/><path d="${HULL[h][0]}" fill="url(#${u}l)"/><path d="${HULL[h][2]}" fill="url(#${u}k)"/></svg>`; };
+  // le même vaisseau pour les canvas (batailles, image de fin), dessiné une fois puis réutilisé ; repère 100 x 50
+  const sprites = {};
+  function paint(g, h, color) {
+    let c = sprites[h + color]; if (!c) {
+      const k = 4, y = TOP[h]; c = sprites[h + color] = document.createElement('canvas'); c.width = 104 * k; c.height = 54 * k; const x = c.getContext('2d'); x.scale(k, k); x.translate(2, 2); const P = HULL[h].map(d => new Path2D(d)), lin = (a, b, e, f, L) => { const q = x.createLinearGradient(a, b, e, f); L.forEach(([o, s]) => q.addColorStop(o, s)); return q; };
+      x.fillStyle = lin(0, 0, 0, 50, [[0, mix(color, .3)], [.5, color], [1, mix(color, -.5)]]); x.fill(P[1]); x.fillStyle = lin(0, y, 0, 50 - y, METAL); x.fill(P[0]); x.fillStyle = lin(0, 0, 100, 0, [[0, '#07110f8c'], [.35, '#07110f00'], [.8, '#ffffff00'], [1, '#ffffff66']]); x.fill(P[0]);
+      x.save(); x.clip(P[0]); x.strokeStyle = '#2e373566'; x.lineWidth = .5; x.beginPath(); for (const i of [16, 28, 40, 54, 68, 82]) { x.moveTo(i, 0); x.lineTo(i, 50); } x.stroke(); x.restore(); x.strokeStyle = '#1d2624'; x.lineWidth = .7; x.stroke(P[0]); x.fillStyle = lin(0, 18, 0, 32, [[0, mix(color, .45)], [.5, color], [1, mix(color, -.35)]]); x.fill(P[2]);
+    }
+    g.drawImage(c, -2, -2, 104, 54);
+  }
 
   // Vue d'atelier : la coque détaillée avec ce que le vaisseau porte vraiment (moteurs, armes, bouclier, troupes).
-  let uid = 0;
   function blueprint(d, color) {
     const K = globalThis.DATA.C, id = 'bp' + uid++, n = k => d.comps.filter(c => K[c].k === k), W = n('wpn'), E = n('drv'), T = n('trp').length + n('col').length, ar = n('arm').length, h = { h1: 4, h2: 8, h3: 12, h4: 11 }[d.hull], x0 = { h1: 30, h2: 24, h3: 20, h4: 20 }[d.hull], x1 = { h1: 72, h2: 74, h3: 74, h4: 74 }[d.hull];
     const guns = W.slice(0, 14).map((c, i) => { const m = Math.ceil(Math.min(14, W.length) / 2), k = Math.floor(i / 2), x = m > 1 ? x0 + (x1 - x0) * k / (m - 1) : (x0 + x1) / 2, y = 25 + (i % 2 ? 1 : -1) * h * .85; return `<path d="M${x - 2} ${y - 1.4}h4v.7h4.5v1.4H${x + 2}v.7h-4z" fill="#26312f" stroke="${K[c].col}" stroke-width=".5"/><circle cx="${x + 6.5}" cy="${y}" r=".9" fill="${K[c].col}"/>`; }).join('');
     const bx = { h1: 9, h2: 6, h3: 0, h4: 0 }[d.hull], eng = [25, 21, 29, 17, 33].slice(0, Math.max(1, E.length)), len = E.length ? 5 + Math.max(...E.map(c => K[c].spd)) * .22 : 0;
-    return `<svg class="blue" viewBox="-14 -7 128 64" role="img" aria-label="Plan du vaisseau"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e2"/><stop offset=".45" stop-color="#cfc9b8"/><stop offset="1" stop-color="#6f6c63"/></linearGradient><linearGradient id="${id}b" x1="1" x2="0"><stop offset="0" stop-color="#d9fffa"/><stop offset=".4" stop-color="#7ff0dc" stop-opacity=".8"/><stop offset="1" stop-color="#7ff0dc" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><path d="${HULL[d.hull][0]}"/></clipPath></defs>
+    return `<svg class="blue" viewBox="-14 -7 128 64" role="img" aria-label="Plan du vaisseau"><defs>${shipDefs(id, d.hull, color)}<radialGradient id="${id}s">${st(.6, '#7cc4f2', 0)}${st(1, '#7cc4f2', .2)}</radialGradient><linearGradient id="${id}b" x1="1" x2="0"><stop offset="0" stop-color="#d9fffa"/><stop offset=".4" stop-color="#7ff0dc" stop-opacity=".8"/><stop offset="1" stop-color="#7ff0dc" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><path d="${HULL[d.hull][0]}"/></clipPath></defs>
       <path d="M-14 9H114M-14 25H114M-14 41H114M18-7V57M50-7V57M82-7V57" stroke="#58b9ab" stroke-width=".25" opacity=".35"/>
       ${eng.map(y => len ? `<path d="M${bx + 4} ${y - 1.7}L${bx - len} ${y}L${bx + 4} ${y + 1.7}z" fill="url(#${id}b)"/>` : '').join('')}
-      <path d="${HULL[d.hull][1]}" fill="${color}"/><path d="${HULL[d.hull][1]}" fill="#000" opacity=".22"/><path d="${HULL[d.hull][0]}" fill="url(#${id}a)" stroke="${ar ? '#8f9a93' : '#4b4f4a'}" stroke-width="${Math.min(2, .4 + ar * .3)}" stroke-linejoin="round"/>
-      <g clip-path="url(#${id}c)"><path d="M16 0V50M28 0V50M40 0V50M54 0V50M68 0V50M82 0V50" stroke="#3e4541" stroke-width=".35" opacity=".6"/><path d="M0 ${25 - h * .45}H100M0 ${25 + h * .45}H100" stroke="#3e4541" stroke-width=".3" opacity=".5"/><path d="M22 ${25 + h * .2}H64" stroke="#ffe7b8" stroke-width=".9" stroke-dasharray="1.2 1.8"/></g>
-      <path d="${HULL[d.hull][2]}" fill="${color}"/>${Array.from({ length: Math.min(8, T) }, (_, i) => `<rect x="${x0 + i * 5}" y="${25 - 1.6}" width="3.6" height="3.2" rx=".6" fill="#9ad66f" stroke="#1d3315" stroke-width=".4"/>`).join('')}${guns}
-      ${n('shd').length ? `<ellipse cx="50" cy="25" rx="58" ry="29" fill="#7cc4f2" fill-opacity=".05" stroke="#7cc4f2" stroke-width=".7" stroke-dasharray="5 2" opacity=".85"/>` : ''}</svg>`;
+      <path d="${HULL[d.hull][1]}" fill="url(#${id}w)" stroke="#0f1a18" stroke-width=".4"/><path d="${HULL[d.hull][0]}" fill="url(#${id}m)" stroke="${ar ? '#8f9a93' : '#4b4f4a'}" stroke-width="${Math.min(2, .4 + ar * .3)}" stroke-linejoin="round"/>
+      <g clip-path="url(#${id}c)"><rect width="100" height="50" fill="url(#${id}l)"/><path d="${HULL[d.hull][2]}" transform="translate(-.8 1.6)" fill="#07110f" opacity=".45"/><path d="M16 0V50M28 0V50M40 0V50M54 0V50M68 0V50M82 0V50" stroke="#3e4541" stroke-width=".35" opacity=".6"/><path d="M0 ${25 - h * .45}H100M0 ${25 + h * .45}H100" stroke="#3e4541" stroke-width=".3" opacity=".5"/><path d="M22 ${25 + h * .2}H64" stroke="#ffe7b8" stroke-width=".9" stroke-dasharray="1.2 1.8"/></g>
+      <path d="${HULL[d.hull][2]}" fill="url(#${id}k)"/>${Array.from({ length: Math.min(8, T) }, (_, i) => `<rect x="${x0 + i * 5}" y="${25 - 1.6}" width="3.6" height="3.2" rx=".6" fill="#9ad66f" stroke="#1d3315" stroke-width=".4"/>`).join('')}${guns}
+      ${n('shd').length ? `<ellipse cx="50" cy="25" rx="58" ry="29" fill="url(#${id}s)" stroke="#7cc4f2" stroke-width=".7" stroke-dasharray="5 2" opacity=".85"/>` : ''}</svg>`;
   }
 
   const P = {
@@ -70,5 +106,5 @@ globalThis.ART = (() => {
     }
     g.putImageData(im, 0, 0); return cache[key] = c.toDataURL();
   }
-  return { portrait, ship, blueprint, icon, planet, HULL };
+  return { portrait, ship, blueprint, icon, planet, paint, HULL };
 })();
