@@ -265,13 +265,16 @@ globalThis.Engine = (() => {
   }
   // Prévient tout le monde, une seule fois, qu'un Portail est en chantier.
   function rumour(G) { for (const { p, e, open } of portals(G)) { const q = p.queue.find(x => x.id === 'portail'); if (open || q.told) continue; q.told = 1; for (const o of G.emp) if (o !== e) say(G, o.id, `Les ${e.name} construisent un Portail de l’Ascension sur ${o.known[p.sys] ? p.name : 'un monde lointain'}.`, 'war', { planet: p.id }); } }
+  // Mobilisation : face à un Portail ennemi ouvert, les chantiers navals travaillent deux fois plus vite.
+  const mobil = (G, e) => G.planets.some(p => p.portal && p.owner >= 0 && war(G, e.id, p.owner)) ? 2 : 1;
   function produce(G, e) {
+    const mb = mobil(G, e);
     for (const p of colonies(G, e)) {
       if (p.gov && !p.queue.length) { const q = govPick(G, p); if (q) enqueue(G, p, q); }
       const y = yields(G, p); let w = p.queue.length ? y.ind + p.store + (p.gift || 0) : 0; p.store = 0; if (p.queue.length) p.gift = 0;
       while (p.queue.length && w > 0) {
         const q = p.queue[0]; if (!canBuild(G, p, q)) { p.queue.shift(); continue; }
-        const cost = itemInfo(G, p, q).cost, use = Math.min(w, cost - q.p); q.p += use; w -= use; if (q.p < cost - 1e-6) break;
+        const cost = itemInfo(G, p, q).cost, m = q.k === 's' ? mb : 1, use = Math.min(w, (cost - q.p) / m); q.p += use * m; w -= use; if (q.p < cost - 1e-6) break;
         if (q.k === 's' && fleetUse(G, e) + HULLS[q.d.hull].size > fleetCap(G, e)) { if (!q.warn) { q.warn = 1; say(G, e.id, `${p.name} : capacité de flotte atteinte, le vaisseau attend.`, 'bld', { planet: p.id }); } if (e.ai) p.queue.shift(); break; }
         p.queue.shift(); finish(G, e, p, q);
       }
@@ -342,7 +345,7 @@ globalThis.Engine = (() => {
   function rally(G) {
     const L = G.planets.filter(p => p.portal); if (!L.length) return;
     for (const g of L) { const X = G.emp[g.owner]; let n = 0; for (const o of G.emp) if (o !== X && o.alive) { if (o.rel[X.id] !== 'war') n++; o.rel[X.id] = X.rel[o.id] = 'war'; o.met[X.id] = X.met[o.id] = 1; delete o.truce[X.id]; delete X.truce[o.id]; if (o.ai) for (const s of G.sys) o.known[s.id] = 1; }
-      if (n) { G.offers = []; for (const o of G.emp) say(G, o.id, o === X ? 'Tous les autres empires vous déclarent la guerre pour abattre votre Portail.' : `Toute la galaxie entre en guerre contre les ${X.name} pour abattre leur Portail.`, 'war', { planet: g.id }); } }
+      if (n) { G.offers = []; for (const o of G.emp) say(G, o.id, o === X ? 'Tous les autres empires vous déclarent la guerre pour abattre votre Portail. Leurs chantiers navals tournent deux fois plus vite.' : `Toute la galaxie entre en guerre contre les ${X.name} pour abattre leur Portail. Vos chantiers navals tournent deux fois plus vite.`, 'war', { planet: g.id }); } }
     const own = new Set(L.map(g => g.owner)), R = G.emp.filter(o => o.alive && o.ai && !own.has(o.id)); for (const a of R) for (const b of R) if (a !== b && a.rel[b.id] === 'war') a.rel[b.id] = b.rel[a.id] = 'peace';
   }
   function setRel(G, a, b, r) {
@@ -409,7 +412,8 @@ globalThis.Engine = (() => {
     // guerre
     if (e.plan && (G.planets[e.plan.p].owner < 0 || !war(G, e.id, G.planets[e.plan.p].owner) || G.day - e.plan.day > 70)) e.plan = null;
     const mine = cols.find(p => p.portal), home = mine || (G.planets[e.home].owner === e.id ? G.planets[e.home] : best(cols, p => p.pop));
-    const gate = !mine && G.planets.find(p => p.portal && war(G, e.id, p.owner)); if (gate) e.plan = { p: gate.id, day: G.day }; else e.march = 0; if (mine) e.plan = null;
+    // le Portail ennemi le plus avancé est la cible de tous, même de celui qui garde le sien
+    const gate = best(G.planets.filter(p => p.portal && war(G, e.id, p.owner)), p => -p.portal); if (gate) e.plan = { p: gate.id, day: G.day }; else { e.march = 0; if (mine) e.plan = null; }
     if (!e.plan && foes.length && !mine) { const T = G.planets.filter(p => war(G, e.id, p.owner) && e.known[p.sys]).map(p => [p, route(G, e, home.sys, p.sys)]).filter(x => x[1]); const b = best(T, x => -x[1].len * .7 - danger(x[0].sys) * .5 + x[0].pop * 2 + (x[0].portal ? 400 : 0)); if (b) e.plan = { p: b[0].id, day: G.day }; }
     const idle = by.war.filter(s => s.sys >= 0 && !s.path.length);
     // une flotte arrêtée devant un monde ennemi en fait sa nouvelle cible
@@ -419,10 +423,14 @@ globalThis.Engine = (() => {
     if (threat && !e.march) { const near = idle.filter(s => s.sys !== threat.sys && !(tgt && s.sys === tgt.sys && tgt.hp <= 0)), tot = sum(by.war, s => strength(s.d)); if (tot > raid(threat.sys) * .7) order(G, near.filter(s => !tgt || s.sys !== tgt.sys), threat.sys); }
     if (gate) {
       // croisade : on se rassemble, puis tout le monde part à temps pour arriver avant la fin du décompte
-      const T = by.trp.filter(s => s.sys >= 0 && !s.path.length), here = idle.filter(s => s.sys === home.sys), tr = sum(T, s => aboard(s)), r = route(G, e, home.sys, gate.sys), v = Math.min(99, ...idle.concat(T).map(s => speed(G, s))), fly = r ? Math.ceil(r.len / v) + r.path.length : 99, left = 25 - (G.day - gate.portal);
-      if (left <= fly + 10 || (tr >= needT && sum(here, s => strength(s.d)) > danger(gate.sys) * 1.25)) e.march = 1;
+      // S'il a son propre Portail, il laisse une garde : réduite si l'autre doit aboutir avant lui, forte sinon.
+      const guard = new Set(); if (mine) { let k = sum(by.war, s => strength(s.d)) * (gate.portal <= mine.portal ? .2 : .6); for (const s of idle.slice().sort((a, b) => (b.sys === home.sys) - (a.sys === home.sys))) { if (k <= 0) break; guard.add(s); k -= strength(s.d); } order(G, [...guard].filter(s => s.sys !== home.sys), home.sys); }
+      const T = by.trp.filter(s => s.sys >= 0 && !s.path.length), free = idle.filter(s => !guard.has(s)), here = free.filter(s => s.sys === home.sys), tr = sum(T, s => aboard(s)), r = route(G, e, home.sys, gate.sys), v = Math.min(99, ...free.concat(T).map(s => speed(G, s))), fly = r ? Math.ceil(r.len / v) + r.path.length : 99, left = 25 - (G.day - gate.portal);
+      // Une vague partie et détruite : on se regroupe avant la suivante, puis tout part pour le dernier assaut.
+      const away = F.some(s => (s.sys === gate.sys && !s.path.length) || s.path.at(-1) === gate.sys || (s.sys < 0 && s.to === gate.sys)); if (e.march && !away && left > fly + 3) e.march = 0;
+      if (left <= fly + (e.wave === gate.portal ? 3 : 10) || (tr >= needT && sum(here, s => strength(s.d)) > danger(gate.sys) * 1.25)) { e.march = 1; if (free.length) e.wave = gate.portal; }
       const t = T.filter(s => s.sys === gate.sys && aboard(s)); if (gate.hp <= 0 && t.length && sum(t, aboard) >= defense(G, gate).troops * 1.1) invade(G, t, gate);
-      if (G.planets[gate.id].owner !== e.id) { const go = idle.concat(T); if (e.march) order(G, go.filter(s => s.sys !== gate.sys), gate.sys); else if (!threat) order(G, go.filter(s => s.sys !== home.sys), home.sys); }
+      if (G.planets[gate.id].owner !== e.id) { const go = free.concat(T); if (e.march) order(G, go.filter(s => s.sys !== gate.sys), gate.sys); else if (!threat) order(G, go.filter(s => s.sys !== home.sys), home.sys); }
     } else if (tgt) {
       const at = idle.filter(s => s.sys === tgt.sys), stage = home.sys, here = idle.filter(s => s.sys === stage), tr = by.trp.filter(s => s.sys >= 0 && !s.path.length), pw = sum(here, s => strength(s.d));
       if (at.length) { const t = by.trp.filter(s => s.sys === tgt.sys); if (tgt.hp <= 0 && sum(t, s => stats(s.d).troops) >= needT * .85) invade(G, t, tgt); else if (tr.length) order(G, tr.filter(s => s.sys !== tgt.sys), tgt.sys); }
@@ -483,5 +491,5 @@ globalThis.Engine = (() => {
     for (const e of G.emp) if (e.alive) { study(G, e); produce(G, e); if (G.day % 5 === 0) e.hist.push(score(G, e)); e.portalSeen = colonies(G, e).some(p => p.portal) ? 1 : 0; } rally(G); rumour(G);
     checkAlive(G); G.day++; victory(G); if (!G.over || G.free) globalThis.Events?.roll(G); return G;
   }
-  return { newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, portals, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
+  return { mobil, newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, portals, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
 })();
