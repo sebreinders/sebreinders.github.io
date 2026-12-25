@@ -254,6 +254,17 @@ globalThis.Engine = (() => {
     if (has(e, 'v2') && !spec(e).mult.black && free && !p.b.some((b, i) => !b && p.tiles[i] !== 'k')) { const t = p.tiles.indexOf('k'); if (t >= 0 && canBuild(G, p, { k: 't', t })) cand.push([{ k: 't', t }, .028]); }
     const b = best(cand, c => c[1]); return b && b[1] > .006 / (1 + late * .1) ? b[0] : null;
   }
+  // Portails de l'Ascension, ouverts ou en chantier, du plus urgent au moins urgent. « left » compte les jours restants.
+  function portals(G) {
+    const L = []; for (const p of G.planets) {
+      if (p.owner < 0) continue; const q = p.queue.find(x => x.id === 'portail');
+      if (p.portal) L.push({ p, e: G.emp[p.owner], open: 1, left: Math.max(0, 25 - (G.day - p.portal)) });
+      else if (q && q.p > 0) { const c = itemInfo(G, p, q).cost; L.push({ p, e: G.emp[p.owner], open: 0, done: q.p / c, left: Math.ceil((c - q.p) / Math.max(.1, yields(G, p).ind)) }); }
+    }
+    return L.sort((a, b) => b.open - a.open || a.left - b.left);
+  }
+  // Prévient tout le monde, une seule fois, qu'un Portail est en chantier.
+  function rumour(G) { for (const { p, e, open } of portals(G)) { const q = p.queue.find(x => x.id === 'portail'); if (open || q.told) continue; q.told = 1; for (const o of G.emp) if (o !== e) say(G, o.id, `Les ${e.name} construisent un Portail de l’Ascension sur ${o.known[p.sys] ? p.name : 'un monde lointain'}.`, 'war', { planet: p.id }); } }
   function produce(G, e) {
     for (const p of colonies(G, e)) {
       if (p.gov && !p.queue.length) { const q = govPick(G, p); if (q) enqueue(G, p, q); }
@@ -452,8 +463,8 @@ globalThis.Engine = (() => {
   }
   function finishTurn(G) {
     G.pend = []; mend(G); contacts(G);
-    for (const e of G.emp) if (e.alive) { study(G, e); produce(G, e); if (G.day % 5 === 0) e.hist.push(score(G, e)); e.portalSeen = colonies(G, e).some(p => p.portal) ? 1 : 0; }
+    for (const e of G.emp) if (e.alive) { study(G, e); produce(G, e); if (G.day % 5 === 0) e.hist.push(score(G, e)); e.portalSeen = colonies(G, e).some(p => p.portal) ? 1 : 0; } rumour(G);
     checkAlive(G); G.day++; victory(G); if (!G.over || G.free) globalThis.Events?.roll(G); return G;
   }
-  return { newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
+  return { newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, portals, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
 })();
