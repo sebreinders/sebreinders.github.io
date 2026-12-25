@@ -56,6 +56,6 @@ globalThis.Events = (() => {
     const x = pool[Math.floor(r(G) * pool.length)], F = foe(x.peace); G.event = { id: x.id, p: p.id, o: x.foe ? F[Math.floor(r(G) * F.length)].id : -1 }; seen.push(x.id); G.evNext = G.day + 12;
   }
   function view(G) { const v = G.event, x = v && get(v.id); return x && { title: x.t, text: x.x(G.planets[v.p], G.sys[G.planets[v.p].sys], G.emp[v.o]), opts: x.o.map(o => [o[0], o[1]]) }; }
-  function choose(G, i) { const v = G.event, x = get(v.id), e = G.emp.find(q => !q.ai); G.event = null; const t = x.o[i][2](G, e, G.planets[v.p], G.emp[v.o]); E.say(G, e.id, `${x.t} : ${t}`, 'evt', { planet: v.p }); return t; }
+  function choose(G, i) { const v = G.event, x = get(v.id), e = G.emp.find(q => !q.ai); G.event = null; E.note(G, 'evt', { n: x.t }); const t = x.o[i][2](G, e, G.planets[v.p], G.emp[v.o]); E.say(G, e.id, `${x.t} : ${t}`, 'evt', { planet: v.p }); return t; }
   return { roll, view, choose, list: L };
 })();

@@ -20,7 +20,7 @@ globalThis.Engine = (() => {
     G.planets.push(p); sys.planets.push(p.id); return p;
   }
   function newGame(o) {
-    const G = { v: 1, made: 3, seed: o.seed >>> 0, rng: o.seed | 0, day: 1, sys: [], lanes: [], planets: [], ships: [], emp: [], nid: 1, log: [], battles: [], offers: [], over: null, diff: o.diff ?? 1 };
+    const G = { v: 1, made: 3, seed: o.seed >>> 0, rng: o.seed | 0, day: 1, sys: [], lanes: [], planets: [], ships: [], emp: [], nid: 1, log: [], chron: [], battles: [], offers: [], over: null, diff: o.diff ?? 1 };
     const n = o.systems, names = shuffle(G, NAMES.slice()), R = 17 * Math.cbrt(n);
     while (G.sys.length < n) {
       let q, tries = 0;
@@ -143,11 +143,12 @@ globalThis.Engine = (() => {
       if (!e.alive) continue; const v = vision(G, e);
       for (const s of v) explore(G, e, s);
       if (!e.ai) { e.mem ||= {}; for (const p of G.planets) if (v.has(p.sys)) e.mem[p.id] = p.owner; }
-      const meet = o => { if (o >= 0 && o !== e.id && !e.met[o]) { e.met[o] = 1; G.emp[o].met[e.id] = 1; const sb = mult(e, 'dip') === 1 && spec(e).mult.dip ? 25 : 0, so = spec(G.emp[o]).mult.dip ? 25 : 0; e.att[o] += sb + so; G.emp[o].att[e.id] += sb + so; for (const [a, b] of [[e.id, o], [o, e.id]]) say(G, a, `Premier contact avec les ${G.emp[b].name}.`, 'dip', { emp: b }); } };
+      const meet = o => { if (o >= 0 && o !== e.id && !e.met[o]) { e.met[o] = 1; G.emp[o].met[e.id] = 1; const sb = mult(e, 'dip') === 1 && spec(e).mult.dip ? 25 : 0, so = spec(G.emp[o]).mult.dip ? 25 : 0; e.att[o] += sb + so; G.emp[o].att[e.id] += sb + so; for (const [a, b] of [[e.id, o], [o, e.id]]) if (!G.emp[a].ai) note(G, 'meet', { a: b }); for (const [a, b] of [[e.id, o], [o, e.id]]) say(G, a, `Premier contact avec les ${G.emp[b].name}.`, 'dip', { emp: b }); } };
       for (const p of G.planets) if (p.owner >= 0 && v.has(p.sys)) meet(p.owner);
       for (const s of G.ships) if (s.sys >= 0 && v.has(s.sys)) meet(s.e);
     }
   }
+  const note = (G, t, x) => { (G.chron ||= []).push({ d: G.day, t, ...x }); };
   function say(G, e, text, kind, ref) { if (e >= 0 && !G.emp[e].ai) { G.log.push({ day: G.day, text, kind, ...ref }); if (G.log.length > 250) G.log.shift(); } }
 
   // --- Vaisseaux ---------------------------------------------------------------
@@ -192,7 +193,7 @@ globalThis.Engine = (() => {
     p.owner = e.id; p.pop = 1; p.grow = 0; p.queue = []; p.store = 0; p.b.fill(null); p.orb.fill(null);
     let t = p.tiles.indexOf('w'); if (t < 0) t = p.tiles.findIndex(c => c !== 'k'); if (t < 0) t = 0;
     p.b[t] = 'colony'; p.hp = defense(G, p).hp; p.gov = e.ai ? 'eq' : 'eq'; const more = stats(s.d).col > 1; if (more) { s.d.comps.splice(s.d.comps.indexOf('col'), 1); s.goal = null; } else G.ships = G.ships.filter(x => x !== s);
-    say(G, e.id, `Colonie fondée sur ${p.name}. ${more ? 'Le vaisseau garde ses autres modules coloniaux.' : 'Le vaisseau colonial en est devenu la première base.'}`, 'col', { planet: p.id });
+    if (!e.ai) note(G, 'col', { a: e.id, p: p.id }); say(G, e.id, `Colonie fondée sur ${p.name}. ${more ? 'Le vaisseau garde ses autres modules coloniaux.' : 'Le vaisseau colonial en est devenu la première base.'}`, 'col', { planet: p.id });
     if (p.ruin) { p.ruin = 0; const l = available(e); if (l.length) { const t = pick(G, l); say(G, e.id, `Des ruines anciennes sur ${p.name} livrent un secret.`, 'sci', { planet: p.id }); learn(G, e, t); } }
     return true;
   }
@@ -206,6 +207,7 @@ globalThis.Engine = (() => {
     // Une barge sans arme se pose pour de bon ; un vaisseau de guerre reste en orbite, sans ses troupes.
     for (const s of at) if (stats(s.d).dmg) s.sent = RELOAD; G.ships = G.ships.filter(s => !at.includes(s) || s.sent); const E = G.emp;
     if (win) {
+      note(G, 'take', { a, b: d, p: p.id, h: G.emp[d].home === p.id ? 1 : 0 }); if (p.portal) note(G, 'shut', { a, b: d, p: p.id });
       p.owner = a; p.pop = Math.max(1, Math.floor(p.pop * .6)); p.queue = []; p.store = 0; p.gov = 'eq'; p.home = 0; p.hp = 0; p.b = p.b.map(b => b === 'portail' ? null : b); if (p.portal) p.portal = 0;
       E[d].att[a] -= 30; say(G, a, `${p.name} est à nous !`, 'war', { planet: p.id }); say(G, d, `${p.name} est tombée aux mains des ${E[a].name}.`, 'war', { planet: p.id });
     } else { p.pop = Math.max(1, p.pop - Math.floor(n / 3)); say(G, a, `L’assaut sur ${p.name} a échoué.`, 'war', { planet: p.id }); say(G, d, `${p.name} a repoussé un assaut des ${E[a].name}.`, 'war', { planet: p.id }); }
@@ -285,7 +287,7 @@ globalThis.Engine = (() => {
   function finish(G, e, p, q) {
     if (q.k === 's') { const s = spawn(G, e, q.d, p.sys); say(G, e.id, `${p.name} a lancé « ${s.d.name} ».`, 'bld', { planet: p.id, sys: p.sys }); return; }
     if (q.k === 't') p.tiles[q.t] = 'w'; else if (q.k === 'b') p.b[q.t] = q.id; else { p.orb[q.t] = q.id; if (!threatened(G, p)) p.hp += O[q.id].hp || 0; }
-    if (q.id === 'portail') { p.portal = G.day; for (const o of G.emp) { if (o !== e) { o.att[e.id] -= 50; say(G, o.id, `Les ${e.name} ont ouvert un Portail de l’Ascension sur ${G.emp[o.id].known[p.sys] ? p.name : 'un monde lointain'}. Il reste 25 jours pour le prendre.`, 'war', { planet: p.id, gate: 1 }); } } }
+    if (q.id === 'portail') { p.portal = G.day; note(G, 'gate', { a: e.id, p: p.id }); for (const o of G.emp) { if (o !== e) { o.att[e.id] -= 50; say(G, o.id, `Les ${e.name} ont ouvert un Portail de l’Ascension sur ${G.emp[o.id].known[p.sys] ? p.name : 'un monde lointain'}. Il reste 25 jours pour le prendre.`, 'war', { planet: p.id, gate: 1 }); } } }
     if (q.id === 'portail') say(G, e.id, `Votre Portail de l’Ascension est ouvert sur ${p.name}. Tenez 25 jours pour gagner.`, 'evt', { planet: p.id, gate: 1 });
     else if (!p.gov || q.k !== 'b') say(G, e.id, `${p.name} : ${itemInfo(G, p, q).name}, terminé.`, 'bld', { planet: p.id });
     if (!p.gov && !p.queue.length) say(G, e.id, `${p.name} n’a plus rien à construire.`, 'idle', { planet: p.id });
@@ -330,7 +332,7 @@ globalThis.Engine = (() => {
       for (const u of U) { if (u.p) u.p.hp = Math.max(0, u.hp); else { u.s.hp = u.hp; if (u.hp <= 0) lost[u.e] = (lost[u.e] || 0) + 1; } }
       G.ships = G.ships.filter(s => s.hp > 0);
       const sides = [...new Set(U.map(u => u.e))].filter(e => U.some(u => war(G, e, u.e)));
-      for (const e of sides) if (!G.emp[e].ai) { G.battles.push(rec); const foes = sides.filter(x => war(G, e, x)); say(G, e, `Combat à ${sy.name}. Pertes : ${lost[e] || 0} chez nous, ${sum(foes, f => lost[f] || 0)} en face.`, 'war', { sys: sy.id, battle: G.day + ':' + sy.id }); }
+      for (const e of sides) if (!G.emp[e].ai && Object.keys(lost).length) { note(G, 'fight', { s: sy.id, l: lost[e] || 0, k: sum(sides.filter(x => war(G, e, x)), f => lost[f] || 0) }); G.battles.push(rec); const foes = sides.filter(x => war(G, e, x)); say(G, e, `Combat à ${sy.name}. Pertes : ${lost[e] || 0} chez nous, ${sum(foes, f => lost[f] || 0)} en face.`, 'war', { sys: sy.id, battle: G.day + ':' + sy.id }); }
     }
     G.battles = G.battles.slice(-12);
   }
@@ -351,7 +353,7 @@ globalThis.Engine = (() => {
   function setRel(G, a, b, r) {
     const A = G.emp[a], Z = G.emp[b], old = A.rel[b]; if (old === r) return; A.rel[b] = Z.rel[a] = r; G.offers = G.offers.filter(o => !(o.from === a && o.to === b) && !(o.from === b && o.to === a));
     if (r !== 'war' && (gateOf(G, a) || gateOf(G, b))) { A.rel[b] = Z.rel[a] = old; return; }
-    if (r === 'war') { Z.att[a] -= 35; A.att[b] -= 10; for (const o of G.emp) if (o.id !== a && o.id !== b && o.alive) { if (o.rel[b] === 'ally') { o.att[a] -= 30; if (o.ai && o.rel[a] !== 'war' && o.rel[a] !== 'ally') setRel(G, o.id, a, 'war'); } else if (o.met[a] && o.met[b]) o.att[a] -= 4; } }
+    note(G, r, { a, b, ...(old === 'ally' && r === 'peace' ? { br: 1 } : {}) }); if (r === 'war') { Z.att[a] -= 35; A.att[b] -= 10; for (const o of G.emp) if (o.id !== a && o.id !== b && o.alive) { if (o.rel[b] === 'ally') { o.att[a] -= 30; if (o.ai && o.rel[a] !== 'war' && o.rel[a] !== 'ally') setRel(G, o.id, a, 'war'); } else if (o.met[a] && o.met[b]) o.att[a] -= 4; } }
     if (r === 'peace' && old === 'war') { A.truce[b] = Z.truce[a] = G.day + 20; A.att[b] += 15; Z.att[a] += 15; }
     if (r === 'ally') { A.att[b] += 15; Z.att[a] += 15; }
     const w = { war: 'La guerre est déclarée', peace: old === 'ally' ? 'L’alliance est rompue' : 'La paix est signée', ally: 'Une alliance est conclue' }[r];
@@ -361,12 +363,12 @@ globalThis.Engine = (() => {
   const canWar = (G, a, b) => (G.emp[a].truce[b] || 0) < G.day && G.emp[a].rel[b] !== 'war';
   // L'IA b répond à une proposition de a. Renvoie {ok, why}
   function answer(G, a, b, type, give, get) {
-    const Z = G.emp[b], A = G.emp[a], at = Z.att[a], ratio = (power(G, A) + 20) / (power(G, Z) + 20);
+    const Z = G.emp[b], A = G.emp[a], at = Z.att[a], N = spec(Z).neg || {}, V = N.tech || 1, ratio = (power(G, A) + 20) / (power(G, Z) + 20);
     if (type !== 'map' && type !== 'tech' && (gateOf(G, a) || gateOf(G, b))) return { ok: false, why: gateOf(G, a) ? 'Pas tant que votre Portail sera ouvert.' : 'Rien ne nous arrêtera si près du but.' };
-    if (type === 'peace') { const ok = at + (ratio - 1) * 45 > -18 || rnd(G) < .08; return { ok, why: ok ? 'Que les armes se taisent.' : 'Votre sang n’a pas encore assez coulé.' }; }
-    if (type === 'ally') { const ok = at > 35; return { ok, why: ok ? 'Nos étoiles brilleront ensemble.' : 'Nous ne vous connaissons pas assez pour cela.' }; }
-    if (type === 'tech') { const v = (give ? TECH[give].cost : 0) - (get ? TECH[get].cost : 0) * (at > 35 ? .8 : at > 0 ? 1 : 1.3), ok = v >= 0 && at > -40 && A.rel[b] !== 'war'; return { ok, why: ok ? 'Le savoir gagne à circuler.' : A.rel[b] === 'war' || at <= -40 ? 'Nous ne partageons rien avec vous.' : 'Cet échange nous désavantage.' }; }
-    if (type === 'map') { const ok = at > -10 && A.rel[b] !== 'war'; return { ok, why: ok ? 'Voici nos cartes. Montrez les vôtres.' : 'Nos cartes restent secrètes.' }; }
+    if (type === 'peace') { const ok = at + (N.peace || 0) + (ratio - 1) * (N.str || 45) > -18 || rnd(G) < .08; return { ok, why: ok ? 'Que les armes se taisent.' : 'Votre sang n’a pas encore assez coulé.' }; }
+    if (type === 'ally') { const ok = at > (N.ally || 35) && (!N.proud || ratio > 1); return { ok, why: ok ? 'Nos étoiles brilleront ensemble.' : 'Nous ne vous connaissons pas assez pour cela.' }; }
+    if (type === 'tech') { const v = (give ? TECH[give].cost : 0) - (get ? TECH[get].cost : 0) * (at > 35 ? .8 : at > 0 ? 1 : 1.3) * V, ok = v >= 0 && at > -40 && A.rel[b] !== 'war'; return { ok, why: ok ? 'Le savoir gagne à circuler.' : A.rel[b] === 'war' || at <= -40 ? 'Nous ne partageons rien avec vous.' : 'Cet échange nous désavantage.' }; }
+    if (type === 'map') { const ok = at > (N.map ?? -10) && A.rel[b] !== 'war'; return { ok, why: ok ? 'Voici nos cartes. Montrez les vôtres.' : 'Nos cartes restent secrètes.' }; }
   }
   function apply(G, a, b, type, give, get) {
     if (type === 'peace' || type === 'ally') setRel(G, a, b, type);
@@ -464,7 +466,7 @@ globalThis.Engine = (() => {
   }
 
   // --- Tour de jeu ------------------------------------------------------------------------------
-  function checkAlive(G) { for (const e of G.emp) if (e.alive && !G.planets.some(p => p.owner === e.id)) { e.alive = 0; G.ships = G.ships.filter(s => s.e !== e.id); G.offers = G.offers.filter(o => o.from !== e.id); for (const o of G.emp) if (o !== e) say(G, o.id, `Les ${e.name} ont disparu de la galaxie.`, 'dip', {}); } }
+  function checkAlive(G) { for (const e of G.emp) if (e.alive && !G.planets.some(p => p.owner === e.id)) { e.alive = 0; note(G, 'dead', { a: e.id }); G.ships = G.ships.filter(s => s.e !== e.id); G.offers = G.offers.filter(o => o.from !== e.id); for (const o of G.emp) if (o !== e) say(G, o.id, `Les ${e.name} ont disparu de la galaxie.`, 'dip', {}); } }
   function victory(G) {
     if (G.over) return; const live = G.emp.filter(e => e.alive), tot = sum(G.planets, p => p.pop);
     if (live.length === 1) G.over = { win: live[0].id, how: 'conquête' };
@@ -491,5 +493,5 @@ globalThis.Engine = (() => {
     for (const e of G.emp) if (e.alive) { study(G, e); produce(G, e); if (G.day % 5 === 0) e.hist.push(score(G, e)); e.portalSeen = colonies(G, e).some(p => p.portal) ? 1 : 0; } rally(G); rumour(G);
     checkAlive(G); G.day++; victory(G); if (!G.over || G.free) globalThis.Events?.roll(G); return G;
   }
-  return { mobil, newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, portals, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
+  return { note, mobil, newGame, autoScout, beginTurn, finishTurn, rnd, say, spawn, endTurn, yields, growNeed, research, defense, stats, shipCost, strength, power, fleetCap, fleetUse, score, autoDesign, vision, seenShips, canSee, route, order, speed, laneOf, laneLen, colonizable, colonize, invade, aboard, portals, itemInfo, canBuild, enqueue, govPick, available, nextFor, setRel, canWar, propose, apply, usePower, spec, has, colonies, fleet, war, fx, threatened, learn, sum };
 })();
