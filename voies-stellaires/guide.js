@@ -13,7 +13,9 @@ globalThis.Guide = (() => {
     { k: 'war', t: 'Se doter d’un vaisseau de combat', p: 'Même pacifique, un empire sans flotte attire les convoitises. Les modèles de combat sont dans Vaisseaux, onglet Modèles.', ok: (G, me) => has(G, me, s => s.dmg), go: { v: 'ships' } },
     { k: 'win', t: 'Choisir sa victoire', p: 'Quatre chemins mènent à la victoire : domination, conquête, concorde ou ascension. Le Menu les explique. Choisissez tôt, cela oriente vos recherches.', ok: G => G.gd?.win || G.day > 120, go: { v: 'menu' } }
   ];
-  const cur = (G, me) => G.gd?.off || G.day > 120 ? null : STEPS.find(s => !((G.gd ||= {})[s.k] ||= s.ok(G, me) ? 1 : 0)) || null;
+  const cur = (G, me) => G.gd?.off || G.day > 120 && !G.gd?.on ? null : STEPS.find(s => !((G.gd ||= {})[s.k] ||= s.ok(G, me) ? 1 : 0)) || null;
+  // le guide a été arrêté (ou refusé) et il reste des étapes à suivre
+  const paused = (G, me) => (!!G.gd?.off || G.day > 120 && !G.gd?.on) && STEPS.some(s => !G.gd?.[s.k] && !s.ok(G, me));
   const done = G => STEPS.filter(s => G.gd?.[s.k]).length;
   // Conseils ponctuels, une seule fois par partie, seulement si le guide a été choisi au départ
   const TIPS = [
@@ -30,5 +32,5 @@ globalThis.Guide = (() => {
       <section class="plate col"><h3>Parler aux autres peuples</h3><p>Demandez une audience depuis l’écran Diplomatie. Leur humeur, la force de votre flotte et leur caractère décident de la réponse. Offrir une découverte sans rien demander améliore l’humeur ; s’installer à leurs portes la dégrade.</p></section>
       <section class="plate col"><h3>Se déplacer</h3><p>Les vaisseaux suivent les voies. Les voies rouges prennent trois fois plus de temps, jusqu’à ce que vous les maîtrisiez.</p><p>Quand des ennemis se croisent, une bataille s’ouvre : dirigez-la, ou laissez vos officiers faire.</p></section></div>`;
   }
-  return { STEPS, cur, done, tip, page };
+  return { STEPS, paused, cur, done, tip, page };
 })();
