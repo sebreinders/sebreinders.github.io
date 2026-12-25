@@ -59,6 +59,32 @@ globalThis.ART = (() => {
     g.drawImage(c, -2, -2, 104, 54);
   }
 
+  // --- Roches et explosions (canvas) ---
+  const rad = (g, x, y, r, L, fx = x, fy = y) => { const q = g.createRadialGradient(fx, fy, 0, x, y, r); L.forEach(([o, c]) => q.addColorStop(o, c)); return q; };
+  const rand = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  // une case d'astéroïdes : quatre rochers éclairés en haut à gauche, dessinés une fois par taille
+  function rocks(S, x, y) {
+    const c = document.createElement('canvas'), N = c.width = c.height = Math.ceil(S * 4.4), g = c.getContext('2d'); g.scale(2, 2); g.translate(N / 4, N / 4);
+    for (let i = 0; i < 4; i++) {
+      const id = x * 31 + y * 57 + i * 13, t = i * 1.7 + x, q = S * (.2 + ((x * 7 + y * 3 + i * 5) % 5) * .06), n = 11, p = Array.from({ length: n }, (_, j) => { const a = j / n * Math.PI * 2, r = q * (.86 + rand(id + j) * .4); return [Math.cos(a) * r, Math.sin(a) * r]; }), path = () => { g.beginPath(); p.forEach(([a, b]) => g.lineTo(a, b)); g.closePath(); };
+      g.save(); g.translate(Math.cos(t) * S * .38, Math.sin(t) * S * .38); path(); g.shadowColor = '#000a'; g.shadowBlur = S * .16; g.shadowOffsetX = g.shadowOffsetY = S * .05; g.fillStyle = rad(g, 0, 0, q * 1.35, [[0, '#cdc2ac'], [.4, '#8c8272'], [.78, '#4d473e'], [1, '#262320']], -q * .45, -q * .5); g.fill(); g.shadowColor = 'transparent'; path(); g.clip();
+      for (let j = 0; j < n; j += 2) { g.beginPath(); g.moveTo(q * .1 * (rand(id + j) - .5), q * .1); g.lineTo(...p[j]); g.lineTo(...p[(j + 1) % n]); g.fillStyle = j < n * .45 ? '#0002' : '#ffffff12'; g.fill(); }
+      for (let j = 0; j < 4; j++) { const a = rand(id + j * 3) * 6.3, d = q * .62 * rand(id + j * 5), r = q * (.1 + rand(id + j * 7) * .16), X = Math.cos(a) * d, Y = Math.sin(a) * d; g.fillStyle = '#ffffff30'; g.beginPath(); g.arc(X + r * .2, Y + r * .22, r, 0, 7); g.fill(); g.fillStyle = rad(g, X, Y, r, [[0, '#6b6255'], [.6, '#3d372f'], [1, '#2a2621']], X + r * .4, Y + r * .4); g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }
+      g.restore();
+    }
+    return c;
+  }
+  // explosion : éclair, boule de feu, onde de choc, éclats ; q va de 0 à 1
+  function boom(g, x, y, R, q, id = 1) {
+    const e = 1 - (1 - q) ** 3, fade = 1 - q; g.save(); g.globalCompositeOperation = 'lighter';
+    if (q < .35) { const k = 1 - q / .35; g.globalAlpha = k; g.fillStyle = rad(g, x, y, R * 1.3, [[0, '#ffffff'], [.25, '#ffeec4'], [1, '#ff9a4400']]); g.beginPath(); g.arc(x, y, R * 1.3, 0, 7); g.fill(); }
+    for (let i = 0; i < 7; i++) { const a = rand(id + i) * 6.3, d = R * .5 * e * rand(id + i * 3), r = R * (.3 + .5 * e) * (.6 + rand(id + i * 7) * .5), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d; g.globalAlpha = fade * fade * .6; g.fillStyle = rad(g, X, Y, r, [[0, '#ffe2a0'], [.35, '#ff8a3c'], [.75, '#a4301c66'], [1, '#40100800']]); g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }
+    g.globalAlpha = fade * .7; g.strokeStyle = '#ffc98a'; g.lineWidth = Math.max(.6, R * .07 * fade); g.beginPath(); g.arc(x, y, R * (.35 + 1.05 * e), 0, 7); g.stroke();
+    g.lineCap = 'round'; for (let i = 0; i < 16; i++) { const a = rand(id + i * 11) * 6.3, d = R * (.3 + 1.5 * rand(id + i * 13)) * e, l = R * .16 * fade; g.globalAlpha = fade; g.strokeStyle = i % 3 ? '#ffd08a' : '#ffffff'; g.lineWidth = Math.max(.7, R * .035); g.beginPath(); g.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d); g.lineTo(x + Math.cos(a) * (d + l), y + Math.sin(a) * (d + l)); g.stroke(); }
+    g.restore();
+  }
+  function shield(g, x, y, R, q) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - q; g.fillStyle = rad(g, x, y, R, [[0, '#7cc4f200'], [.6, '#7cc4f21a'], [.92, '#a6dcffaa'], [1, '#e6f6ff00']]); g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.restore(); }
+
   // Vue d'atelier : la coque détaillée avec ce que le vaisseau porte vraiment (moteurs, armes, bouclier, troupes).
   function blueprint(d, color) {
     const K = globalThis.DATA.C, id = 'bp' + uid++, n = k => d.comps.filter(c => K[c].k === k), W = n('wpn'), E = n('drv'), T = n('trp').length + n('col').length, ar = n('arm').length, h = { h1: 4, h2: 8, h3: 12, h4: 11 }[d.hull], x0 = { h1: 30, h2: 24, h3: 20, h4: 20 }[d.hull], x1 = { h1: 72, h2: 74, h3: 74, h4: 74 }[d.hull];
@@ -106,5 +132,5 @@ globalThis.ART = (() => {
     }
     g.putImageData(im, 0, 0); return cache[key] = c.toDataURL();
   }
-  return { portrait, ship, blueprint, icon, planet, paint, HULL };
+  return { portrait, ship, blueprint, icon, planet, paint, rocks, boom, shield, HULL };
 })();
