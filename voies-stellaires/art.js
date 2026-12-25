@@ -22,7 +22,23 @@ globalThis.ART = (() => {
   };
   const ship = (h, color, cls = '') => `<svg class="ship ${cls}" viewBox="0 0 100 50" aria-hidden="true"><path d="${HULL[h][1]}" fill="${color}"/><path d="${HULL[h][0]}" fill="#d8d3c2"/><path d="${HULL[h][0]}" fill="#000" opacity=".28" clip-path="inset(50% 0 0 0)"/><path d="${HULL[h][2]}" fill="${color}"/><path d="M8 25H0" stroke="#7ff0dc" stroke-width="5"/></svg>`;
 
+  // Vue d'atelier : la coque détaillée avec ce que le vaisseau porte vraiment (moteurs, armes, bouclier, troupes).
+  let uid = 0;
+  function blueprint(d, color) {
+    const K = globalThis.DATA.C, id = 'bp' + uid++, n = k => d.comps.filter(c => K[c].k === k), W = n('wpn'), E = n('drv'), T = n('trp').length + n('col').length, ar = n('arm').length, h = { h1: 4, h2: 8, h3: 12, h4: 11 }[d.hull], x0 = { h1: 30, h2: 24, h3: 20, h4: 20 }[d.hull], x1 = { h1: 72, h2: 74, h3: 74, h4: 74 }[d.hull];
+    const guns = W.slice(0, 14).map((c, i) => { const m = Math.ceil(Math.min(14, W.length) / 2), k = Math.floor(i / 2), x = m > 1 ? x0 + (x1 - x0) * k / (m - 1) : (x0 + x1) / 2, y = 25 + (i % 2 ? 1 : -1) * h * .85; return `<path d="M${x - 2} ${y - 1.4}h4v.7h4.5v1.4H${x + 2}v.7h-4z" fill="#26312f" stroke="${K[c].col}" stroke-width=".5"/><circle cx="${x + 6.5}" cy="${y}" r=".9" fill="${K[c].col}"/>`; }).join('');
+    const bx = { h1: 9, h2: 6, h3: 0, h4: 0 }[d.hull], eng = [25, 21, 29, 17, 33].slice(0, Math.max(1, E.length)), len = E.length ? 5 + Math.max(...E.map(c => K[c].spd)) * .22 : 0;
+    return `<svg class="blue" viewBox="-14 -7 128 64" role="img" aria-label="Plan du vaisseau"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e2"/><stop offset=".45" stop-color="#cfc9b8"/><stop offset="1" stop-color="#6f6c63"/></linearGradient><linearGradient id="${id}b" x1="1" x2="0"><stop offset="0" stop-color="#d9fffa"/><stop offset=".4" stop-color="#7ff0dc" stop-opacity=".8"/><stop offset="1" stop-color="#7ff0dc" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><path d="${HULL[d.hull][0]}"/></clipPath></defs>
+      <path d="M-14 9H114M-14 25H114M-14 41H114M18-7V57M50-7V57M82-7V57" stroke="#58b9ab" stroke-width=".25" opacity=".35"/>
+      ${eng.map(y => len ? `<path d="M${bx + 4} ${y - 1.7}L${bx - len} ${y}L${bx + 4} ${y + 1.7}z" fill="url(#${id}b)"/>` : '').join('')}
+      <path d="${HULL[d.hull][1]}" fill="${color}"/><path d="${HULL[d.hull][1]}" fill="#000" opacity=".22"/><path d="${HULL[d.hull][0]}" fill="url(#${id}a)" stroke="${ar ? '#8f9a93' : '#4b4f4a'}" stroke-width="${Math.min(2, .4 + ar * .3)}" stroke-linejoin="round"/>
+      <g clip-path="url(#${id}c)"><path d="M16 0V50M28 0V50M40 0V50M54 0V50M68 0V50M82 0V50" stroke="#3e4541" stroke-width=".35" opacity=".6"/><path d="M0 ${25 - h * .45}H100M0 ${25 + h * .45}H100" stroke="#3e4541" stroke-width=".3" opacity=".5"/><path d="M22 ${25 + h * .2}H64" stroke="#ffe7b8" stroke-width=".9" stroke-dasharray="1.2 1.8"/></g>
+      <path d="${HULL[d.hull][2]}" fill="${color}"/>${Array.from({ length: Math.min(8, T) }, (_, i) => `<rect x="${x0 + i * 5}" y="${25 - 1.6}" width="3.6" height="3.2" rx=".6" fill="#9ad66f" stroke="#1d3315" stroke-width=".4"/>`).join('')}${guns}
+      ${n('shd').length ? `<ellipse cx="50" cy="25" rx="58" ry="29" fill="#7cc4f2" fill-opacity=".05" stroke="#7cc4f2" stroke-width=".7" stroke-dasharray="5 2" opacity=".85"/>` : ''}</svg>`;
+  }
+
   const P = {
+    drv: '<path d="M14 5h8v14h-8zM12 7v10l-4-1V8zM7 9v6l-6-3z"/>', gen: '<path d="M13 1L4 14h7l-2 9 11-14h-8z"/>', wpn: '<path fill-rule="evenodd" d="M11 0h2v4a8 8 0 017 7h4v2h-4a8 8 0 01-7 7v4h-2v-4a8 8 0 01-7-7H0v-2h4a8 8 0 017-7zm1 6a6 6 0 100 12 6 6 0 000-12zm0 4a2 2 0 110 4 2 2 0 010-4z"/>', shd: '<path d="M12 2l9 3v7c0 6-4 9-9 11-5-2-9-5-9-11V5z"/>', arm: '<path d="M2 4h9v5H2zM13 4h9v5h-9zM2 11h5v5H2zM9 11h7v5H9zM18 11h4v5h-4zM2 18h9v4H2zM13 18h9v4h-9z"/>', rep: '<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>', scn: '<path d="M4 4a13 13 0 0016 13L13 10l3-4-2-1-3 3zM10 16h4v6h-4z"/>', trp: '<path d="M12 1a5 5 0 015 5v2H7V6a5 5 0 015-5zM4 22v-7q0-5 5-5h6q5 0 5 5v7h-5v-5h-1v5h-4v-5H9v5z"/>', info: '<path fill-rule="evenodd" d="M12 1a11 11 0 100 22 11 11 0 000-22zm-1.5 4h3v3h-3zm0 5h3v9h-3z"/>', minus: '<path d="M4 10h16v4H4z"/>', plus: '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/>',
     ind: '<path d="M3 21V11l6 4v-4l6 4V5h4l2 16z"/>', res: '<path d="M9 3h6v2l-1 1v4l6 9q1 2-2 2H6q-3 0-2-2l6-9V6L9 5z"/>', pro: '<path d="M4 20C3 9 9 4 21 3c0 12-5 17-13 16l5-8-9 9z"/>',
     pop: '<circle cx="12" cy="7" r="4.5"/><path d="M3 21c0-6 4-8 9-8s9 2 9 8z"/>', cap: '<path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/>', capital: '<path d="M12 2l2 5h-4zM4 21V12l4-3h8l4 3v9h-6v-5h-4v5z"/>', colony: '<path d="M3 19a9 10 0 0118 0zM11 4h2v6h-2z"/>',
     reseau: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM9 14h6v6H9zM6 10h2l3 4H9zM16 10h2l-3 4h-2z"/>', institut: '<path d="M12 2l10 6H2zM4 10h3v8H4zM10 10h4v8h-4zM17 10h3v8h-3zM2 19h20v2H2z"/>', bunker: '<path d="M2 20l4-11h12l4 11zM9 12h6v2H9z" fill-rule="evenodd"/>', portail: '<path fill-rule="evenodd" d="M12 1a11 11 0 100 22 11 11 0 000-22zm0 4a7 7 0 110 14 7 7 0 010-14zm0 4a3 3 0 100 6 3 3 0 000-6z"/>',
@@ -54,5 +70,5 @@ globalThis.ART = (() => {
     }
     g.putImageData(im, 0, 0); return cache[key] = c.toDataURL();
   }
-  return { portrait, ship, icon, planet, HULL };
+  return { portrait, ship, blueprint, icon, planet, HULL };
 })();
