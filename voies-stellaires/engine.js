@@ -240,7 +240,7 @@ globalThis.Engine = (() => {
       const b = B[id]; if (b.fixed || !has(e, b.tech)) continue;
       for (let t = 0; t < p.tiles.length; t++) {
         const q = { k: 'b', id, t }; if (!canBuild(G, p, q)) continue;
-        if (id === 'portail') { if (y.ind > 25) cand.push([q, 9]); continue; }
+        if (id === 'portail') { if (e.ai && y.ind > 25) cand.push([q, 9]); continue; }
         const cur = p.b[t] ? B[p.b[t]] : {}, c = p.tiles[t]; if (!p.b[t] && !free) continue;
         const on = (b.g === 'ind' && c === 'r') || (b.g === 'res' && c === 'b') || (b.g === 'pro' && c === 'g'), bo = on ? b.bonus - (cur.bonus || 0) : 0;
         const pr = y.pro < 4 ? 1.8 : y.pro > 10 ? .35 : 1, d = k => (b[k] || 0) - (cur[k] || 0);
