@@ -54,11 +54,21 @@
   const evBtn = (l, i) => `<button class="ev ${l.kind === 'war' ? 'war' : ''}" data-a="ev" data-i="${i}">${ic(l.kind)}<span>${esc(l.text)}</span></button>`;
   function left() { const m = small() ? fresh.length > 3 ? 2 : 3 : 7; $('left').innerHTML = view === 'map' ? fresh.slice(0, m).map(l => evBtn(l, G.log.indexOf(l))).join('') + (fresh.length > m ? `<button class="ev" data-a="go" data-v="log">${ic('log')}<span>Encore ${fresh.length - m}, voir le journal</span></button>` : '') + goals() : ''; }
 
+  // Prochaine étape pour prendre une planète étrangère : guerre, puis défenses, puis débarquement.
+  function siege(p, o, d, mine, st) {
+    if (me.rel[o] === 'ally') return ''; if (!d) return `<small>En paix avec les ${esc(G.emp[o].name)}. Pour attaquer, déclarez d’abord la guerre dans Diplomatie.</small>`;
+    const S = mine.map(x => E.stats(x.d)), n = E.sum(st, x => x.troops), all = E.sum(S, x => x.troops);
+    if (p.hp > 0) return S.some(x => x.dmg) ? `<button class="go" data-a="turn">Attaquer (passe au jour suivant)</button><small>${setup.auto ? 'Le combat se résout sans vous : réglage du Menu.' : 'Le combat s’ouvre au passage du jour.'} Il faut ramener la défense à 0 avant d’envahir.</small>` : '<small>Il faut des vaisseaux armés ici pour abattre la défense.</small>';
+    if (n) return `<button class="go" data-a="invade" data-p="${p.id}">Envahir, ${n} contre ${d.troops}</button>${n * .85 > d.troops ? '' : `<small class="bad">${n * 1.15 > d.troops ? 'Issue incertaine' : 'Troupes insuffisantes'} : il en faut ${Math.floor(d.troops / .85) + 1} pour être sûr de gagner.</small>`}`;
+    if (all) return `<button class="go" data-a="barges">Préparer le débarquement, ${plural(all, 'troupe')}</button>`;
+    return `<small>Défense à 0 : envoyez des Barges d’assaut, avec au moins ${plural(Math.floor(d.troops / .85) + 1, 'troupe')}.${E.has(me, 'a2') ? '' : ` Elles demandent la découverte « ${TECH.a2.name} ».`}</small>`;
+  }
+
   // --- Panneau du système ---
   function side() {
     const s = G.sys[M.S.sel], el = $('side'); if (view !== 'map' || !s) { el.innerHTML = ''; return; } const keep = el.scrollTop;
     const known = me.known[s.id], vis = M.S.vis.has(s.id), ships = M.S.seen.filter(x => x.sys === s.id), mine = ships.filter(x => x.e === me.id), sel = mine.filter(x => pickd.has(x.id)), st = sel.map(x => E.stats(x.d));
-    const canCol = st.some(x => x.col), canInv = st.some(x => x.troops);
+    const canCol = st.some(x => x.col);
     let h = `<div class="col"><div class="row nw"><h2 class="sp">${esc(s.name)}</h2>${known && !inSys ? '<button data-a="insys">Système</button>' : ''}<button class="sq bare" data-a="unsel" aria-label="Fermer">${ic('x')}</button></div>`;
     if (!known) h += `<p>${E.canSee(G, me, s.id) ? 'Système inexploré. Envoyez-y un vaisseau pour découvrir ses planètes.' : 'Étoile lointaine, encore hors d’atteinte.'}</p>`;
     else {
@@ -66,7 +76,7 @@
       h += s.planets.map(i => {
         const p = G.planets[i], o = seenOwner(p), free = p.tiles.filter(t => t !== 'k').length, at = o >= 0 && E.war(G, me.id, o), d = at && vis ? E.defense(G, p) : null; let act = '';
         if (canCol && vis && E.colonizable(G, me, p)) act = `<button class="go" data-a="colonize" data-p="${i}">Coloniser</button><small>${(k => k > 1 ? `Utilise 1 module colonial sur ${k}. Le vaisseau reste.` : 'Le vaisseau s’y posera et deviendra la colonie.')(st.find(x => x.col).col)}</small>`;
-        if (canInv && at && vis) { const n = E.sum(st, x => x.troops); act = `<button class="go" data-a="invade" data-p="${i}" ${p.hp > 0 ? 'disabled' : ''}>${p.hp > 0 ? 'Défenses actives' : `Envahir, ${n} contre ${d.troops}`}</button>`; }
+        if (vis && o >= 0 && o !== me.id && mine.length) act = siege(p, o, d, mine, st);
         return `<div class="col" style="gap:6px"><button class="pl" data-a="planet" data-p="${i}"><img src="${A.planet(p.type, p.seed)}" alt=""><span><b>${own(o)}${esc(p.name)}</b><small>${D.SIZES[p.size][0]}, ${D.PTYPES[p.type].name.toLowerCase()}<br>${o === me.id ? `${p.pop}/${E.yields(G, p).cap} habitants` : o >= 0 ? esc(G.emp[o].name) + (d ? `, défense ${f0(p.hp)}/${d.hp}` : '') : `${free} cases libres sur ${p.tiles.length}`}${p.ruin && o < 0 ? '<br><span style="color:var(--sel)">Ruines anciennes</span>' : ''}</small></span>${o === me.id ? `<small>${p.queue.length ? ic('chantier') : p.gov ? '' : '<b class="bad">Libre</b>'}</small>` : ''}</button>${act}</div>`;
       }).join('');
     }
@@ -230,7 +240,7 @@
     sp(d) { setup.sp = d.s; render(); }, resume() { const s = saved(); s ? start(s) : render(); }, quit() { closeModal(); stop(); if (G) save(); goHome(); }, free() { G.free = 1; closeModal(); save(); },
     planet(d) { pid = +d.p; slot = null; if (!me.known[G.planets[pid].sys]) return; view = 'planet'; render(); }, locate(d) { inSys = false; M.S.sel = +d.s; M.focus(G.sys[d.s]); go('map'); },
     pick(d) { const i = +d.s; pickd.has(i) ? pickd.delete(i) : pickd.add(i); done(); }, all() { const m = G.ships.filter(s => s.e === me.id && s.sys === M.S.sel), all = m.every(s => pickd.has(s.id)); m.forEach(s => all ? pickd.delete(s.id) : pickd.add(s.id)); done(); },
-    insys() { inSys = true; render(); }, galaxy() { inSys = false; render(); }, aim() { inSys = false; side(); M.S.aim = { ships: chosen() }; aimBar(); }, noaim() { M.S.aim = null; aimBar(); M.redraw(); }, halt() { chosen().forEach(s => { s.path = []; s.auto = 0; }); done(); },
+    barges() { for (const x of G.ships) if (x.e === me.id && x.sys === M.S.sel && E.stats(x.d).troops) pickd.add(x.id); done(); }, insys() { inSys = true; render(); }, galaxy() { inSys = false; render(); }, aim() { inSys = false; side(); M.S.aim = { ships: chosen() }; aimBar(); }, noaim() { M.S.aim = null; aimBar(); M.redraw(); }, halt() { chosen().forEach(s => { s.path = []; s.auto = 0; }); done(); },
     auto() { const c = chosen(), on = !c.every(s => s.auto); c.forEach(s => { const t = E.stats(s.d); if (!t.col && !t.troops) { s.auto = on ? 1 : 0; if (!on) s.path = []; } }); if (on) E.autoScout(G, me); done(); },
     scrap() { const c = chosen(); ask('Démanteler ?', `${plural(c.length, 'vaisseau', 'vaisseaux')} disparaîtr${c.length > 1 ? 'ont' : 'a'} pour de bon.`, 'Démanteler', () => { G.ships = G.ships.filter(s => !c.includes(s)); pickd.clear(); done(); }); },
     colonize(d) { const s = chosen().find(x => E.stats(x.d).col), p = G.planets[d.p]; if (s && E.colonize(G, s, p)) { const n = esc(s.d.name), left = G.ships.includes(s) ? E.stats(s.d).col : 0; if (!left) pickd.delete(s.id); toast(`Colonie fondée sur ${p.name}. ${left ? `Encore ${plural(left, 'module colonial', 'modules coloniaux')} à bord.` : 'Le vaisseau en est la première base.'}`); fresh = G.log.filter(l => l.day === G.day && l.kind === 'sci').slice(-2); done();
