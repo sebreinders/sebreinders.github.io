@@ -1,0 +1,19 @@
+{
+  "id": "/voies-stellaires/",
+  "name": "Voies stellaires",
+  "short_name": "Voies stellaires",
+  "description": "Jeu de stratégie spatiale au tour par tour, en solo.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#050e0e",
+  "theme_color": "#0b1f1d",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
