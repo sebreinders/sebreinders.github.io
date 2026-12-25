@@ -283,7 +283,8 @@ globalThis.Engine = (() => {
     if (q.k === 's') { const s = spawn(G, e, q.d, p.sys); say(G, e.id, `${p.name} a lancé « ${s.d.name} ».`, 'bld', { planet: p.id, sys: p.sys }); return; }
     if (q.k === 't') p.tiles[q.t] = 'w'; else if (q.k === 'b') p.b[q.t] = q.id; else { p.orb[q.t] = q.id; if (!threatened(G, p)) p.hp += O[q.id].hp || 0; }
     if (q.id === 'portail') { p.portal = G.day; for (const o of G.emp) { if (o !== e) { o.att[e.id] -= 50; say(G, o.id, `Les ${e.name} ont ouvert un Portail de l’Ascension sur ${G.emp[o.id].known[p.sys] ? p.name : 'un monde lointain'}. Il reste 25 jours pour le prendre.`, 'war', { planet: p.id }); } } }
-    if (!p.gov || q.k !== 'b' || q.id === 'portail') say(G, e.id, `${p.name} : ${itemInfo(G, p, q).name}, terminé.`, 'bld', { planet: p.id });
+    if (q.id === 'portail') say(G, e.id, `Votre Portail de l’Ascension est ouvert sur ${p.name}. Tenez 25 jours pour gagner.`, 'evt', { planet: p.id, gate: 1 });
+    else if (!p.gov || q.k !== 'b') say(G, e.id, `${p.name} : ${itemInfo(G, p, q).name}, terminé.`, 'bld', { planet: p.id });
     if (!p.gov && !p.queue.length) say(G, e.id, `${p.name} n’a plus rien à construire.`, 'idle', { planet: p.id });
   }
 
