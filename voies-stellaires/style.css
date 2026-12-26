@@ -182,3 +182,4 @@ button.on:hover:not(:disabled){background:#d8925f}
  .fc{font-size:13.5px}.chipsel button{min-height:36px}#left{max-height:46%}
 }
 @media(max-width:600px) and (max-height:700px){.tcard{gap:6px;padding:8px 11px;font-size:14px}.tcard h3{font-size:18px}.tcard .big{width:34px;height:34px}.tl{gap:4px}.tl>small{min-width:0}.tchip{min-height:30px;padding:2px 8px;font-size:12.5px}.techp{gap:8px}.techp>.hd{min-height:0}.tt .th{font-size:10.5px}}
+.slot{display:flex;gap:6px;align-items:stretch}.slot .fl{flex:1;grid-template-columns:44px 1fr;min-height:52px}.slot .fl svg{width:40px;height:44px}.slot .sq{height:auto}.sn{width:40px;text-align:center;color:var(--dim)}#modal .row.nw>svg{width:64px;height:70px;flex:none}
