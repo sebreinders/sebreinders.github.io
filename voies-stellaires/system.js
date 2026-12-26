@@ -8,7 +8,7 @@ globalThis.SystemView = (() => {
   const hull = h => paths[h] ||= A.HULL[h].map(d => new Path2D(d));
   function size() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); if (on) draw(performance.now()); }
   // zone libre entre le bandeau du haut et le panneau
-  function area() { const p = document.getElementById('side').getBoundingClientRect(), top = 64, b = document.getElementById('nav').getBoundingClientRect().top || H; return innerWidth <= 820 ? { x: 0, y: top, w: W, h: (p.height ? p.top : b) - top } : { x: 0, y: top, w: p.width ? p.left : W, h: b - top }; }
+  function area() { const p = document.getElementById('side').getBoundingClientRect(), top = 64, b = document.getElementById('nav').getBoundingClientRect().top || H; return globalThis.sheet() ? { x: 0, y: top, w: W, h: (p.height ? p.top : b) - top } : { x: 0, y: top, w: p.width ? p.left : W, h: b - top }; }
   function text(t, x, y, c, al = 'center') { g.textAlign = al; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#041010d0'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); }
   function draw(now) {
     if (!S || !W) return; const t = still ? 0 : (now - t0) / 1000, a = area(), cx = a.x + a.w / 2, cy = a.y + a.h / 2 - 12, n = S.planets.length; hits = [];

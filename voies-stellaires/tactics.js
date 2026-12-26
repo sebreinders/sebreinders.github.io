@@ -75,7 +75,7 @@ globalThis.Tactics = (() => {
     G.ships = G.ships.filter(s => s.hp > 0);
     G.battles.push({ sys: T.sys, day: G.day, units: T.units.map(u => ({ n: u.n, e: u.e, hull: u.hull, planet: u.type, hp: u.hp0, max: u.max, sh: 0 })), ev: T.ev.filter(r => r.length) }); G.battles = G.battles.slice(-12);
     const fe = others(T).filter(e => E.war(G, T.me, e)), a = lost[T.me] || 0, b = fe.reduce((s, e) => s + (lost[e] || 0), 0), hold = !T.units.some(u => live(u) && fe.includes(u.e)), gone = !T.units.some(u => live(u) && u.e === T.me);
-    if (a + b) E.note(G, 'fight', { s: T.sys, l: a, k: b }); E.say(G, T.me, `Combat à ${sy.name}. Pertes : ${a} chez nous, ${b} en face.`, 'war', { sys: T.sys, battle: G.day + ':' + T.sys });
+    if (a + b) E.note(G, 'fight', { s: T.sys, l: a, k: b }); if (a + b || !hold) E.say(G, T.me, `Combat à ${sy.name}. Pertes : ${a} chez nous, ${b} en face.`, 'war', { sys: T.sys, battle: G.day + ':' + T.sys });
     for (const e of fe) E.say(G, e, `Combat à ${sy.name} contre les ${me.name}.`, 'war', { sys: T.sys });
     return { lost: a, killed: b, res: hold ? 'win' : gone ? 'loss' : 'draw' };
   }

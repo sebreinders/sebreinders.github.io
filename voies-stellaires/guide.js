@@ -3,7 +3,7 @@ globalThis.Guide = (() => {
   const E = globalThis.Engine, has = (G, me, f) => G.ships.some(s => s.e === me.id && f(E.stats(s.d), s));
   // k clé, t titre, p explication, ok condition, go où aller, hi élément à montrer
   const STEPS = [
-    { k: 'rq', t: 'Choisir une recherche', p: 'La recherche débloque bâtiments, coques et armes. Bon premier choix : « Écologie close », qui permet de loger plus d’habitants.', ok: (G, me) => me.rq || me.techs.length, go: { v: 'tech' }, hi: '#screen [data-t=v1]' },
+    { k: 'rq', t: 'Choisir une recherche', p: 'La recherche débloque bâtiments, coques et armes. Touchez une découverte pour voir ce qu’elle demande et ce qu’elle ouvre. Bon premier choix : « Écologie close », qui permet de loger plus d’habitants.', ok: (G, me) => me.rq || me.techs.length, go: { v: 'tech' }, hi: '#screen [data-t=v1]' },
     { k: 'bld', t: 'Construire sur votre capitale', p: 'Touchez une case vide de la planète, puis un bâtiment. Rouge : usines. Bleu : laboratoires. Vert : serres. Chaque bâtiment occupe un habitant.', ok: (G, me) => G.planets[me.home].queue.length || G.planets[me.home].b.filter(Boolean).length > 4, go: { p: 1 }, hi: '#screen .plate button' },
     { k: 'sct', t: 'Envoyer la Sonde explorer', p: 'Touchez la Sonde dans la liste de vos vaisseaux, puis une étoile reliée à la vôtre par une voie. Elle révèle ses planètes en arrivant.', ok: (G, me) => Object.keys(me.known).length > 1, go: { s: 1 }, hi: '#side .fl' },
     { k: 'day', t: 'Passer au jour suivant', p: 'Rien ne bouge tant que le jour ne change pas : vaisseaux, chantiers et recherche avancent alors ensemble.', ok: G => G.day > 3, go: { v: 'map' }, hi: '#nav .go' },
