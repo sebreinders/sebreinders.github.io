@@ -65,9 +65,16 @@
   const pct = (a, b) => Math.max(0, Math.min(100, a / b * 100));
 
   // --- Bandeaux ---
+  // changement de jour : les chiffres qui changent roulent, une lueur d'aube traverse l'écran
+  let dayG = null, dayN = 0, dayOld = 0, dayAt = -1e9, dawn = null;
+  function dayTag() {
+    const now = performance.now(); if (dayG === G && G.day > dayN) { dayOld = dayN; dayAt = now; if (dawn?.playState !== 'running' && !matchMedia('(prefers-reduced-motion: reduce)').matches) dawn = $('dawn').animate([{ transform: 'translateX(-100%)', opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .65 }, { transform: 'translateX(100%)', opacity: 0 }], { duration: 950, easing: 'ease-in-out' }); } else if (dayG !== G) dayAt = -1e9;
+    dayG = G; dayN = G.day; const n = String(G.day), t = now - dayAt; if (t > 650) return `Jour ${n}`; // un nouvel affichage en cours de route reprend l'animation où elle en était
+    const o = String(dayOld).padStart(n.length, ' '); return `<span aria-hidden="true" style="--t:${-Math.round(t)}ms">Jour ${[...n].map((c, i) => c === o[i] ? c : `<span class="dg"><i>${o[i]}</i><b>${c}</b></span>`).join('')}</span><span class="vh">Jour ${n}</span>`;
+  }
   function hud() {
     const cols = E.colonies(G, me), y = cols.map(p => E.yields(G, p)), ind = E.sum(y, v => v.ind), res = E.sum(y, v => v.res), pop = E.sum(cols, p => p.pop), t = me.rq && TECH[me.rq], sp = E.spec(me);
-    $('top').innerHTML = `<button class="pf" data-a="power" aria-label="Pouvoir de l'espèce">${A.portrait(me.sp, me.color)}</button><span class="day">Jour ${G.day}</span>
+    $('top').innerHTML = `<button class="pf" data-a="power" aria-label="Pouvoir de l'espèce">${A.portrait(me.sp, me.color)}</button><span class="day ${G.day > dayN && dayG === G || performance.now() - dayAt < 650 ? 'new' : ''}">${dayTag()}</span>
       <span class="st" title="Industrie totale">${ic('ind', 'i')}${f0(ind)}</span><span class="st" title="Recherche par jour">${ic('res', 'r')}${f0(res)}</span><span class="st" title="Population">${ic('pop', 'c')}${f0(pop)}</span><span class="st sm" title="Flotte / capacité">${ic('ship')}${E.fleetUse(G, me)}/${E.fleetCap(G, me)}</span>
       ${gatePill()}<button class="sm" data-a="power" ${G.day < me.ready ? '' : 'style="border-color:var(--sel)"'}>${ic('power', 'c')} ${G.day < me.ready ? 'J-' + (me.ready - G.day) : sp.power}</button>
       <button class="rq" data-a="go" data-v="tech">${t ? `<span>${esc(t.name)}, ${plural(Math.ceil((t.cost - (me.rp[me.rq] || 0)) / Math.max(.1, res)), 'jour')}</span><div class="bar"><i style="width:${pct(me.rp[me.rq] || 0, t.cost)}%;background:var(--res)"></i></div>` : '<span class="bad">Choisir une recherche</span>'}</button>`;
