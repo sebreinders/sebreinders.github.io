@@ -1,6 +1,6 @@
 // Statistiques anonymes : une ligne par partie, envoyée à la feuille Google du créateur du jeu. Aucun nom, aucun identifiant de joueur.
 globalThis.Stats = (() => {
-  const URL_FEUILLE = ''; // adresse « /exec » du script publié ; vide = aucune statistique, aucun message
+  const URL_FEUILLE = 'https://script.google.com/macros/s/AKfycbwzDHuwwvXwQ_qeyd32NFrVxaHYCrhEhJMtWYBw4o3_9piFjM_9XDI1d7FqHtX_15HeyA/exec'; // adresse « /exec » du script publié ; vide = aucune statistique, aucun message
   const AFFICHER = false; // true : phrase d'information et bouton « Ne pas participer » (à remettre avant d'ouvrir le jeu au public)
   const ACCORD = false;   // false : actif sauf refus ; true : rien ne part tant que le joueur n'a pas dit oui
   const SITE = 'sebreinders.github.io', HOW = { 'conquête': 'conquete', 'domination': 'domination', 'concorde': 'concorde', 'ascension': 'ascension' };
