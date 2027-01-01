@@ -20,5 +20,5 @@ globalThis.Stats = (() => {
   function begin(G, from, setup, ver) { if (!ready()) return; tag(G, from); last = { G, setup, ver }; send(); }
   function tick(G, setup, ver) { if (!ready()) return; if (!G.sid) tag(G, 'ancienne'); const end = G.over && !G.sfin; if (end) G.sfin = 1; last = { G, setup, ver }; if (end || G.day % 10 === 0) send(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) send(); });
-  return { ready, on, begin, tick, shown: () => AFFICHER && ready() };
+  return { url: () => ready() ? URL_FEUILLE : '', ready, on, begin, tick, shown: () => AFFICHER && ready() };
 })();

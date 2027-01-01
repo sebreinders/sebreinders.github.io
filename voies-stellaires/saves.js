@@ -18,11 +18,12 @@ globalThis.Saves = (() => {
     const r = new Blob([data]).stream().pipeThrough(s).getReader(), L = []; let n = 0;
     for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > MAX) { r.cancel(); throw Error(); } L.push(value); } return new Blob(L);
   }
-  async function link(g) {
+  async function pack(g) {
     const u = new Uint8Array(await (await pipe(JSON.stringify(g), new CompressionStream('deflate'))).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
-    return `${location.origin}${location.pathname}#partie=${btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
+  const here = () => location.origin + location.pathname, link = async g => `${here()}#partie=${await pack(g)}`;
   const inLink = t => (/#partie=([\w-]+)/.exec(t) || [])[1];
   async function open(code) { const s = atob(code.replace(/-/g, '+').replace(/_/g, '/')), u = Uint8Array.from(s, c => c.charCodeAt(0)); return (await pipe(u, new DecompressionStream('deflate'))).text(); }
-  return { N, info, read, write, drop, clean, can, link, inLink, open };
+  return { N, info, read, write, drop, clean, can, pack, here, link, inLink, open };
 })();
